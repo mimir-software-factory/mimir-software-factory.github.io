@@ -1,0 +1,43 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { ArticlePage } from '@/components/pages/ArticlePage'
+import { articleRouteKeyForSlug, articleSlugs } from '@/lib/article'
+import { getContent } from '@/lib/i18n'
+import { pageMetadata } from '@/lib/seo'
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return articleSlugs('pt').map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const content = getContent('pt')
+  const article = content.insights.articles.find((item) => item.slug === slug)
+  const routeKey = articleRouteKeyForSlug('pt', slug)
+  if (!article || !routeKey) return {}
+  return pageMetadata({
+    locale: 'pt',
+    routeKey,
+    title: article.title,
+    description: article.excerpt,
+    type: 'article',
+    publishedTime: article.date,
+  })
+}
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const routeKey = articleRouteKeyForSlug('pt', slug)
+  if (!routeKey) notFound()
+  return <ArticlePage locale="pt" slug={slug} routeKey={routeKey} />
+}

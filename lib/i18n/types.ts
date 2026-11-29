@@ -1,0 +1,365 @@
+export type Locale = 'en' | 'pt' | 'es'
+
+export type RouteKey =
+  | 'home'
+  | 'services'
+  | 'audit'
+  | 'dataPlatforms'
+  | 'aiMl'
+  | 'about'
+  | 'lab'
+  | 'insights'
+  | 'contact'
+  | 'privacy'
+  | 'terms'
+  | 'thankYou'
+  | 'articlePilots'
+  | 'articleLakehouse'
+
+export interface LocaleConfig {
+  label: string
+  short: string
+  htmlLang: string
+  ogLocale: string
+  dateLocale: string
+}
+
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export interface ServiceCardContent {
+  key: 'audit' | 'dataPlatforms' | 'aiMl'
+  number: string
+  title: string
+  outcome: string
+  description: string
+  deliverables: string[]
+}
+
+export interface StepContent {
+  number: string
+  title: string
+  body: string
+}
+
+export interface DeliverableContent {
+  title: string
+  body: string
+}
+
+export interface ServiceDetailContent {
+  eyebrow: string
+  title: string
+  intro: string
+  forWhoTitle: string
+  forWho: string[]
+  problemTitle: string
+  problem: string
+  deliverablesTitle: string
+  deliverables: DeliverableContent[]
+  processTitle: string
+  process: StepContent[]
+  outcomesTitle: string
+  outcomes: string[]
+  faqTitle: string
+  faqs: Faq[]
+  ctaTitle: string
+  ctaBody: string
+}
+
+export interface ArticleSection {
+  heading: string
+  paragraphs: string[]
+  bullets?: string[]
+}
+
+export interface ArticleContent {
+  slug: string
+  title: string
+  excerpt: string
+  date: string
+  readingTime: string
+  category: string
+  intro: string
+  sections: ArticleSection[]
+  takeaway: string
+}
+
+export interface LegalSection {
+  heading: string
+  paragraphs: string[]
+  bullets?: string[]
+}
+
+export interface LegalDoc {
+  title: string
+  updated: string
+  intro: string
+  sections: LegalSection[]
+}
+
+export interface SeoEntry {
+  title: string
+  description: string
+}
+
+export interface SiteContent {
+  locale: Locale
+  brand: {
+    name: string
+    descriptor: string
+    tagline: string
+  }
+  nav: {
+    services: string
+    about: string
+    lab: string
+    insights: string
+    contact: string
+    cta: string
+    menu: string
+    close: string
+    language: string
+    home: string
+    primaryLabel: string
+    footerLabel: string
+  }
+  common: {
+    skipToContent: string
+    startConversation: string
+    exploreAudit: string
+    seeServices: string
+    readMore: string
+    readAll: string
+    backToInsights: string
+    talkToFounder: string
+    viewLab: string
+    emailUs: string
+    basedIn: string
+    responseTime: string
+    learnMore: string
+    takeaway: string
+  }
+  footer: {
+    blurb: string
+    explore: string
+    services: string
+    company: string
+    legal: string
+    contact: string
+    location: string
+    rights: string
+    privacy: string
+    terms: string
+    linkedin: string
+    github: string
+  }
+  home: {
+    hero: {
+      eyebrow: string
+      title: string
+      intro: string
+      note: string
+    }
+    proof: string[]
+    diagram: {
+      caption: string
+      nodes: string[]
+    }
+    gap: {
+      eyebrow: string
+      title: string
+      intro: string
+      items: StepContent[]
+    }
+    audit: {
+      eyebrow: string
+      title: string
+      intro: string
+      duration: string
+      deliverablesTitle: string
+      deliverables: string[]
+      cta: string
+      note: string
+    }
+    services: {
+      eyebrow: string
+      title: string
+      intro: string
+      items: ServiceCardContent[]
+    }
+    founder: {
+      eyebrow: string
+      title: string
+      quote: string
+      body: string
+      name: string
+      role: string
+      credentials: string[]
+      languages: string
+      cta: string
+    }
+    approach: {
+      eyebrow: string
+      title: string
+      intro: string
+      steps: StepContent[]
+    }
+    lab: {
+      eyebrow: string
+      title: string
+      intro: string
+      items: { title: string; body: string; tag: string }[]
+      cta: string
+    }
+    insights: {
+      eyebrow: string
+      title: string
+      intro: string
+    }
+    faq: {
+      eyebrow: string
+      title: string
+      items: Faq[]
+    }
+    cta: {
+      title: string
+      body: string
+      primary: string
+      secondary: string
+    }
+  }
+  services: {
+    hub: {
+      eyebrow: string
+      title: string
+      intro: string
+      items: ServiceCardContent[]
+      processTitle: string
+      processIntro: string
+      process: StepContent[]
+      faqTitle: string
+      faqs: Faq[]
+      ctaTitle: string
+      ctaBody: string
+    }
+    audit: ServiceDetailContent
+    dataPlatforms: ServiceDetailContent
+    aiMl: ServiceDetailContent
+  }
+  about: {
+    eyebrow: string
+    title: string
+    intro: string
+    storyTitle: string
+    story: string[]
+    valuesTitle: string
+    values: { title: string; body: string }[]
+    guaranteesTitle: string
+    guarantees: string[]
+    founderTitle: string
+    founderName: string
+    founderRole: string
+    founderBody: string
+    credentialsTitle: string
+    credentials: string[]
+    languagesTitle: string
+    languagesBody: string
+    ctaTitle: string
+    ctaBody: string
+  }
+  lab: {
+    eyebrow: string
+    title: string
+    intro: string
+    architecturesTitle: string
+    problemLabel: string
+    approachLabel: string
+    resultLabel: string
+    architectures: {
+      title: string
+      tag: string
+      problem: string
+      approach: string
+      result: string
+    }[]
+    sampleTitle: string
+    sampleBody: string
+    sampleItems: string[]
+    note: string
+    ctaTitle: string
+    ctaBody: string
+  }
+  insights: {
+    eyebrow: string
+    title: string
+    intro: string
+    articles: ArticleContent[]
+    ctaTitle: string
+    ctaBody: string
+  }
+  contact: {
+    eyebrow: string
+    title: string
+    intro: string
+    formTitle: string
+    form: {
+      name: string
+      email: string
+      company: string
+      country: string
+      message: string
+      messagePlaceholder: string
+      consent: string
+      consentLink: string
+      submit: string
+      submitting: string
+      required: string
+      invalidEmail: string
+      shortMessage: string
+      serverError: string
+      emailFallback: string
+      privacyNote: string
+    }
+    infoTitle: string
+    emailLabel: string
+    locationLabel: string
+    responseLabel: string
+    responseValue: string
+    bookingTitle: string
+    bookingBody: string
+    bookingCta: string
+    nextTitle: string
+    nextSteps: StepContent[]
+  }
+  thankYou: {
+    eyebrow: string
+    title: string
+    body: string
+    nextTitle: string
+    nextSteps: string[]
+  }
+  notFound: {
+    title: string
+    body: string
+  }
+  legal: {
+    privacy: LegalDoc
+    terms: LegalDoc
+  }
+  seo: {
+    home: SeoEntry
+    services: SeoEntry
+    audit: SeoEntry
+    dataPlatforms: SeoEntry
+    aiMl: SeoEntry
+    about: SeoEntry
+    lab: SeoEntry
+    insights: SeoEntry
+    contact: SeoEntry
+    privacy: SeoEntry
+    terms: SeoEntry
+  }
+}

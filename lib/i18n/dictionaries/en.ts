@@ -1,0 +1,1187 @@
+import type { SiteContent } from '../types'
+import { articleSlugs } from '../routes'
+
+export const en: SiteContent = {
+  locale: 'en',
+  brand: {
+    name: 'Mímir Software Factory',
+    descriptor: 'Data & AI engineering',
+    tagline: 'Data & AI, built for production.',
+  },
+  nav: {
+    services: 'Services',
+    about: 'About',
+    lab: 'Lab',
+    insights: 'Insights',
+    contact: 'Contact',
+    cta: 'Start a conversation',
+    menu: 'Open menu',
+    close: 'Close menu',
+    language: 'Language',
+    home: 'Home',
+    primaryLabel: 'Primary navigation',
+    footerLabel: 'Footer navigation',
+  },
+  common: {
+    skipToContent: 'Skip to content',
+    startConversation: 'Start a conversation',
+    exploreAudit: 'Explore the audit',
+    seeServices: 'See services',
+    readMore: 'Read article',
+    readAll: 'Read all articles',
+    backToInsights: 'Back to insights',
+    talkToFounder: 'Talk to the founder',
+    viewLab: 'See the lab',
+    emailUs: 'Email us',
+    basedIn: 'Sydney, Australia · Brazil (remote)',
+    responseTime: 'We reply within one business day.',
+    learnMore: 'Learn more',
+    takeaway: 'Takeaway',
+  },
+  footer: {
+    blurb:
+      'A founder-led data and AI engineering practice. We build the platforms, pipelines and models that make AI work outside the demo.',
+    explore: 'Explore',
+    services: 'Services',
+    company: 'Company',
+    legal: 'Legal',
+    contact: 'Contact',
+    location: 'Sydney, Australia · Brazil (remote)',
+    rights: 'All rights reserved.',
+    privacy: 'Privacy policy',
+    terms: 'Terms of use',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  home: {
+    hero: {
+      eyebrow: 'Data & AI engineering · Sydney & Latin America',
+      title: 'AI that makes it to production.',
+      intro:
+        'Mímir Software Factory designs and builds the data platforms, pipelines and models that turn AI pilots into reliable business systems for growing companies in Australia and Latin America.',
+      note: 'Founder-led · 9+ years · AWS, Azure & GCP',
+    },
+    proof: [
+      'Data Engineering',
+      'Platform Engineering',
+      'Machine Learning',
+      'Agentic AI',
+    ],
+    diagram: {
+      caption: 'A production path, not a demo.',
+      nodes: ['Sources', 'Ingestion', 'Lakehouse', 'Models', 'Production', 'Monitoring'],
+    },
+    gap: {
+      eyebrow: 'The gap',
+      title: 'Most AI projects stall between the demo and production.',
+      intro:
+        'The model is rarely the problem. The data foundation, the handover and the operating model usually are.',
+      items: [
+        {
+          number: '01',
+          title: 'Pilots without a path to production',
+          body: 'A promising notebook becomes a stalled initiative because no one owns the pipelines, evaluation, deployment or monitoring.',
+        },
+        {
+          number: '02',
+          title: 'Data foundations that cannot carry the load',
+          body: 'Fragmented sources, manual extracts and unclear ownership make every model harder to build and harder to trust.',
+        },
+        {
+          number: '03',
+          title: 'Handovers that lose the context',
+          body: 'Agencies leave, contractors rotate, and the team inherits a system nobody can operate or explain.',
+        },
+      ],
+    },
+    audit: {
+      eyebrow: 'Start here',
+      title: 'A two-week AI & Data Audit.',
+      intro:
+        'A fixed-scope engagement to find the use cases worth building, expose the data gaps and leave you with a costed roadmap you can act on.',
+      duration: '2 weeks · fixed scope',
+      deliverablesTitle: 'What you get',
+      deliverables: [
+        'Opportunity map: use cases scored by value, feasibility and risk',
+        'Data readiness review: gaps, ownership and remediation priorities',
+        'Reference architecture: a pragmatic target for your stack and team',
+        'Delivery roadmap: phases, dependencies and decision points',
+        'Executive readout: a clear recommendation, not a slide dump',
+      ],
+      cta: 'Discuss an audit',
+      note: 'Every engagement is scoped and quoted individually. You receive a written proposal after a 20-minute call.',
+    },
+    services: {
+      eyebrow: 'Services',
+      title: 'From data ambition to a working system.',
+      intro:
+        'Start with an audit, build the foundation, or take one model to production. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
+      items: [
+        {
+          key: 'audit',
+          number: '01',
+          title: 'AI & Data Audit',
+          outcome: 'Find the use cases worth building.',
+          description:
+            'A two-week, fixed-scope audit that scores opportunities, exposes data gaps and produces a costed roadmap.',
+          deliverables: ['Opportunity map', 'Data readiness review', 'Target architecture', 'Delivery roadmap'],
+        },
+        {
+          key: 'dataPlatforms',
+          number: '02',
+          title: 'Data Platforms',
+          outcome: 'Build the foundation analytics and AI depend on.',
+          description:
+            'A pragmatic lakehouse or warehouse, reliable pipelines and clear ownership, designed for the team that has to run it.',
+          deliverables: ['Architecture decisions', 'Ingestion & transformation', 'Quality & observability', 'Handover'],
+        },
+        {
+          key: 'aiMl',
+          number: '03',
+          title: 'AI/ML Engineering',
+          outcome: 'Take one high-value model to production.',
+          description:
+            'A focused build sprint with evaluation, deployment, monitoring and a runbook your team can own.',
+          deliverables: ['Evaluation set', 'Model or LLM pipeline', 'Deployment & monitoring', 'Runbook'],
+        },
+      ],
+    },
+    founder: {
+      eyebrow: 'Founder-led',
+      title: 'Senior hands, direct access.',
+      quote:
+        'You do not need another layer of account managers. You need someone who has built and operated the system.',
+      body: 'Mímir is led by Leandro Alves, a data and AI engineer with 9+ years designing cloud data platforms, real-time pipelines and production ML systems across finance, retail and industrial teams. You work directly with him from the first call to handover.',
+      name: 'Leandro Alves',
+      role: 'Founder & principal consultant',
+      credentials: [
+        '9+ years in data engineering, analytics and ML',
+        'Multi-cloud: AWS, Azure and GCP',
+        'Finance, retail and industrial systems',
+        'Based in Sydney, working across Australia and Latin America',
+      ],
+      languages: 'We work in English, Portuguese and Spanish.',
+      cta: 'Read the full story',
+    },
+    approach: {
+      eyebrow: 'How we work',
+      title: 'Small, senior and accountable.',
+      intro: 'A simple operating model designed to reduce risk and leave your team stronger.',
+      steps: [
+        {
+          number: '01',
+          title: 'Diagnose',
+          body: 'We map the problem, the data and the constraints before proposing a build.',
+        },
+        {
+          number: '02',
+          title: 'Design',
+          body: 'We agree on the smallest system that can prove value, with explicit trade-offs.',
+        },
+        {
+          number: '03',
+          title: 'Build',
+          body: 'We deliver in short cycles with working software, weekly demos and written decisions.',
+        },
+        {
+          number: '04',
+          title: 'Operate',
+          body: 'We document, monitor and hand over. You own the code, infrastructure and knowledge.',
+        },
+      ],
+    },
+    lab: {
+      eyebrow: 'Lab',
+      title: 'Reference work, not stock claims.',
+      intro:
+        'We publish the architectures and engineering patterns we use, so you can judge the thinking before you hire us.',
+      items: [
+        {
+          title: 'Mid-market lakehouse on AWS',
+          body: 'S3 and Iceberg, dbt transformations, Athena for exploration, Redshift for serving, orchestration and cost controls.',
+          tag: 'Reference architecture',
+        },
+        {
+          title: 'LLM evaluation harness',
+          body: 'A repeatable way to test retrieval, prompts and model changes against a business-specific evaluation set before shipping.',
+          tag: 'Engineering pattern',
+        },
+      ],
+      cta: 'See the lab',
+    },
+    insights: {
+      eyebrow: 'Insights',
+      title: 'Practical notes from production work.',
+      intro:
+        'Short, specific writing on data platforms, AI delivery and the decisions that determine whether a system survives contact with reality.',
+    },
+    faq: {
+      eyebrow: 'Questions',
+      title: 'The things buyers usually ask.',
+      items: [
+        {
+          question: 'What does a typical engagement look like?',
+          answer:
+            'Most start with the two-week AI & Data Audit. If the case is strong, we move into a fixed-scope build sprint. We also support teams on an ongoing MLOps or fractional data lead basis.',
+        },
+        {
+          question: 'How much does it cost?',
+          answer:
+            'Every engagement is scoped individually. After a 20-minute call, you receive a written proposal with deliverables, timeline and a fixed fee. No surprises.',
+        },
+        {
+          question: 'Do you work with our existing team and vendors?',
+          answer:
+            'Yes. We work alongside internal engineers, analytics teams and existing cloud or BI vendors. We document decisions and avoid lock-in.',
+        },
+        {
+          question: 'How do you handle data security and IP?',
+          answer:
+            'We agree on access, environments and data handling before work starts. You own the code, infrastructure and documentation we produce. We can work inside your cloud account and under your security policies.',
+        },
+        {
+          question: 'We are not sure we have the data for AI. Is that a problem?',
+          answer:
+            'That is often the real finding. The audit is designed to expose data gaps early, so you can fix the foundation before spending on models.',
+        },
+        {
+          question: 'Do you work remotely?',
+          answer:
+            'Yes. We work with clients in Australia and Latin America, with async communication and scheduled overlap. Sydney is our base.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bring us the problem, not a polished brief.',
+      body: 'A 20-minute conversation is enough to tell whether there is a fit. If there is not, we will say so.',
+      primary: 'Start a conversation',
+      secondary: 'Read about the audit',
+    },
+  },
+  services: {
+    hub: {
+      eyebrow: 'Services',
+      title: 'Three ways to move from data ambition to a working system.',
+      intro:
+        'Start with an audit, build the foundation, or take one model to production. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
+      items: [
+        {
+          key: 'audit',
+          number: '01',
+          title: 'AI & Data Audit',
+          outcome: 'Find the use cases worth building.',
+          description:
+            'A two-week, fixed-scope audit that scores opportunities, exposes data gaps and produces a costed roadmap.',
+          deliverables: ['Opportunity map', 'Data readiness review', 'Target architecture', 'Delivery roadmap'],
+        },
+        {
+          key: 'dataPlatforms',
+          number: '02',
+          title: 'Data Platforms',
+          outcome: 'Build the foundation analytics and AI depend on.',
+          description:
+            'A pragmatic lakehouse or warehouse, reliable pipelines and clear ownership, designed for the team that has to run it.',
+          deliverables: ['Architecture decisions', 'Ingestion & transformation', 'Quality & observability', 'Handover'],
+        },
+        {
+          key: 'aiMl',
+          number: '03',
+          title: 'AI/ML Engineering',
+          outcome: 'Take one high-value model to production.',
+          description:
+            'A focused build sprint with evaluation, deployment, monitoring and a runbook your team can own.',
+          deliverables: ['Evaluation set', 'Model or LLM pipeline', 'Deployment & monitoring', 'Runbook'],
+        },
+      ],
+      processTitle: 'How scoping works',
+      processIntro: 'Every engagement is scoped individually. A short conversation is enough to define the work properly.',
+      process: [
+        {
+          number: '01',
+          title: '20-minute call',
+          body: 'We discuss the problem, constraints, timeline and who needs to be involved.',
+        },
+        {
+          number: '02',
+          title: 'Written proposal',
+          body: 'Within two business days you receive scope, deliverables, timeline and a fixed fee.',
+        },
+        {
+          number: '03',
+          title: 'Fixed-fee SOW',
+          body: 'We agree on success criteria, access and a start date. No hourly surprises.',
+        },
+      ],
+      faqTitle: 'Common questions',
+      faqs: [
+        {
+          question: 'Do you offer staff augmentation?',
+          answer:
+            'Not as a default. We prefer fixed-scope outcomes. For ongoing work, we offer a monthly MLOps or fractional data lead arrangement.',
+        },
+        {
+          question: 'Can you start with a small piece of work?',
+          answer:
+            'Yes. The audit is designed as a low-risk first step. It produces a roadmap you can act on with us or with another team.',
+        },
+        {
+          question: 'Which industries do you know best?',
+          answer:
+            'Finance, retail and industrial operations, with additional experience in consulting and technology teams. The engineering patterns transfer; the domain context is part of the diagnosis.',
+        },
+      ],
+      ctaTitle: 'Not sure which engagement fits?',
+      ctaBody: 'Tell us what you are trying to solve. We will recommend the smallest useful next step.',
+    },
+    audit: {
+      eyebrow: 'AI & Data Audit',
+      title: 'Find the use cases worth building.',
+      intro:
+        'A two-week, fixed-scope audit for teams that need a clear answer on where AI and data can create value, and what it will take to get there.',
+      forWhoTitle: 'Who it is for',
+      forWho: [
+        'Leadership teams evaluating an AI investment',
+        'Data teams with fragmented sources and unclear priorities',
+        'Companies that have run a pilot and need a path to production',
+      ],
+      problemTitle: 'The problem',
+      problem:
+        'AI proposals often start with a technology looking for a problem. The audit starts with the business outcome, then tests whether the data, operating model and economics support it.',
+      deliverablesTitle: 'Deliverables',
+      deliverables: [
+        {
+          title: 'Opportunity map',
+          body: 'Use cases scored by business value, data readiness, effort and risk.',
+        },
+        {
+          title: 'Data readiness review',
+          body: 'Source inventory, quality gaps, ownership and remediation priorities.',
+        },
+        {
+          title: 'Target architecture',
+          body: 'A pragmatic reference architecture that fits your stack, team and constraints.',
+        },
+        {
+          title: 'Delivery roadmap',
+          body: 'A phased plan with dependencies, decision points and a recommended first build.',
+        },
+        {
+          title: 'Executive readout',
+          body: 'A clear recommendation and the trade-offs behind it.',
+        },
+      ],
+      processTitle: 'How the two weeks run',
+      process: [
+        {
+          number: '01',
+          title: 'Frame',
+          body: 'Interviews with business and technical stakeholders. Success criteria, constraints and decision timeline.',
+        },
+        {
+          number: '02',
+          title: 'Inspect',
+          body: 'Data, systems, access and existing initiatives. We look for evidence, not opinions.',
+        },
+        {
+          number: '03',
+          title: 'Score',
+          body: 'Use cases assessed against value, feasibility, risk and time to evidence.',
+        },
+        {
+          number: '04',
+          title: 'Recommend',
+          body: 'A written roadmap and executive readout. You leave with a decision, not a deck.',
+        },
+      ],
+      outcomesTitle: 'What changes',
+      outcomes: [
+        'A ranked shortlist of use cases',
+        'A realistic view of data readiness',
+        'A target architecture and first build',
+        'A roadmap your team can own',
+      ],
+      faqTitle: 'Questions about the audit',
+      faqs: [
+        {
+          question: 'Is this a technical audit or a business audit?',
+          answer:
+            'Both. We assess business value and technical feasibility together, because either one alone produces bad decisions.',
+        },
+        {
+          question: 'Do we need clean data first?',
+          answer:
+            'No. We expect gaps. The audit tells you which gaps matter and which can wait.',
+        },
+        {
+          question: 'What do you need from us?',
+          answer:
+            'A sponsor, access to the people who know the data and systems, and a few hours of stakeholder time across two weeks.',
+        },
+        {
+          question: 'What happens after the audit?',
+          answer:
+            'You can act on the roadmap with your team, with us, or with another vendor. If we build it together, the audit fee is credited toward the implementation.',
+        },
+      ],
+      ctaTitle: 'Start with a clear decision.',
+      ctaBody: 'A 20-minute call is enough to tell whether an audit is the right next step.',
+    },
+    dataPlatforms: {
+      eyebrow: 'Data Platforms',
+      title: 'Build the foundation analytics and AI depend on.',
+      intro:
+        'Design and deliver a pragmatic data platform, whether lakehouse or warehouse, batch or streaming, that your team can run, afford and extend.',
+      forWhoTitle: 'Who it is for',
+      forWho: [
+        'Companies outgrowing spreadsheets and manual extracts',
+        'Teams with fragmented warehouses, lakes and BI tools',
+        'Organisations preparing for AI but blocked by data quality and access',
+      ],
+      problemTitle: 'The problem',
+      problem:
+        'A platform is not a tool purchase. It is a set of decisions about ownership, modelling, ingestion, quality, cost and access. Get those wrong and every downstream project pays for it.',
+      deliverablesTitle: 'Deliverables',
+      deliverables: [
+        {
+          title: 'Architecture and decision record',
+          body: 'A target design with the trade-offs written down, not implied.',
+        },
+        {
+          title: 'Ingestion and transformation',
+          body: 'Pipelines for the sources that matter, with schemas, tests and clear ownership.',
+        },
+        {
+          title: 'Data modelling and quality',
+          body: 'A model your analysts can trust, with checks that fail loudly.',
+        },
+        {
+          title: 'Orchestration and observability',
+          body: 'Schedules, retries, alerts and the small operational details that decide whether a platform survives.',
+        },
+        {
+          title: 'Documentation and handover',
+          body: 'Runbooks, diagrams and a walkthrough with the team that will operate it.',
+        },
+      ],
+      processTitle: 'How we build it',
+      process: [
+        {
+          number: '01',
+          title: 'Diagnose',
+          body: 'Inventory sources, consumers, current pain and the decisions that are already constrained.',
+        },
+        {
+          number: '02',
+          title: 'Design',
+          body: 'Choose the smallest architecture that meets the next 12 months, not the next five years.',
+        },
+        {
+          number: '03',
+          title: 'Build',
+          body: 'Deliver in vertical slices with working data, tests and weekly demos.',
+        },
+        {
+          number: '04',
+          title: 'Hand over',
+          body: 'Document, monitor and train the team. The platform should not depend on us.',
+        },
+      ],
+      outcomesTitle: 'What changes',
+      outcomes: [
+        'A platform your team can operate',
+        'Fewer manual extracts and silent failures',
+        'Clear ownership and quality checks',
+        'A cost model you can defend',
+      ],
+      faqTitle: 'Questions about platforms',
+      faqs: [
+        {
+          question: 'Which cloud do you work with?',
+          answer:
+            'AWS, Azure and GCP. We choose based on your existing investments, team and constraints, not a partnership.',
+        },
+        {
+          question: 'Can you work with our current stack?',
+          answer:
+            'Yes. We prefer to improve what you have before adding tools. Replacing everything is rarely the cheapest path.',
+        },
+        {
+          question: 'Do you build dashboards?',
+          answer:
+            'We build the models and, when needed, the semantic layer and dashboards. We are not a dashboard factory; the goal is a reliable decision layer.',
+        },
+        {
+          question: 'How do you control cloud cost?',
+          answer:
+            'Cost is a design constraint from day one: storage layout, query patterns, warehouse sizing, retention and workload isolation. We leave a cost model, not a surprise invoice.',
+        },
+      ],
+      ctaTitle: 'Fix the foundation before the next model.',
+      ctaBody: 'Tell us what is breaking. We will tell you whether it is a platform problem or something smaller.',
+    },
+    aiMl: {
+      eyebrow: 'AI/ML Engineering',
+      title: 'Take one high-value model to production.',
+      intro:
+        'A focused build sprint that turns a validated use case into a monitored, documented system your team can operate.',
+      forWhoTitle: 'Who it is for',
+      forWho: [
+        'Teams with a promising prototype and no path to production',
+        'Companies that need a repeatable evaluation and deployment process',
+        'Product and data teams adding ML or LLM features to an existing product',
+      ],
+      problemTitle: 'The problem',
+      problem:
+        'A notebook is not a product. Production requires evaluation, data contracts, deployment, monitoring, rollback and a clear owner. We build those pieces around one use case.',
+      deliverablesTitle: 'Deliverables',
+      deliverables: [
+        {
+          title: 'Problem framing and success metrics',
+          body: 'A measurable definition of what good looks like, including the cost of being wrong.',
+        },
+        {
+          title: 'Baseline and evaluation set',
+          body: 'A simple baseline first, then a representative evaluation set you can reuse.',
+        },
+        {
+          title: 'Model or LLM pipeline',
+          body: 'The smallest pipeline that meets the quality bar, with data and prompt contracts.',
+        },
+        {
+          title: 'Deployment and monitoring',
+          body: 'A production path with rollback, quality checks and cost visibility.',
+        },
+        {
+          title: 'Runbook and handover',
+          body: 'What to watch, what to change and how to investigate a regression.',
+        },
+      ],
+      processTitle: 'How we build it',
+      process: [
+        {
+          number: '01',
+          title: 'Frame',
+          body: 'Define the user, the decision, the metric and the acceptable failure modes.',
+        },
+        {
+          number: '02',
+          title: 'Baseline',
+          body: 'Build the simplest credible baseline and an evaluation set before optimising.',
+        },
+        {
+          number: '03',
+          title: 'Build',
+          body: 'Iterate on the model or pipeline with weekly evidence, not opinions.',
+        },
+        {
+          number: '04',
+          title: 'Operate',
+          body: 'Deploy, monitor, document and hand over. Leave the team able to run it.',
+        },
+      ],
+      outcomesTitle: 'What changes',
+      outcomes: [
+        'A working system with measurable quality',
+        'An evaluation set you can reuse',
+        'Monitoring and rollback',
+        'A team that understands the system',
+      ],
+      faqTitle: 'Questions about AI/ML delivery',
+      faqs: [
+        {
+          question: 'Do you build LLM applications?',
+          answer:
+            'Yes, when they are the right tool. We focus on retrieval, evaluation, cost and reliability, not demos.',
+        },
+        {
+          question: 'Do you provide ongoing support?',
+          answer:
+            'Yes, through a monthly MLOps or fractional data lead arrangement when it makes sense.',
+        },
+        {
+          question: 'Who owns the model and code?',
+          answer:
+            'You do. We document and hand over everything we build, including evaluation sets and runbooks.',
+        },
+        {
+          question: 'What if the model does not reach the target?',
+          answer:
+            'We agree on kill criteria before the build. If the evidence says stop, we stop and give you the findings rather than extending the project.',
+        },
+      ],
+      ctaTitle: 'One use case, taken seriously.',
+      ctaBody: 'Bring the prototype or the problem. We will tell you what production actually requires.',
+    },
+  },
+  about: {
+    eyebrow: 'About Mímir',
+    title: 'A small studio for serious data and AI work.',
+    intro:
+      'Mímir Software Factory is a founder-led data and AI engineering practice based in Sydney, working with clients across Australia and Latin America.',
+    storyTitle: 'Why Mímir',
+    story: [
+      'The name comes from Norse mythology: Mímir was the keeper of the well of wisdom. The idea is simple: good decisions start with a deep, honest understanding of the data.',
+      'We are deliberately small. You work directly with the founder, not a rotating delivery team. That means fewer handovers, faster decisions and accountability for the outcome.',
+      'Our work sits where data engineering, analytics and machine learning meet: the unglamorous foundations that determine whether an AI system survives production.',
+    ],
+    valuesTitle: 'What we value',
+    values: [
+      {
+        title: 'Evidence over hype',
+        body: 'We test the business case before writing model code.',
+      },
+      {
+        title: 'Boring where it matters',
+        body: 'Reliable pipelines, clear ownership and documented decisions beat clever demos.',
+      },
+      {
+        title: 'No lock-in',
+        body: 'You own the code, infrastructure and knowledge. We document as we go.',
+      },
+      {
+        title: 'Direct communication',
+        body: 'Plain language, clear trade-offs and no account-manager layer.',
+      },
+    ],
+    guaranteesTitle: 'How we de-risk the work',
+    guarantees: [
+      'Fixed scope and fixed fee agreed before work starts',
+      'Weekly demos and written decision records',
+      'You own the code, infrastructure and documentation',
+      'A documented handover, not a dependency',
+      'Explicit kill criteria for every build',
+    ],
+    founderTitle: 'The founder',
+    founderName: 'Leandro Alves',
+    founderRole: 'Founder & principal consultant',
+    founderBody:
+      'Data and AI engineer with 9+ years designing cloud data platforms, real-time pipelines and production ML systems. Engineering degree from UFSC, Brazil. Based in Sydney, working with clients across Australia and Latin America.',
+    credentialsTitle: 'Background',
+    credentials: [
+      'AWS, Azure and GCP',
+      'Data engineering, analytics and MLOps',
+      'Finance, retail and industrial systems',
+      'Engineering degree from UFSC, Brazil',
+    ],
+    languagesTitle: 'Languages',
+    languagesBody: 'We work in English, Portuguese and Spanish.',
+    ctaTitle: 'A direct conversation, not a sales process.',
+    ctaBody: 'Tell us what you are trying to solve. We will tell you whether we are the right fit.',
+  },
+  lab: {
+    eyebrow: 'Lab',
+    title: 'Reference work you can inspect.',
+    intro:
+      'We publish the architectures and engineering patterns behind our work. It is a way to judge the thinking before a paid engagement.',
+    architecturesTitle: 'Reference architectures',
+    problemLabel: 'Problem',
+    approachLabel: 'Approach',
+    resultLabel: 'Result',
+    architectures: [
+      {
+        title: 'Mid-market lakehouse on AWS',
+        tag: 'Reference architecture',
+        problem:
+          'Analytics scattered across operational databases, spreadsheets and a legacy warehouse, with no shared definition of truth.',
+        approach:
+          'S3 and Iceberg for storage, dbt for transformation, Athena for exploration, Redshift for serving, orchestration and cost guardrails.',
+        result:
+          'A reference design for a small data team that needs reliability without a platform department.',
+      },
+      {
+        title: 'LLM evaluation harness',
+        tag: 'Engineering pattern',
+        problem:
+          'Teams ship prompt and retrieval changes without a repeatable way to measure whether quality improved or regressed.',
+        approach:
+          'A business-specific evaluation set, automated scoring, regression checks and a release gate tied to the metric that matters.',
+        result:
+          'A pattern for treating LLM changes like software changes, with evidence instead of vibes.',
+      },
+    ],
+    sampleTitle: 'What a sample audit looks like',
+    sampleBody:
+      'The audit output is a working document, not a slide deck. A typical package includes:',
+    sampleItems: [
+      'Executive summary and recommendation',
+      'Use-case scoring model',
+      'Data readiness findings',
+      'Target architecture',
+      'Phased roadmap and decision points',
+      'Risks, assumptions and open questions',
+    ],
+    note: 'These are reference designs, not client case studies. Client work is confidential unless we have written permission to publish it.',
+    ctaTitle: 'Want to pressure-test the thinking?',
+    ctaBody: 'Bring a real problem. We will walk through how we would approach it before you commit to a build.',
+  },
+  insights: {
+    eyebrow: 'Insights',
+    title: 'Practical notes from production work.',
+    intro:
+      'Short, specific writing on data platforms, AI delivery and the decisions that determine whether a system survives contact with reality.',
+    articles: [
+      {
+        slug: articleSlugs.pilots.en,
+        title: 'Why AI pilots stall before production',
+        excerpt:
+          'The model is rarely the reason. The operating model, data contracts and ownership usually are.',
+        date: '2026-11-20',
+        readingTime: '7 min read',
+        category: 'AI delivery',
+        intro:
+          'Most AI pilots do not fail because the model is bad. They fail because the organisation cannot carry the model into production.',
+        sections: [
+          {
+            heading: 'The demo is the easy part',
+            paragraphs: [
+              'A demo works because someone curated the data, chose the happy path and removed the operational constraints. Production is the opposite: messy inputs, partial failures, latency budgets, security reviews and a team that has to answer questions at 9am on a Monday.',
+              'The gap is not usually a better algorithm. It is the unglamorous work around the model: data contracts, evaluation, deployment, monitoring and ownership.',
+            ],
+          },
+          {
+            heading: 'Failure point one: data contracts',
+            paragraphs: [
+              'A model is only as reliable as the data it receives. In a pilot, the data is often a static extract. In production, it arrives from systems that change without warning.',
+              'A data contract makes the assumptions explicit: schema, freshness, quality thresholds, ownership and what happens when a check fails. Without it, every upstream change becomes a silent model regression.',
+            ],
+            bullets: [
+              'Who owns each source and who is called when it breaks?',
+              'What freshness and completeness are required for the model to be valid?',
+              'Which quality checks block a run, and which only warn?',
+            ],
+          },
+          {
+            heading: 'Failure point two: ownership',
+            paragraphs: [
+              'Pilots often have a temporary owner: a data scientist, a contractor or a small innovation team. Production needs a permanent one. Someone must own the model, the pipeline, the monitoring and the decision to retrain or retire it.',
+              'If that owner is unclear, the system decays quietly. Alerts go to a shared inbox, dashboards are ignored, and the model stays live long after its assumptions have expired.',
+            ],
+          },
+          {
+            heading: 'Failure point three: evaluation',
+            paragraphs: [
+              'A single accuracy number is not an evaluation strategy. Production needs a representative evaluation set, a baseline, segment-level results and a clear link to the business metric.',
+              'For LLM systems, evaluation is even more important because the output is open-ended. You need a way to detect regressions in retrieval, prompts and model versions before users do.',
+            ],
+            bullets: [
+              'What is the baseline, and what does “better” mean?',
+              'Which user segments or edge cases must not regress?',
+              'What evidence would make you stop or roll back?',
+            ],
+          },
+          {
+            heading: 'A smaller path to production',
+            paragraphs: [
+              'The safest path is usually smaller than the original roadmap: one use case, one owner, one evaluation set and one production constraint at a time.',
+              'Start with the decision the system supports, not the model. Define the failure cost. Build the simplest baseline. Put it behind a real interface. Measure it in the place where it creates value.',
+            ],
+            bullets: [
+              'Choose one use case with a measurable business outcome.',
+              'Write the data contract and the evaluation set before optimising.',
+              'Deploy to a limited audience with a rollback path.',
+              'Monitor quality, cost and usage from day one.',
+              'Hand over with a runbook and a named owner.',
+            ],
+          },
+          {
+            heading: 'Questions to ask before the next pilot',
+            paragraphs: [
+              'If a proposal cannot answer these questions, it is a demo plan, not a production plan.',
+            ],
+            bullets: [
+              'Who owns the data, the model and the service after launch?',
+              'What is the evaluation set, and who maintains it?',
+              'What happens when the model is wrong, slow or expensive?',
+              'Which system will be decommissioned if this works?',
+              'What would make us stop?',
+            ],
+          },
+        ],
+        takeaway:
+          'Production AI is an operating-model problem as much as a modelling problem. The teams that succeed make the boring parts explicit early.',
+      },
+      {
+        slug: articleSlugs.lakehouse.en,
+        title: 'A pragmatic lakehouse reference architecture for mid-market teams',
+        excerpt:
+          'A small team does not need a platform department. It needs a small number of decisions made well.',
+        date: '2026-11-12',
+        readingTime: '9 min read',
+        category: 'Data platforms',
+        intro:
+          'Most mid-market data platforms fail for the same reason: they copy an enterprise architecture without the enterprise team to run it. A smaller, clearer design is usually better.',
+        sections: [
+          {
+            heading: 'Start with decisions, not tools',
+            paragraphs: [
+              'A data platform is a set of decisions about ownership, storage, modelling, ingestion, quality, access and cost. Tools are how those decisions are implemented, not a substitute for making them.',
+              'Before choosing a warehouse or a table format, write down the next three questions the business needs to answer. If the architecture does not make those questions easier, it is probably overbuilt.',
+            ],
+          },
+          {
+            heading: 'A reference architecture that fits a small team',
+            paragraphs: [
+              'A pragmatic lakehouse for a mid-market team can be small: object storage, an open table format, a transformation layer, a SQL serving layer and a scheduler. The goal is a platform one or two people can operate without a dedicated platform department.',
+              'The design below assumes batch-first ingestion, a handful of important sources and a BI layer that already exists. Streaming can be added later when a real latency requirement appears.',
+            ],
+          },
+          {
+            heading: 'Ingestion: make the source contract explicit',
+            paragraphs: [
+              'Ingestion is where most platform debt begins. Every source should have an owner, a schema, a freshness expectation and a failure path.',
+              'Start with the sources that feed a real decision. Avoid ingesting everything “just in case”; unused data still costs money, attention and security surface.',
+            ],
+            bullets: [
+              'Land raw data immutably before transforming it.',
+              'Record schema changes instead of silently coercing them.',
+              'Separate ingestion failures from transformation failures.',
+              'Make backfills a normal operation, not an incident.',
+            ],
+          },
+          {
+            heading: 'Storage and transformation: keep the layers honest',
+            paragraphs: [
+              'Use open formats and a medallion-style layering only if the team understands why. A raw layer preserves source truth. A modelled layer serves decisions. Everything in between should earn its place.',
+              'dbt or an equivalent transformation layer gives you version control, tests and documentation. That matters more than the specific warehouse.',
+            ],
+            bullets: [
+              'Raw: immutable landing zone with lineage.',
+              'Staging: typed, deduplicated and lightly cleaned.',
+              'Marts: business concepts with tests and owners.',
+              'Avoid a “misc” schema; it becomes the new spreadsheet.',
+            ],
+          },
+          {
+            heading: 'Serving: separate the warehouse from the workspace',
+            paragraphs: [
+              'Analysts need a stable semantic layer; data scientists need room to explore. Putting both on the same oversized warehouse creates cost and contention.',
+              'Use a serving layer for governed metrics and dashboards, and a separate exploration path for ad-hoc work with guardrails. The exact tools matter less than the separation of concerns.',
+            ],
+          },
+          {
+            heading: 'Orchestration, observability and cost',
+            paragraphs: [
+              'A scheduler is not observability. You need to know whether data arrived, whether it is valid and whether anyone is using it.',
+              'Cost is a design constraint. Storage layout, query patterns, warehouse sizing, retention and workload isolation all matter. A cost model your finance team can understand is part of the deliverable.',
+            ],
+            bullets: [
+              'Alert on freshness and quality, not only on job failure.',
+              'Track cost by domain or workload, not just by account.',
+              'Set retention deliberately and delete data you do not need.',
+              'Review the top ten queries monthly.',
+            ],
+          },
+          {
+            heading: 'What a small team should skip',
+            paragraphs: [
+              'Skip the real-time streaming layer until a decision actually depends on seconds. Skip the data catalog until there are enough assets to be lost. Skip the multi-tenant platform until there is a second tenant.',
+              'Complexity is a loan against future velocity. Take it only when the interest is clearly worth paying.',
+            ],
+          },
+          {
+            heading: 'A 90-day sequence',
+            paragraphs: [
+              'A realistic first phase is not a six-month platform programme. It is a narrow slice that proves the operating model.',
+            ],
+            bullets: [
+              'Weeks 1 to 2: inventory sources, consumers and decisions; agree on ownership.',
+              'Weeks 3 to 5: land two or three critical sources; add freshness and schema checks.',
+              'Weeks 6 to 8: build the first governed marts and migrate one decision from spreadsheets.',
+              'Weeks 9 to 12: add cost reporting, a runbook and a handover; retire one legacy extract.',
+            ],
+          },
+        ],
+        takeaway:
+          'A good mid-market platform is judged by what the team can operate next quarter, not by how closely it resembles a conference architecture diagram.',
+      },
+    ],
+    ctaTitle: 'Have a platform decision coming up?',
+    ctaBody: 'We can review the architecture and the trade-offs before you commit to a build.',
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Tell us what you are trying to solve.',
+    intro:
+      'A short message is enough. We will reply within one business day and tell you whether a conversation makes sense.',
+    formTitle: 'Send a message',
+    form: {
+      name: 'Full name',
+      email: 'Work email',
+      company: 'Company',
+      country: 'Country',
+      message: 'What are you trying to solve?',
+      messagePlaceholder:
+        'A sentence or two about the problem, the data, and what a good outcome looks like.',
+      consent: 'I agree to the',
+      consentLink: 'privacy policy',
+      submit: 'Send message',
+      submitting: 'Sending...',
+      required: 'Please complete the required fields.',
+      invalidEmail: 'Please enter a valid email address.',
+      shortMessage: 'Please add a little more detail (at least 20 characters).',
+      serverError:
+        'We could not send your message. Please email us directly at mimirsoftwarefactory@gmail.com.',
+      emailFallback: 'Email us directly',
+      privacyNote:
+        'We use your details only to respond to this enquiry. No newsletter, no sharing.',
+    },
+    infoTitle: 'Direct contact',
+    emailLabel: 'Email',
+    locationLabel: 'Location',
+    responseLabel: 'Response time',
+    responseValue: 'Within one business day',
+    bookingTitle: 'Prefer a call?',
+    bookingBody:
+      'Send a message with two time windows and we will confirm a 20-minute call.',
+    bookingCta: 'Ask for a time',
+    nextTitle: 'What happens next',
+    nextSteps: [
+      {
+        number: '01',
+        title: 'We reply',
+        body: 'Within one business day, with a straight answer on fit.',
+      },
+      {
+        number: '02',
+        title: '20-minute call',
+        body: 'We discuss the problem, constraints, timeline and who needs to be involved.',
+      },
+      {
+        number: '03',
+        title: 'Written proposal',
+        body: 'Scope, deliverables, timeline and a fixed fee. No surprises.',
+      },
+    ],
+  },
+  thankYou: {
+    eyebrow: 'Message received',
+    title: 'Thank you. We have your message.',
+    body: 'We will reply within one business day. If your enquiry is urgent, email us directly.',
+    nextTitle: 'While you wait',
+    nextSteps: [
+      'Read how the two-week AI & Data Audit works.',
+      'Look at the reference architectures in the lab.',
+      'Connect with the founder on LinkedIn.',
+    ],
+  },
+  notFound: {
+    title: 'This page is not here.',
+    body: 'The link may be old, or the page may have moved. Try one of the routes below.',
+  },
+  legal: {
+    privacy: {
+      title: 'Privacy policy',
+      updated: 'Last updated: 29 November 2026',
+      intro:
+        'This policy explains how Mímir Software Factory handles personal information when you use this website or contact us.',
+      sections: [
+        {
+          heading: 'Who we are',
+          paragraphs: [
+            'Mímir Software Factory is a data and AI engineering practice based in Sydney, Australia, working with clients in Australia and Latin America. For privacy questions, contact us at mimirsoftwarefactory@gmail.com.',
+          ],
+        },
+        {
+          heading: 'Information we collect',
+          paragraphs: [
+            'We collect the information you choose to provide through the contact form: your name, email address, company, country and message. If you email us, we receive the contents of that email and any attachments.',
+            'Our hosting and analytics providers may collect technical information such as your IP address, browser type, pages visited and referring URL. We use this to keep the site working and understand which pages are useful.',
+          ],
+        },
+        {
+          heading: 'How we use your information',
+          paragraphs: [
+            'We use your information to respond to your enquiry, assess whether there is a fit, provide services if we work together, improve the website, and meet legal or accounting obligations. We do not sell personal information.',
+          ],
+        },
+        {
+          heading: 'Legal bases',
+          paragraphs: [
+            'Depending on your location, we rely on your consent, our legitimate interests in responding to enquiries and operating the website, the performance of a contract, or compliance with legal obligations. This includes the Australian Privacy Principles, the Brazilian LGPD and applicable Latin American data protection laws.',
+          ],
+        },
+        {
+          heading: 'Sharing and processors',
+          paragraphs: [
+            'We use service providers to run the website and communications, including hosting, form processing, scheduling and analytics. These providers process information on our instructions and under their own privacy terms.',
+            'We may also share information with professional advisers or authorities when required by law. We do not sell or rent personal information.',
+          ],
+        },
+        {
+          heading: 'International transfers',
+          paragraphs: [
+            'Our providers may process information in Australia, the United States, the European Union or other countries. Where required, we use contractual or other safeguards for international transfers.',
+          ],
+        },
+        {
+          heading: 'Retention',
+          paragraphs: [
+            'We keep enquiry information for up to 24 months unless we become a client relationship, in which case we keep records for the period required by law and our engagement terms. Analytics data is kept in aggregated or de-identified form where possible.',
+          ],
+        },
+        {
+          heading: 'Security',
+          paragraphs: [
+            'We use access controls, least-privilege access and encryption in transit. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.',
+          ],
+        },
+        {
+          heading: 'Your rights',
+          paragraphs: [
+            'Depending on your location, you may have the right to access, correct, delete or restrict the use of your personal information, object to processing, or request portability. You may also complain to your local data protection authority.',
+            'To exercise a right, email mimirsoftwarefactory@gmail.com. We may need to verify your identity before responding.',
+          ],
+        },
+        {
+          heading: 'Cookies and analytics',
+          paragraphs: [
+            'This site does not use advertising cookies. If privacy-friendly analytics is enabled, it is designed to work without tracking cookies. Our hosting provider may keep standard server logs for security and reliability.',
+          ],
+        },
+        {
+          heading: 'Children',
+          paragraphs: [
+            'This website is intended for business audiences and is not directed to children under 16. We do not knowingly collect personal information from children.',
+          ],
+        },
+        {
+          heading: 'Changes',
+          paragraphs: [
+            'We may update this policy as the business or the law changes. The updated date at the top shows the latest version.',
+          ],
+        },
+        {
+          heading: 'Contact',
+          paragraphs: [
+            'Questions or requests: mimirsoftwarefactory@gmail.com. You can also contact the Office of the Australian Information Commissioner (OAIC), the Brazilian National Data Protection Authority (ANPD) or your local authority.',
+          ],
+        },
+      ],
+    },
+    terms: {
+      title: 'Terms of use',
+      updated: 'Last updated: 29 November 2026',
+      intro:
+        'These terms govern your use of the Mímir Software Factory website. By using the site, you agree to them.',
+      sections: [
+        {
+          heading: 'Website information',
+          paragraphs: [
+            'The content on this site is general information about our services and approach. It is not professional, legal, financial or technical advice, and it is not a substitute for a written engagement agreement.',
+          ],
+        },
+        {
+          heading: 'Engagements',
+          paragraphs: [
+            'Nothing on this website is an offer capable of acceptance. Any engagement is governed by a separate written agreement that sets out scope, deliverables, fees, intellectual property and liability.',
+          ],
+        },
+        {
+          heading: 'Intellectual property',
+          paragraphs: [
+            'Unless stated otherwise, the content, brand and design on this site are owned by Mímir Software Factory. You may view and share links to the site for normal business purposes. You may not copy, republish or use the content commercially without written permission.',
+            'Reference architectures and code samples published in the lab may have their own licence, which will be stated with the material.',
+          ],
+        },
+        {
+          heading: 'Third-party links',
+          paragraphs: [
+            'The site may link to third-party websites and services. We do not control them and are not responsible for their content, availability or privacy practices.',
+          ],
+        },
+        {
+          heading: 'No guarantee of outcomes',
+          paragraphs: [
+            'Case studies, examples and reference designs describe approaches, not promises. Results depend on your data, team, systems and decisions. We do not guarantee a particular business outcome unless a written agreement says so.',
+          ],
+        },
+        {
+          heading: 'Limitation of liability',
+          paragraphs: [
+            'To the extent permitted by law, Mímir Software Factory is not liable for indirect, incidental or consequential loss arising from your use of this website. Nothing in these terms excludes rights that cannot be excluded by law.',
+          ],
+        },
+        {
+          heading: 'Privacy',
+          paragraphs: [
+            'Our handling of personal information is described in the privacy policy. By using the site, you acknowledge that policy.',
+          ],
+        },
+        {
+          heading: 'Governing law',
+          paragraphs: [
+            'These terms are governed by the laws of New South Wales, Australia. The courts of New South Wales have non-exclusive jurisdiction over disputes relating to the website.',
+          ],
+        },
+        {
+          heading: 'Changes',
+          paragraphs: [
+            'We may update these terms from time to time. The updated date at the top shows the latest version. Continued use of the site means you accept the updated terms.',
+          ],
+        },
+        {
+          heading: 'Contact',
+          paragraphs: [
+            'Questions about these terms: mimirsoftwarefactory@gmail.com.',
+          ],
+        },
+      ],
+    },
+  },
+  seo: {
+    home: {
+      title: 'Mímir Software Factory: Data & AI engineering',
+      description:
+        'A founder-led data and AI engineering practice in Sydney, working across Australia and Latin America. Data platforms, analytics and production ML.',
+    },
+    services: {
+      title: 'Data & AI consulting services',
+      description:
+        'AI and data audits, data platforms and AI/ML engineering. Fixed-scope engagements designed to leave your team with a system it can operate.',
+    },
+    audit: {
+      title: 'AI & Data Audit',
+      description:
+        'A two-week, fixed-scope audit that scores AI use cases, reviews data readiness and produces a costed delivery roadmap.',
+    },
+    dataPlatforms: {
+      title: 'Data platform consulting',
+      description:
+        'Pragmatic lakehouse and warehouse design, reliable pipelines, data quality and handover for mid-market teams.',
+    },
+    aiMl: {
+      title: 'AI & ML engineering',
+      description:
+        'Take one high-value model or LLM use case to production with evaluation, deployment, monitoring and a documented handover.',
+    },
+    about: {
+      title: 'About Mímir',
+      description:
+        'A founder-led data and AI engineering practice based in Sydney, working with clients across Australia and Latin America.',
+    },
+    lab: {
+      title: 'Lab & reference architectures',
+      description:
+        'Reference architectures and engineering patterns for data platforms and production AI, published for inspection.',
+    },
+    insights: {
+      title: 'Insights on data platforms & AI',
+      description:
+        'Practical notes on data platforms, AI delivery and the decisions that determine whether a system survives production.',
+    },
+    contact: {
+      title: 'Contact Mímir',
+      description:
+        'Tell us what you are trying to solve. A 20-minute conversation is enough to tell whether there is a fit.',
+    },
+    privacy: {
+      title: 'Privacy policy',
+      description:
+        'How Mímir Software Factory collects, uses and protects personal information.',
+    },
+    terms: {
+      title: 'Terms of use',
+      description: 'The terms that govern use of the Mímir Software Factory website.',
+    },
+  },
+}

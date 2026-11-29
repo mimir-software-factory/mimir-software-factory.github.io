@@ -1,0 +1,1187 @@
+import type { SiteContent } from '../types'
+import { articleSlugs } from '../routes'
+
+export const pt: SiteContent = {
+  locale: 'pt',
+  brand: {
+    name: 'Mímir Software Factory',
+    descriptor: 'Engenharia de dados e IA',
+    tagline: 'Dados e IA feitos para produção.',
+  },
+  nav: {
+    services: 'Serviços',
+    about: 'Sobre',
+    lab: 'Laboratório',
+    insights: 'Artigos',
+    contact: 'Contato',
+    cta: 'Iniciar conversa',
+    menu: 'Abrir menu',
+    close: 'Fechar menu',
+    language: 'Idioma',
+    home: 'Início',
+    primaryLabel: 'Navegação principal',
+    footerLabel: 'Navegação do rodapé',
+  },
+  common: {
+    skipToContent: 'Pular para o conteúdo',
+    startConversation: 'Iniciar conversa',
+    exploreAudit: 'Conhecer a auditoria',
+    seeServices: 'Ver serviços',
+    readMore: 'Ler artigo',
+    readAll: 'Ler todos os artigos',
+    backToInsights: 'Voltar para artigos',
+    talkToFounder: 'Falar com o fundador',
+    viewLab: 'Ver o laboratório',
+    emailUs: 'Enviar e-mail',
+    basedIn: 'Sydney, Austrália · Brasil (remoto)',
+    responseTime: 'Respondemos em até um dia útil.',
+    learnMore: 'Saiba mais',
+    takeaway: 'Conclusão',
+  },
+  footer: {
+    blurb:
+      'Uma consultoria de engenharia de dados e IA liderada pelo fundador. Construímos as plataformas, pipelines e modelos que fazem a IA funcionar fora do demo.',
+    explore: 'Explorar',
+    services: 'Serviços',
+    company: 'Empresa',
+    legal: 'Legal',
+    contact: 'Contato',
+    location: 'Sydney, Austrália · Brasil (remoto)',
+    rights: 'Todos os direitos reservados.',
+    privacy: 'Política de privacidade',
+    terms: 'Termos de uso',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  home: {
+    hero: {
+      eyebrow: 'Engenharia de dados e IA · Sydney e América Latina',
+      title: 'IA que chega à produção.',
+      intro:
+        'A Mímir Software Factory projeta e constrói plataformas de dados, pipelines e modelos que transformam pilotos de IA em sistemas confiáveis para empresas em crescimento na Austrália e na América Latina.',
+      note: 'Liderado pelo fundador · 9+ anos · AWS, Azure e GCP',
+    },
+    proof: [
+      'Engenharia de Dados',
+      'Engenharia de Plataforma',
+      'Machine Learning',
+      'IA Agêntica',
+    ],
+    diagram: {
+      caption: 'Um caminho de produção, não um demo.',
+      nodes: ['Fontes', 'Ingestão', 'Lakehouse', 'Modelos', 'Produção', 'Monitoramento'],
+    },
+    gap: {
+      eyebrow: 'A lacuna',
+      title: 'A maioria dos projetos de IA trava entre o demo e a produção.',
+      intro:
+        'O modelo raramente é o problema. A base de dados, a transição e o modelo operacional costumam ser.',
+      items: [
+        {
+          number: '01',
+          title: 'Pilotos sem caminho para produção',
+          body: 'Um notebook promissor vira uma iniciativa parada porque ninguém é responsável pelos pipelines, pela avaliação, pelo deploy ou pelo monitoramento.',
+        },
+        {
+          number: '02',
+          title: 'Bases de dados que não sustentam a carga',
+          body: 'Fontes fragmentadas, extrações manuais e responsabilidades pouco claras tornam cada modelo mais difícil de construir e de confiar.',
+        },
+        {
+          number: '03',
+          title: 'Transições que perdem o contexto',
+          body: 'Agências saem, consultores rodam e o time herda um sistema que ninguém consegue operar ou explicar.',
+        },
+      ],
+    },
+    audit: {
+      eyebrow: 'Comece aqui',
+      title: 'Uma auditoria de IA e dados em duas semanas.',
+      intro:
+        'Um projeto de escopo fixo para encontrar os casos de uso que valem a pena, expor lacunas de dados e entregar um plano com custos que você pode executar.',
+      duration: '2 semanas · escopo fixo',
+      deliverablesTitle: 'O que você recebe',
+      deliverables: [
+        'Mapa de oportunidades: casos de uso pontuados por valor, viabilidade e risco',
+        'Diagnóstico de maturidade de dados: lacunas, responsáveis e prioridades de correção',
+        'Arquitetura de referência: um alvo pragmático para seu stack e seu time',
+        'Plano de entrega: fases, dependências e pontos de decisão',
+        'Apresentação executiva: uma recomendação clara, não um monte de slides',
+      ],
+      cta: 'Conversar sobre a auditoria',
+      note: 'Cada projeto é dimensionado e orçado individualmente. Você recebe uma proposta por escrito após uma conversa de 20 minutos.',
+    },
+    services: {
+      eyebrow: 'Serviços',
+      title: 'Da ambição com dados a um sistema funcionando.',
+      intro:
+        'Comece com uma auditoria, construa a base ou leve um modelo para produção. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
+      items: [
+        {
+          key: 'audit',
+          number: '01',
+          title: 'Auditoria de IA e Dados',
+          outcome: 'Encontre os casos de uso que valem a pena.',
+          description:
+            'Uma auditoria de duas semanas, com escopo fixo, que pontua oportunidades, expõe lacunas de dados e produz um plano com custos.',
+          deliverables: ['Mapa de oportunidades', 'Diagnóstico de dados', 'Arquitetura alvo', 'Plano de entrega'],
+        },
+        {
+          key: 'dataPlatforms',
+          number: '02',
+          title: 'Plataformas de Dados',
+          outcome: 'Construa a base da qual analytics e IA dependem.',
+          description:
+            'Um lakehouse ou warehouse pragmático, pipelines confiáveis e responsabilidades claras, desenhado para o time que vai operar.',
+          deliverables: ['Decisões de arquitetura', 'Ingestão e transformação', 'Qualidade e observabilidade', 'Transição'],
+        },
+        {
+          key: 'aiMl',
+          number: '03',
+          title: 'Engenharia de IA e ML',
+          outcome: 'Leve um modelo de alto valor para produção.',
+          description:
+            'Um sprint focado com avaliação, implantação, monitoramento e um runbook que seu time pode assumir.',
+          deliverables: ['Conjunto de avaliação', 'Pipeline de modelo ou LLM', 'Deploy e monitoramento', 'Runbook'],
+        },
+      ],
+    },
+    founder: {
+      eyebrow: 'Liderado pelo fundador',
+      title: 'Profissionais sênior, acesso direto.',
+      quote:
+        'Você não precisa de mais uma camada de gerentes de conta. Precisa de alguém que já construiu e operou o sistema.',
+      body: 'A Mímir é liderada por Leandro Alves, engenheiro de dados e IA com mais de 9 anos projetando plataformas de dados em nuvem, pipelines em tempo real e sistemas de ML em produção nas áreas financeira, varejo e industrial. Você trabalha diretamente com ele, da primeira conversa à transição.',
+      name: 'Leandro Alves',
+      role: 'Fundador e consultor principal',
+      credentials: [
+        '9+ anos em engenharia de dados, analytics e ML',
+        'Multi-cloud: AWS, Azure e GCP',
+        'Sistemas financeiros, varejo e indústria',
+        'Base em Sydney, atendendo Austrália e América Latina',
+      ],
+      languages: 'Trabalhamos em inglês, português e espanhol.',
+      cta: 'Ler a história completa',
+    },
+    approach: {
+      eyebrow: 'Como trabalhamos',
+      title: 'Pequeno, sênior e responsável.',
+      intro: 'Um modelo operacional simples, desenhado para reduzir risco e deixar seu time mais forte.',
+      steps: [
+        {
+          number: '01',
+          title: 'Diagnosticar',
+          body: 'Mapeamos o problema, os dados e as restrições antes de propor uma construção.',
+        },
+        {
+          number: '02',
+          title: 'Desenhar',
+          body: 'Concordamos no menor sistema capaz de provar valor, com trade-offs explícitos.',
+        },
+        {
+          number: '03',
+          title: 'Construir',
+          body: 'Entregamos em ciclos curtos, com software funcionando, demos semanais e decisões por escrito.',
+        },
+        {
+          number: '04',
+          title: 'Operar',
+          body: 'Documentamos, monitoramos e fazemos a transição. O código, a infraestrutura e o conhecimento são seus.',
+        },
+      ],
+    },
+    lab: {
+      eyebrow: 'Laboratório',
+      title: 'Trabalho de referência, não promessas de catálogo.',
+      intro:
+        'Publicamos as arquiteturas e os padrões de engenharia que usamos, para você avaliar o raciocínio antes de nos contratar.',
+      items: [
+        {
+          title: 'Lakehouse para médio porte na AWS',
+          body: 'S3 e Iceberg, transformações com dbt, Athena para exploração, Redshift para servir, orquestração e controle de custos.',
+          tag: 'Arquitetura de referência',
+        },
+        {
+          title: 'Harness de avaliação de LLMs',
+          body: 'Uma forma repetível de testar recuperação, prompts e mudanças de modelo contra um conjunto de avaliação específico do negócio antes de publicar.',
+          tag: 'Padrão de engenharia',
+        },
+      ],
+      cta: 'Ver o laboratório',
+    },
+    insights: {
+      eyebrow: 'Artigos',
+      title: 'Notas práticas de trabalho em produção.',
+      intro:
+        'Textos curtos e específicos sobre plataformas de dados, entrega de IA e as decisões que determinam se um sistema sobrevive ao contato com a realidade.',
+    },
+    faq: {
+      eyebrow: 'Perguntas',
+      title: 'O que os compradores costumam perguntar.',
+      items: [
+        {
+          question: 'Como é um projeto típico?',
+          answer:
+            'A maioria começa com a auditoria de IA e dados de duas semanas. Se o caso for forte, avançamos para um sprint de construção com escopo fixo. Também apoiamos times de forma contínua em MLOps ou liderança de dados fracionada.',
+        },
+        {
+          question: 'Quanto custa?',
+          answer:
+            'Cada projeto é dimensionado individualmente. Após uma conversa de 20 minutos, você recebe uma proposta por escrito com entregáveis, cronograma e valor fixo. Sem surpresas.',
+        },
+        {
+          question: 'Vocês trabalham com nosso time e fornecedores atuais?',
+          answer:
+            'Sim. Trabalhamos ao lado de engenheiros internos, times de analytics e fornecedores de nuvem ou BI. Documentamos decisões e evitamos dependência.',
+        },
+        {
+          question: 'Como lidam com segurança de dados e propriedade intelectual?',
+          answer:
+            'Acordamos acessos, ambientes e tratamento de dados antes do início. O código, a infraestrutura e a documentação são seus. Podemos trabalhar dentro da sua conta de nuvem e das suas políticas de segurança.',
+        },
+        {
+          question: 'Não temos certeza se temos dados para IA. Isso é um problema?',
+          answer:
+            'Muitas vezes esse é o achado real. A auditoria expõe lacunas cedo, para você corrigir a base antes de gastar com modelos.',
+        },
+        {
+          question: 'Vocês trabalham remotamente?',
+          answer:
+            'Sim. Atendemos clientes na Austrália e na América Latina, com comunicação assíncrona e sobreposição agendada. Nossa base é Sydney.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Traga o problema, não um briefing polido.',
+      body: 'Uma conversa de 20 minutos basta para saber se faz sentido. Se não fizer, diremos.',
+      primary: 'Iniciar conversa',
+      secondary: 'Ler sobre a auditoria',
+    },
+  },
+  services: {
+    hub: {
+      eyebrow: 'Serviços',
+      title: 'Três formas de sair da ambição com dados para um sistema funcionando.',
+      intro:
+        'Comece com uma auditoria, construa a base ou leve um modelo para produção. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
+      items: [
+        {
+          key: 'audit',
+          number: '01',
+          title: 'Auditoria de IA e Dados',
+          outcome: 'Encontre os casos de uso que valem a pena.',
+          description:
+            'Uma auditoria de duas semanas, com escopo fixo, que pontua oportunidades, expõe lacunas de dados e produz um plano com custos.',
+          deliverables: ['Mapa de oportunidades', 'Diagnóstico de dados', 'Arquitetura alvo', 'Plano de entrega'],
+        },
+        {
+          key: 'dataPlatforms',
+          number: '02',
+          title: 'Plataformas de Dados',
+          outcome: 'Construa a base da qual analytics e IA dependem.',
+          description:
+            'Um lakehouse ou warehouse pragmático, pipelines confiáveis e responsabilidades claras, desenhado para o time que vai operar.',
+          deliverables: ['Decisões de arquitetura', 'Ingestão e transformação', 'Qualidade e observabilidade', 'Transição'],
+        },
+        {
+          key: 'aiMl',
+          number: '03',
+          title: 'Engenharia de IA e ML',
+          outcome: 'Leve um modelo de alto valor para produção.',
+          description:
+            'Um sprint focado com avaliação, implantação, monitoramento e um runbook que seu time pode assumir.',
+          deliverables: ['Conjunto de avaliação', 'Pipeline de modelo ou LLM', 'Deploy e monitoramento', 'Runbook'],
+        },
+      ],
+      processTitle: 'Como definimos o escopo',
+      processIntro: 'Cada projeto é dimensionado individualmente. Uma conversa curta basta para definir o trabalho corretamente.',
+      process: [
+        {
+          number: '01',
+          title: 'Conversa de 20 minutos',
+          body: 'Discutimos o problema, as restrições, o prazo e quem precisa estar envolvido.',
+        },
+        {
+          number: '02',
+          title: 'Proposta por escrito',
+          body: 'Em até dois dias úteis você recebe escopo, entregáveis, cronograma e valor fixo.',
+        },
+        {
+          number: '03',
+          title: 'Contrato de escopo fixo',
+          body: 'Concordamos nos critérios de sucesso, acessos e data de início. Sem surpresas por hora.',
+        },
+      ],
+      faqTitle: 'Perguntas frequentes',
+      faqs: [
+        {
+          question: 'Vocês fazem alocação de profissionais?',
+          answer:
+            'Não como padrão. Preferimos resultados com escopo fixo. Para trabalho contínuo, oferecemos um acordo mensal de MLOps ou liderança de dados fracionada.',
+        },
+        {
+          question: 'Podemos começar com algo pequeno?',
+          answer:
+            'Sim. A auditoria foi desenhada como um primeiro passo de baixo risco. Ela produz um plano que você pode executar conosco ou com outro time.',
+        },
+        {
+          question: 'Quais indústrias vocês conhecem melhor?',
+          answer:
+            'Financeiro, varejo e operações industriais, com experiência adicional em consultoria e times de tecnologia. Os padrões de engenharia se transferem; o contexto do domínio faz parte do diagnóstico.',
+        },
+      ],
+      ctaTitle: 'Não sabe qual projeto faz sentido?',
+      ctaBody: 'Conte o que você está tentando resolver. Recomendamos o menor próximo passo útil.',
+    },
+    audit: {
+      eyebrow: 'Auditoria de IA e Dados',
+      title: 'Encontre os casos de uso que valem a pena.',
+      intro:
+        'Uma auditoria de duas semanas, com escopo fixo, para times que precisam de uma resposta clara sobre onde IA e dados podem gerar valor, e o que será necessário para chegar lá.',
+      forWhoTitle: 'Para quem é',
+      forWho: [
+        'Lideranças avaliando um investimento em IA',
+        'Times de dados com fontes fragmentadas e prioridades pouco claras',
+        'Empresas que já rodaram um piloto e precisam de um caminho para produção',
+      ],
+      problemTitle: 'O problema',
+      problem:
+        'Propostas de IA muitas vezes começam com uma tecnologia procurando um problema. A auditoria começa pelo resultado de negócio e depois testa se os dados, o modelo operacional e a economia sustentam a ideia.',
+      deliverablesTitle: 'Entregáveis',
+      deliverables: [
+        {
+          title: 'Mapa de oportunidades',
+          body: 'Casos de uso pontuados por valor de negócio, maturidade de dados, esforço e risco.',
+        },
+        {
+          title: 'Diagnóstico de maturidade de dados',
+          body: 'Inventário de fontes, lacunas de qualidade, responsáveis e prioridades de correção.',
+        },
+        {
+          title: 'Arquitetura alvo',
+          body: 'Uma arquitetura de referência pragmática que caiba no seu stack, time e restrições.',
+        },
+        {
+          title: 'Plano de entrega',
+          body: 'Um plano por fases, com dependências, pontos de decisão e a primeira construção recomendada.',
+        },
+        {
+          title: 'Apresentação executiva',
+          body: 'Uma recomendação clara e os trade-offs por trás dela.',
+        },
+      ],
+      processTitle: 'Como as duas semanas funcionam',
+      process: [
+        {
+          number: '01',
+          title: 'Enquadrar',
+          body: 'Entrevistas com stakeholders de negócio e tecnologia. Critérios de sucesso, restrições e prazo de decisão.',
+        },
+        {
+          number: '02',
+          title: 'Inspecionar',
+          body: 'Dados, sistemas, acessos e iniciativas existentes. Procuramos evidências, não opiniões.',
+        },
+        {
+          number: '03',
+          title: 'Pontuar',
+          body: 'Casos de uso avaliados por valor, viabilidade, risco e tempo até a evidência.',
+        },
+        {
+          number: '04',
+          title: 'Recomendar',
+          body: 'Um plano por escrito e uma apresentação executiva. Você sai com uma decisão, não com um deck.',
+        },
+      ],
+      outcomesTitle: 'O que muda',
+      outcomes: [
+        'Uma lista priorizada de casos de uso',
+        'Uma visão realista da maturidade dos dados',
+        'Uma arquitetura alvo e a primeira construção',
+        'Um plano que seu time pode assumir',
+      ],
+      faqTitle: 'Perguntas sobre a auditoria',
+      faqs: [
+        {
+          question: 'É uma auditoria técnica ou de negócio?',
+          answer:
+            'As duas coisas. Avaliamos valor de negócio e viabilidade técnica juntos, porque cada um isolado leva a decisões ruins.',
+        },
+        {
+          question: 'Precisamos ter dados limpos primeiro?',
+          answer:
+            'Não. Esperamos lacunas. A auditoria mostra quais lacunas importam e quais podem esperar.',
+        },
+        {
+          question: 'O que vocês precisam de nós?',
+          answer:
+            'Um patrocinador, acesso às pessoas que conhecem os dados e sistemas, e algumas horas de tempo dos stakeholders ao longo de duas semanas.',
+        },
+        {
+          question: 'O que acontece depois da auditoria?',
+          answer:
+            'Você pode executar o plano com seu time, conosco ou com outro fornecedor. Se construirmos juntos, o valor da auditoria é abatido da implementação.',
+        },
+      ],
+      ctaTitle: 'Comece com uma decisão clara.',
+      ctaBody: 'Uma conversa de 20 minutos basta para saber se uma auditoria é o próximo passo certo.',
+    },
+    dataPlatforms: {
+      eyebrow: 'Plataformas de Dados',
+      title: 'Construa a base da qual analytics e IA dependem.',
+      intro:
+        'Projete e entregue uma plataforma de dados pragmática, seja lakehouse ou warehouse, batch ou streaming, que seu time consiga operar, pagar e estender.',
+      forWhoTitle: 'Para quem é',
+      forWho: [
+        'Empresas que cresceram além de planilhas e extrações manuais',
+        'Times com warehouses, lakes e ferramentas de BI fragmentados',
+        'Organizações se preparando para IA, mas travadas por qualidade e acesso a dados',
+      ],
+      problemTitle: 'O problema',
+      problem:
+        'Uma plataforma não é uma compra de ferramenta. É um conjunto de decisões sobre responsabilidade, modelagem, ingestão, qualidade, custo e acesso. Se essas decisões estiverem erradas, todo projeto seguinte paga a conta.',
+      deliverablesTitle: 'Entregáveis',
+      deliverables: [
+        {
+          title: 'Arquitetura e registro de decisões',
+          body: 'Um desenho alvo com os trade-offs escritos, não implícitos.',
+        },
+        {
+          title: 'Ingestão e transformação',
+          body: 'Pipelines para as fontes que importam, com schemas, testes e responsáveis claros.',
+        },
+        {
+          title: 'Modelagem e qualidade de dados',
+          body: 'Um modelo em que seus analistas possam confiar, com checagens que falham de forma visível.',
+        },
+        {
+          title: 'Orquestração e observabilidade',
+          body: 'Agendas, retries, alertas e os pequenos detalhes operacionais que decidem se uma plataforma sobrevive.',
+        },
+        {
+          title: 'Documentação e transição',
+          body: 'Runbooks, diagramas e uma passagem de conhecimento com o time que vai operar.',
+        },
+      ],
+      processTitle: 'Como construímos',
+      process: [
+        {
+          number: '01',
+          title: 'Diagnosticar',
+          body: 'Inventariar fontes, consumidores, dores atuais e as decisões já restritas.',
+        },
+        {
+          number: '02',
+          title: 'Desenhar',
+          body: 'Escolher a menor arquitetura que atende os próximos 12 meses, não os próximos cinco anos.',
+        },
+        {
+          number: '03',
+          title: 'Construir',
+          body: 'Entregar em fatias verticais com dados funcionando, testes e demos semanais.',
+        },
+        {
+          number: '04',
+          title: 'Transição',
+          body: 'Documentar, monitorar e treinar o time. A plataforma não deve depender de nós.',
+        },
+      ],
+      outcomesTitle: 'O que muda',
+      outcomes: [
+        'Uma plataforma que seu time consegue operar',
+        'Menos extrações manuais e falhas silenciosas',
+        'Responsabilidades e checagens de qualidade claras',
+        'Um modelo de custo que você consegue defender',
+      ],
+      faqTitle: 'Perguntas sobre plataformas',
+      faqs: [
+        {
+          question: 'Com qual nuvem vocês trabalham?',
+          answer:
+            'AWS, Azure e GCP. Escolhemos com base nos seus investimentos, time e restrições atuais, não em uma parceria.',
+        },
+        {
+          question: 'Vocês trabalham com nosso stack atual?',
+          answer:
+            'Sim. Preferimos melhorar o que você tem antes de adicionar ferramentas. Trocar tudo raramente é o caminho mais barato.',
+        },
+        {
+          question: 'Vocês constroem dashboards?',
+          answer:
+            'Construímos os modelos e, quando necessário, a camada semântica e os dashboards. Não somos uma fábrica de dashboards; o objetivo é uma camada de decisão confiável.',
+        },
+        {
+          question: 'Como vocês controlam o custo de nuvem?',
+          answer:
+            'Custo é uma restrição de projeto desde o primeiro dia: layout de armazenamento, padrões de consulta, dimensionamento do warehouse, retenção e isolamento de workloads. Deixamos um modelo de custo, não uma fatura surpresa.',
+        },
+      ],
+      ctaTitle: 'Corrija a base antes do próximo modelo.',
+      ctaBody: 'Conte o que está quebrando. Diremos se é um problema de plataforma ou algo menor.',
+    },
+    aiMl: {
+      eyebrow: 'Engenharia de IA e ML',
+      title: 'Leve um modelo de alto valor para produção.',
+      intro:
+        'Um sprint de construção focado que transforma um caso de uso validado em um sistema monitorado e documentado que seu time consegue operar.',
+      forWhoTitle: 'Para quem é',
+      forWho: [
+        'Times com um protótipo promissor e nenhum caminho para produção',
+        'Empresas que precisam de um processo repetível de avaliação e implantação',
+        'Times de produto e dados adicionando recursos de ML ou LLM a um produto existente',
+      ],
+      problemTitle: 'O problema',
+      problem:
+        'Um notebook não é um produto. Produção exige avaliação, contratos de dados, implantação, monitoramento, rollback e um responsável claro. Construímos essas peças em torno de um caso de uso.',
+      deliverablesTitle: 'Entregáveis',
+      deliverables: [
+        {
+          title: 'Enquadramento do problema e métricas de sucesso',
+          body: 'Uma definição mensurável do que é bom, incluindo o custo de errar.',
+        },
+        {
+          title: 'Baseline e conjunto de avaliação',
+          body: 'Um baseline simples primeiro, depois um conjunto de avaliação representativo que você pode reutilizar.',
+        },
+        {
+          title: 'Pipeline de modelo ou LLM',
+          body: 'O menor pipeline que atende ao padrão de qualidade, com contratos de dados e prompts.',
+        },
+        {
+          title: 'Implantação e monitoramento',
+          body: 'Um caminho de produção com rollback, checagens de qualidade e visibilidade de custo.',
+        },
+        {
+          title: 'Runbook e transição',
+          body: 'O que observar, o que mudar e como investigar uma regressão.',
+        },
+      ],
+      processTitle: 'Como construímos',
+      process: [
+        {
+          number: '01',
+          title: 'Enquadrar',
+          body: 'Definir o usuário, a decisão, a métrica e os modos de falha aceitáveis.',
+        },
+        {
+          number: '02',
+          title: 'Baseline',
+          body: 'Construir o baseline mais simples e crível, e um conjunto de avaliação antes de otimizar.',
+        },
+        {
+          number: '03',
+          title: 'Construir',
+          body: 'Iterar no modelo ou pipeline com evidência semanal, não com opinião.',
+        },
+        {
+          number: '04',
+          title: 'Operar',
+          body: 'Implantar, monitorar, documentar e fazer a transição. Deixar o time capaz de operar.',
+        },
+      ],
+      outcomesTitle: 'O que muda',
+      outcomes: [
+        'Um sistema funcionando com qualidade mensurável',
+        'Um conjunto de avaliação que você pode reutilizar',
+        'Monitoramento e rollback',
+        'Um time que entende o sistema',
+      ],
+      faqTitle: 'Perguntas sobre entrega de IA/ML',
+      faqs: [
+        {
+          question: 'Vocês constroem aplicações com LLM?',
+          answer:
+            'Sim, quando é a ferramenta certa. Focamos em recuperação, avaliação, custo e confiabilidade, não em demos.',
+        },
+        {
+          question: 'Vocês oferecem suporte contínuo?',
+          answer:
+            'Sim, por meio de um acordo mensal de MLOps ou liderança de dados fracionada quando faz sentido.',
+        },
+        {
+          question: 'Quem é dono do modelo e do código?',
+          answer:
+            'Você. Documentamos e transferimos tudo o que construímos, incluindo conjuntos de avaliação e runbooks.',
+        },
+        {
+          question: 'E se o modelo não atingir a meta?',
+          answer:
+            'Acordamos critérios de interrupção antes da construção. Se a evidência disser para parar, paramos e entregamos os achados em vez de estender o projeto.',
+        },
+      ],
+      ctaTitle: 'Um caso de uso, levado a sério.',
+      ctaBody: 'Traga o protótipo ou o problema. Diremos o que produção realmente exige.',
+    },
+  },
+  about: {
+    eyebrow: 'Sobre a Mímir',
+    title: 'Um estúdio pequeno para trabalho sério de dados e IA.',
+    intro:
+      'A Mímir Software Factory é uma consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e clientes na Austrália e na América Latina.',
+    storyTitle: 'Por que Mímir',
+    story: [
+      'O nome vem da mitologia nórdica: Mímir era o guardião do poço da sabedoria. A ideia é simples: boas decisões começam com uma compreensão profunda e honesta dos dados.',
+      'Somos deliberadamente pequenos. Você trabalha diretamente com o fundador, não com um time de entrega rotativo. Isso significa menos transições, decisões mais rápidas e responsabilidade pelo resultado.',
+      'Nosso trabalho fica onde engenharia de dados, analytics e machine learning se encontram: as fundações pouco glamourosas que determinam se um sistema de IA sobrevive à produção.',
+    ],
+    valuesTitle: 'O que valorizamos',
+    values: [
+      {
+        title: 'Evidência acima de hype',
+        body: 'Testamos o caso de negócio antes de escrever código de modelo.',
+      },
+      {
+        title: 'Chato onde importa',
+        body: 'Pipelines confiáveis, responsabilidade clara e decisões documentadas vencem demos espertos.',
+      },
+      {
+        title: 'Sem dependência',
+        body: 'O código, a infraestrutura e o conhecimento são seus. Documentamos enquanto construímos.',
+      },
+      {
+        title: 'Comunicação direta',
+        body: 'Linguagem simples, trade-offs claros e nenhuma camada de gerente de conta.',
+      },
+    ],
+    guaranteesTitle: 'Como reduzimos o risco',
+    guarantees: [
+      'Escopo e valor fixos acordados antes do início',
+      'Demos semanais e registros escritos de decisão',
+      'O código, a infraestrutura e a documentação são seus',
+      'Uma transição documentada, não uma dependência',
+      'Critérios explícitos de interrupção em cada construção',
+    ],
+    founderTitle: 'O fundador',
+    founderName: 'Leandro Alves',
+    founderRole: 'Fundador e consultor principal',
+    founderBody:
+      'Engenheiro de dados e IA com mais de 9 anos projetando plataformas de dados em nuvem, pipelines em tempo real e sistemas de ML em produção. Formado em Engenharia pela UFSC, Brasil. Base em Sydney, atendendo clientes na Austrália e na América Latina.',
+    credentialsTitle: 'Formação',
+    credentials: [
+      'AWS, Azure e GCP',
+      'Engenharia de dados, analytics e MLOps',
+      'Sistemas financeiros, varejo e indústria',
+      'Graduação em Engenharia pela UFSC, Brasil',
+    ],
+    languagesTitle: 'Idiomas',
+    languagesBody: 'Trabalhamos em inglês, português e espanhol.',
+    ctaTitle: 'Uma conversa direta, não um processo de vendas.',
+    ctaBody: 'Conte o que você está tentando resolver. Diremos se somos o encaixe certo.',
+  },
+  lab: {
+    eyebrow: 'Laboratório',
+    title: 'Trabalho de referência que você pode inspecionar.',
+    intro:
+      'Publicamos as arquiteturas e os padrões de engenharia por trás do nosso trabalho. É uma forma de avaliar o raciocínio antes de um projeto pago.',
+    architecturesTitle: 'Arquiteturas de referência',
+    problemLabel: 'Problema',
+    approachLabel: 'Abordagem',
+    resultLabel: 'Resultado',
+    architectures: [
+      {
+        title: 'Lakehouse para médio porte na AWS',
+        tag: 'Arquitetura de referência',
+        problem:
+          'Analytics espalhado entre bancos operacionais, planilhas e um warehouse legado, sem uma definição compartilhada de verdade.',
+        approach:
+          'S3 e Iceberg para armazenamento, dbt para transformação, Athena para exploração, Redshift para servir, orquestração e guardrails de custo.',
+        result:
+          'Um desenho de referência para um time pequeno de dados que precisa de confiabilidade sem um departamento de plataforma.',
+      },
+      {
+        title: 'Harness de avaliação de LLMs',
+        tag: 'Padrão de engenharia',
+        problem:
+          'Times publicam mudanças de prompt e recuperação sem uma forma repetível de medir se a qualidade melhorou ou regrediu.',
+        approach:
+          'Um conjunto de avaliação específico do negócio, pontuação automatizada, checagens de regressão e um gate de release ligado à métrica que importa.',
+        result:
+          'Um padrão para tratar mudanças de LLM como mudanças de software, com evidência em vez de intuição.',
+      },
+    ],
+    sampleTitle: 'Como é uma auditoria de exemplo',
+    sampleBody:
+      'O resultado da auditoria é um documento de trabalho, não um deck. Um pacote típico inclui:',
+    sampleItems: [
+      'Sumário executivo e recomendação',
+      'Modelo de pontuação de casos de uso',
+      'Achados de maturidade de dados',
+      'Arquitetura alvo',
+      'Plano por fases e pontos de decisão',
+      'Riscos, premissas e questões abertas',
+    ],
+    note: 'Estes são desenhos de referência, não estudos de caso de clientes. Trabalhos de clientes são confidenciais, a menos que tenhamos permissão escrita para publicar.',
+    ctaTitle: 'Quer testar o raciocínio?',
+    ctaBody: 'Traga um problema real. Mostramos como abordaríamos antes de você se comprometer com uma construção.',
+  },
+  insights: {
+    eyebrow: 'Artigos',
+    title: 'Notas práticas de trabalho em produção.',
+    intro:
+      'Textos curtos e específicos sobre plataformas de dados, entrega de IA e as decisões que determinam se um sistema sobrevive ao contato com a realidade.',
+    articles: [
+      {
+        slug: articleSlugs.pilots.pt,
+        title: 'Por que pilotos de IA param antes da produção',
+        excerpt:
+          'O modelo raramente é o motivo. O modelo operacional, os contratos de dados e a responsabilidade costumam ser.',
+        date: '2026-11-20',
+        readingTime: '7 min de leitura',
+        category: 'Entrega de IA',
+        intro:
+          'A maioria dos pilotos de IA não falha porque o modelo é ruim. Falha porque a organização não consegue levar o modelo para produção.',
+        sections: [
+          {
+            heading: 'O demo é a parte fácil',
+            paragraphs: [
+              'Um demo funciona porque alguém curou os dados, escolheu o caminho feliz e removeu as restrições operacionais. Produção é o oposto: entradas bagunçadas, falhas parciais, orçamentos de latência, revisões de segurança e um time que precisa responder perguntas às 9h de segunda-feira.',
+              'A lacuna geralmente não é um algoritmo melhor. É o trabalho pouco glamouroso ao redor do modelo: contratos de dados, avaliação, implantação, monitoramento e responsabilidade.',
+            ],
+          },
+          {
+            heading: 'Ponto de falha um: contratos de dados',
+            paragraphs: [
+              'Um modelo é tão confiável quanto os dados que recebe. Em um piloto, os dados costumam ser uma extração estática. Em produção, chegam de sistemas que mudam sem aviso.',
+              'Um contrato de dados torna as premissas explícitas: schema, frescor, limites de qualidade, responsáveis e o que acontece quando uma checagem falha. Sem isso, cada mudança upstream vira uma regressão silenciosa.',
+            ],
+            bullets: [
+              'Quem é responsável por cada fonte e quem é chamado quando ela quebra?',
+              'Qual frescor e completude são necessários para o modelo ser válido?',
+              'Quais checagens bloqueiam uma execução e quais apenas alertam?',
+            ],
+          },
+          {
+            heading: 'Ponto de falha dois: responsabilidade',
+            paragraphs: [
+              'Pilotos muitas vezes têm um dono temporário: um cientista de dados, um consultor ou um pequeno time de inovação. Produção precisa de um dono permanente. Alguém precisa ser responsável pelo modelo, pelo pipeline, pelo monitoramento e pela decisão de retreinar ou aposentar.',
+              'Se esse dono não está claro, o sistema se degrada em silêncio. Alertas vão para uma caixa compartilhada, dashboards são ignorados e o modelo continua no ar muito depois de suas premissas terem expirado.',
+            ],
+          },
+          {
+            heading: 'Ponto de falha três: avaliação',
+            paragraphs: [
+              'Um único número de acurácia não é uma estratégia de avaliação. Produção precisa de um conjunto representativo, um baseline, resultados por segmento e uma ligação clara com a métrica de negócio.',
+              'Para sistemas com LLM, a avaliação é ainda mais importante porque a saída é aberta. Você precisa detectar regressões em recuperação, prompts e versões de modelo antes dos usuários.',
+            ],
+            bullets: [
+              'Qual é o baseline e o que significa “melhor”?',
+              'Quais segmentos ou casos extremos não podem regredir?',
+              'Que evidência faria você parar ou fazer rollback?',
+            ],
+          },
+          {
+            heading: 'Um caminho menor para produção',
+            paragraphs: [
+              'O caminho mais seguro costuma ser menor do que o roadmap original: um caso de uso, um responsável, um conjunto de avaliação e uma restrição de produção por vez.',
+              'Comece pela decisão que o sistema apoia, não pelo modelo. Defina o custo do erro. Construa o baseline mais simples. Coloque atrás de uma interface real. Meça no lugar onde gera valor.',
+            ],
+            bullets: [
+              'Escolha um caso de uso com resultado de negócio mensurável.',
+              'Escreva o contrato de dados e o conjunto de avaliação antes de otimizar.',
+              'Implante para um público limitado com caminho de rollback.',
+              'Monitore qualidade, custo e uso desde o primeiro dia.',
+              'Faça a transição com runbook e um responsável nomeado.',
+            ],
+          },
+          {
+            heading: 'Perguntas antes do próximo piloto',
+            paragraphs: [
+              'Se uma proposta não responde a estas perguntas, é um plano de demo, não um plano de produção.',
+            ],
+            bullets: [
+              'Quem é responsável pelos dados, pelo modelo e pelo serviço depois do lançamento?',
+              'Qual é o conjunto de avaliação e quem o mantém?',
+              'O que acontece quando o modelo erra, fica lento ou fica caro?',
+              'Qual sistema será desativado se isso funcionar?',
+              'O que faria a gente parar?',
+            ],
+          },
+        ],
+        takeaway:
+          'IA em produção é tanto um problema de modelo operacional quanto de modelagem. Os times que vencem tornam as partes chatas explícitas cedo.',
+      },
+      {
+        slug: articleSlugs.lakehouse.pt,
+        title: 'Uma arquitetura lakehouse pragmática para empresas de médio porte',
+        excerpt:
+          'Um time pequeno não precisa de um departamento de plataforma. Precisa de um pequeno número de decisões bem tomadas.',
+        date: '2026-11-12',
+        readingTime: '9 min de leitura',
+        category: 'Plataformas de dados',
+        intro:
+          'A maioria das plataformas de dados de médio porte falha pelo mesmo motivo: copia uma arquitetura enterprise sem o time enterprise para operá-la. Um desenho menor e mais claro costuma ser melhor.',
+        sections: [
+          {
+            heading: 'Comece pelas decisões, não pelas ferramentas',
+            paragraphs: [
+              'Uma plataforma de dados é um conjunto de decisões sobre responsabilidade, armazenamento, modelagem, ingestão, qualidade, acesso e custo. Ferramentas são como essas decisões são implementadas, não um substituto para tomá-las.',
+              'Antes de escolher um warehouse ou formato de tabela, escreva as próximas três perguntas que o negócio precisa responder. Se a arquitetura não facilita essas perguntas, provavelmente está superdimensionada.',
+            ],
+          },
+          {
+            heading: 'Uma arquitetura de referência que cabe em um time pequeno',
+            paragraphs: [
+              'Um lakehouse pragmático para médio porte pode ser pequeno: armazenamento de objetos, formato de tabela aberto, camada de transformação, camada SQL de serving e um agendador. O objetivo é uma plataforma que uma ou duas pessoas consigam operar sem um departamento dedicado.',
+              'O desenho abaixo assume ingestão batch, poucas fontes importantes e uma camada de BI que já existe. Streaming pode entrar depois, quando houver uma necessidade real de latência.',
+            ],
+          },
+          {
+            heading: 'Ingestão: torne o contrato da fonte explícito',
+            paragraphs: [
+              'A ingestão é onde começa a maior parte da dívida de uma plataforma. Cada fonte deve ter um responsável, um schema, uma expectativa de frescor e um caminho de falha.',
+              'Comece pelas fontes que alimentam uma decisão real. Evite ingerir tudo “por via das dúvidas”; dados não usados ainda custam dinheiro, atenção e superfície de segurança.',
+            ],
+            bullets: [
+              'Aterrisse dados brutos de forma imutável antes de transformar.',
+              'Registre mudanças de schema em vez de forçar silenciosamente.',
+              'Separe falhas de ingestão de falhas de transformação.',
+              'Faça backfills serem uma operação normal, não um incidente.',
+            ],
+          },
+          {
+            heading: 'Armazenamento e transformação: mantenha as camadas honestas',
+            paragraphs: [
+              'Use formatos abertos e camadas estilo medallion apenas se o time entender por quê. Uma camada bruta preserva a verdade da fonte. Uma camada modelada serve decisões. Tudo no meio precisa justificar seu lugar.',
+              'dbt ou uma camada de transformação equivalente dá controle de versão, testes e documentação. Isso importa mais do que o warehouse específico.',
+            ],
+            bullets: [
+              'Bruto: zona de aterrissagem imutável com linhagem.',
+              'Staging: tipado, deduplicado e levemente limpo.',
+              'Marts: conceitos de negócio com testes e responsáveis.',
+              'Evite um schema “diversos”; ele vira a nova planilha.',
+            ],
+          },
+          {
+            heading: 'Serving: separe o warehouse do espaço de trabalho',
+            paragraphs: [
+              'Analistas precisam de uma camada semântica estável; cientistas de dados precisam de espaço para explorar. Colocar os dois no mesmo warehouse superdimensionado gera custo e disputa.',
+              'Use uma camada de serving para métricas governadas e dashboards, e um caminho separado de exploração para trabalho ad-hoc com guardrails. As ferramentas exatas importam menos do que a separação de responsabilidades.',
+            ],
+          },
+          {
+            heading: 'Orquestração, observabilidade e custo',
+            paragraphs: [
+              'Um agendador não é observabilidade. Você precisa saber se os dados chegaram, se são válidos e se alguém os usa.',
+              'Custo é uma restrição de projeto. Layout de armazenamento, padrões de consulta, dimensionamento, retenção e isolamento de workloads importam. Um modelo de custo que o time financeiro entende faz parte do entregável.',
+            ],
+            bullets: [
+              'Alertar sobre frescor e qualidade, não só sobre falha de job.',
+              'Acompanhar custo por domínio ou workload, não só por conta.',
+              'Definir retenção de propósito e apagar o que não precisa.',
+              'Revisar as dez consultas mais caras todo mês.',
+            ],
+          },
+          {
+            heading: 'O que um time pequeno deve pular',
+            paragraphs: [
+              'Pule a camada de streaming em tempo real até uma decisão realmente depender de segundos. Pule o catálogo de dados até haver ativos suficientes para se perder. Pule a plataforma multi-tenant até existir um segundo tenant.',
+              'Complexidade é um empréstimo contra a velocidade futura. Só faça se os juros valerem a pena.',
+            ],
+          },
+          {
+            heading: 'Uma sequência de 90 dias',
+            paragraphs: [
+              'Uma primeira fase realista não é um programa de plataforma de seis meses. É uma fatia estreita que prova o modelo operacional.',
+            ],
+            bullets: [
+              'Semanas 1 a 2: inventariar fontes, consumidores e decisões; acordar responsáveis.',
+              'Semanas 3 a 5: aterrissar duas ou três fontes críticas; adicionar checagens de frescor e schema.',
+              'Semanas 6 a 8: construir os primeiros marts governados e migrar uma decisão das planilhas.',
+              'Semanas 9 a 12: adicionar relatório de custo, runbook e transição; aposentar uma extração legada.',
+            ],
+          },
+        ],
+        takeaway:
+          'Uma boa plataforma de médio porte é julgada pelo que o time consegue operar no próximo trimestre, não por quão parecida é com um diagrama de conferência.',
+      },
+    ],
+    ctaTitle: 'Tem uma decisão de plataforma chegando?',
+    ctaBody: 'Podemos revisar a arquitetura e os trade-offs antes de você se comprometer com uma construção.',
+  },
+  contact: {
+    eyebrow: 'Contato',
+    title: 'Conte o que você está tentando resolver.',
+    intro:
+      'Uma mensagem curta basta. Respondemos em até um dia útil e dizemos se faz sentido conversar.',
+    formTitle: 'Enviar mensagem',
+    form: {
+      name: 'Nome completo',
+      email: 'E-mail de trabalho',
+      company: 'Empresa',
+      country: 'País',
+      message: 'O que você está tentando resolver?',
+      messagePlaceholder:
+        'Uma ou duas frases sobre o problema, os dados e como seria um bom resultado.',
+      consent: 'Concordo com a',
+      consentLink: 'política de privacidade',
+      submit: 'Enviar mensagem',
+      submitting: 'Enviando...',
+      required: 'Por favor, preencha os campos obrigatórios.',
+      invalidEmail: 'Por favor, informe um e-mail válido.',
+      shortMessage: 'Por favor, adicione um pouco mais de detalhe (pelo menos 20 caracteres).',
+      serverError:
+        'Não conseguimos enviar sua mensagem. Envie um e-mail diretamente para mimirsoftwarefactory@gmail.com.',
+      emailFallback: 'Enviar e-mail diretamente',
+      privacyNote:
+        'Usamos seus dados apenas para responder a este contato. Sem newsletter, sem compartilhamento.',
+    },
+    infoTitle: 'Contato direto',
+    emailLabel: 'E-mail',
+    locationLabel: 'Localização',
+    responseLabel: 'Tempo de resposta',
+    responseValue: 'Em até um dia útil',
+    bookingTitle: 'Prefere uma conversa?',
+    bookingBody:
+      'Envie uma mensagem com duas janelas de horário e confirmamos uma conversa de 20 minutos.',
+    bookingCta: 'Pedir um horário',
+    nextTitle: 'O que acontece a seguir',
+    nextSteps: [
+      {
+        number: '01',
+        title: 'Respondemos',
+        body: 'Em até um dia útil, com uma resposta direta sobre encaixe.',
+      },
+      {
+        number: '02',
+        title: 'Conversa de 20 minutos',
+        body: 'Discutimos o problema, as restrições, o prazo e quem precisa estar envolvido.',
+      },
+      {
+        number: '03',
+        title: 'Proposta por escrito',
+        body: 'Escopo, entregáveis, cronograma e valor fixo. Sem surpresas.',
+      },
+    ],
+  },
+  thankYou: {
+    eyebrow: 'Mensagem recebida',
+    title: 'Obrigado. Recebemos sua mensagem.',
+    body: 'Responderemos em até um dia útil. Se for urgente, envie um e-mail diretamente.',
+    nextTitle: 'Enquanto isso',
+    nextSteps: [
+      'Leia como funciona a auditoria de IA e dados de duas semanas.',
+      'Veja as arquiteturas de referência no laboratório.',
+      'Conecte-se com o fundador no LinkedIn.',
+    ],
+  },
+  notFound: {
+    title: 'Esta página não está aqui.',
+    body: 'O link pode estar antigo ou a página pode ter mudado. Tente uma das rotas abaixo.',
+  },
+  legal: {
+    privacy: {
+      title: 'Política de privacidade',
+      updated: 'Última atualização: 29 de novembro de 2026',
+      intro:
+        'Esta política explica como a Mímir Software Factory trata informações pessoais quando você usa este site ou entra em contato.',
+      sections: [
+        {
+          heading: 'Quem somos',
+          paragraphs: [
+            'A Mímir Software Factory é uma consultoria de engenharia de dados e IA com base em Sydney, Austrália, atendendo clientes na Austrália e na América Latina. Para questões de privacidade, fale com a gente em mimirsoftwarefactory@gmail.com.',
+          ],
+        },
+        {
+          heading: 'Informações que coletamos',
+          paragraphs: [
+            'Coletamos as informações que você escolhe fornecer pelo formulário de contato: nome, e-mail, empresa, país e mensagem. Se você enviar um e-mail, recebemos o conteúdo e os anexos.',
+            'Nossos provedores de hospedagem e analytics podem coletar informações técnicas, como endereço IP, tipo de navegador, páginas visitadas e URL de origem. Usamos isso para manter o site funcionando e entender quais páginas são úteis.',
+          ],
+        },
+        {
+          heading: 'Como usamos suas informações',
+          paragraphs: [
+            'Usamos suas informações para responder ao contato, avaliar se há encaixe, prestar serviços se trabalharmos juntos, melhorar o site e cumprir obrigações legais ou contábeis. Não vendemos informações pessoais.',
+          ],
+        },
+        {
+          heading: 'Bases legais',
+          paragraphs: [
+            'Dependendo da sua localização, usamos seu consentimento, nossos interesses legítimos em responder contatos e operar o site, a execução de um contrato ou o cumprimento de obrigações legais. Isso inclui os Princípios Australianos de Privacidade, a LGPD brasileira e leis aplicáveis de proteção de dados na América Latina.',
+          ],
+        },
+        {
+          heading: 'Compartilhamento e operadores',
+          paragraphs: [
+            'Usamos provedores para operar o site e as comunicações, incluindo hospedagem, processamento de formulários, agendamento e analytics. Esses provedores processam informações sob nossas instruções e seus próprios termos de privacidade.',
+            'Também podemos compartilhar informações com consultores profissionais ou autoridades quando exigido por lei. Não vendemos nem alugamos informações pessoais.',
+          ],
+        },
+        {
+          heading: 'Transferências internacionais',
+          paragraphs: [
+            'Nossos provedores podem processar informações na Austrália, nos Estados Unidos, na União Europeia ou em outros países. Quando necessário, usamos salvaguardas contratuais ou outras para transferências internacionais.',
+          ],
+        },
+        {
+          heading: 'Retenção',
+          paragraphs: [
+            'Mantemos informações de contato por até 24 meses, a menos que se torne uma relação de cliente; nesse caso, mantemos registros pelo período exigido por lei e pelos termos do projeto. Dados de analytics são mantidos de forma agregada ou anonimizada quando possível.',
+          ],
+        },
+        {
+          heading: 'Segurança',
+          paragraphs: [
+            'Usamos controles de acesso, privilégio mínimo e criptografia em trânsito. Nenhum método de transmissão ou armazenamento é completamente seguro, então não podemos garantir segurança absoluta.',
+          ],
+        },
+        {
+          heading: 'Seus direitos',
+          paragraphs: [
+            'Dependendo da sua localização, você pode ter direito de acessar, corrigir, excluir ou restringir o uso das suas informações, se opor ao processamento ou solicitar portabilidade. Também pode reclamar com a autoridade de proteção de dados local.',
+            'Para exercer um direito, envie e-mail para mimirsoftwarefactory@gmail.com. Podemos precisar verificar sua identidade antes de responder.',
+          ],
+        },
+        {
+          heading: 'Cookies e analytics',
+          paragraphs: [
+            'Este site não usa cookies de publicidade. Se analytics respeitando a privacidade estiver habilitado, ele foi desenhado para funcionar sem cookies de rastreamento. Nosso provedor de hospedagem pode manter logs padrão de servidor para segurança e confiabilidade.',
+          ],
+        },
+        {
+          heading: 'Crianças',
+          paragraphs: [
+            'Este site é destinado a públicos de negócios e não é direcionado a crianças menores de 16 anos. Não coletamos intencionalmente informações pessoais de crianças.',
+          ],
+        },
+        {
+          heading: 'Mudanças',
+          paragraphs: [
+            'Podemos atualizar esta política conforme o negócio ou a lei mudarem. A data de atualização no topo mostra a versão mais recente.',
+          ],
+        },
+        {
+          heading: 'Contato',
+          paragraphs: [
+            'Dúvidas ou solicitações: mimirsoftwarefactory@gmail.com. Você também pode contatar o Office of the Australian Information Commissioner (OAIC), a Autoridade Nacional de Proteção de Dados (ANPD) ou sua autoridade local.',
+          ],
+        },
+      ],
+    },
+    terms: {
+      title: 'Termos de uso',
+      updated: 'Última atualização: 29 de novembro de 2026',
+      intro:
+        'Estes termos regem o uso do site da Mímir Software Factory. Ao usar o site, você concorda com eles.',
+      sections: [
+        {
+          heading: 'Informações do site',
+          paragraphs: [
+            'O conteúdo deste site é informação geral sobre nossos serviços e abordagem. Não é aconselhamento profissional, jurídico, financeiro ou técnico, e não substitui um contrato de prestação de serviços por escrito.',
+          ],
+        },
+        {
+          heading: 'Projetos',
+          paragraphs: [
+            'Nada neste site constitui uma oferta capaz de aceitação. Qualquer projeto é regido por um contrato escrito separado que define escopo, entregáveis, honorários, propriedade intelectual e responsabilidade.',
+          ],
+        },
+        {
+          heading: 'Propriedade intelectual',
+          paragraphs: [
+            'Salvo indicação em contrário, o conteúdo, a marca e o design deste site pertencem à Mímir Software Factory. Você pode visualizar e compartilhar links para o site em atividades normais de negócio. Não pode copiar, republicar ou usar o conteúdo comercialmente sem permissão por escrito.',
+            'Arquiteturas de referência e exemplos de código publicados no laboratório podem ter licença própria, indicada com o material.',
+          ],
+        },
+        {
+          heading: 'Links de terceiros',
+          paragraphs: [
+            'O site pode linkar para sites e serviços de terceiros. Não os controlamos e não somos responsáveis por conteúdo, disponibilidade ou práticas de privacidade.',
+          ],
+        },
+        {
+          heading: 'Sem garantia de resultados',
+          paragraphs: [
+            'Estudos de caso, exemplos e desenhos de referência descrevem abordagens, não promessas. Resultados dependem dos seus dados, time, sistemas e decisões. Não garantimos um resultado de negócio específico, a menos que um contrato escrito diga isso.',
+          ],
+        },
+        {
+          heading: 'Limitação de responsabilidade',
+          paragraphs: [
+            'Na medida permitida por lei, a Mímir Software Factory não é responsável por perdas indiretas, incidentais ou consequenciais decorrentes do uso deste site. Nada nestes termos exclui direitos que não podem ser excluídos por lei.',
+          ],
+        },
+        {
+          heading: 'Privacidade',
+          paragraphs: [
+            'Nosso tratamento de informações pessoais está descrito na política de privacidade. Ao usar o site, você reconhece essa política.',
+          ],
+        },
+        {
+          heading: 'Lei aplicável',
+          paragraphs: [
+            'Estes termos são regidos pelas leis de New South Wales, Austrália. Os tribunais de New South Wales têm jurisdição não exclusiva sobre disputas relacionadas ao site.',
+          ],
+        },
+        {
+          heading: 'Mudanças',
+          paragraphs: [
+            'Podemos atualizar estes termos periodicamente. A data de atualização no topo mostra a versão mais recente. O uso contínuo do site significa que você aceita os termos atualizados.',
+          ],
+        },
+        {
+          heading: 'Contato',
+          paragraphs: [
+            'Dúvidas sobre estes termos: mimirsoftwarefactory@gmail.com.',
+          ],
+        },
+      ],
+    },
+  },
+  seo: {
+    home: {
+      title: 'Mímir Software Factory: Engenharia de dados e IA',
+      description:
+        'Consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e atuação na Austrália e América Latina. Plataformas de dados, analytics e ML em produção.',
+    },
+    services: {
+      title: 'Serviços de consultoria em dados e IA',
+      description:
+        'Auditoria de IA e dados, plataformas de dados e engenharia de IA/ML. Projetos de escopo fixo desenhados para deixar um sistema que seu time consegue operar.',
+    },
+    audit: {
+      title: 'Auditoria de IA e Dados',
+      description:
+        'Uma auditoria de duas semanas e escopo fixo que pontua casos de uso de IA, avalia a maturidade dos dados e produz um plano de entrega com custos.',
+    },
+    dataPlatforms: {
+      title: 'Consultoria em plataformas de dados',
+      description:
+        'Desenho pragmático de lakehouse e warehouse, pipelines confiáveis, qualidade de dados e transição para empresas de médio porte.',
+    },
+    aiMl: {
+      title: 'Engenharia de IA e ML',
+      description:
+        'Leve um caso de uso de ML ou LLM de alto valor para produção com avaliação, implantação, monitoramento e transição documentada.',
+    },
+    about: {
+      title: 'Sobre a Mímir',
+      description:
+        'Consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e clientes na Austrália e América Latina.',
+    },
+    lab: {
+      title: 'Laboratório e arquiteturas de referência',
+      description:
+        'Arquiteturas de referência e padrões de engenharia para plataformas de dados e IA em produção, publicados para inspeção.',
+    },
+    insights: {
+      title: 'Artigos sobre plataformas de dados e IA',
+      description:
+        'Notas práticas sobre plataformas de dados, entrega de IA e as decisões que determinam se um sistema sobrevive à produção.',
+    },
+    contact: {
+      title: 'Contato Mímir',
+      description:
+        'Conte o que você está tentando resolver. Uma conversa de 20 minutos basta para saber se faz sentido.',
+    },
+    privacy: {
+      title: 'Política de privacidade',
+      description:
+        'Como a Mímir Software Factory coleta, usa e protege informações pessoais.',
+    },
+    terms: {
+      title: 'Termos de uso',
+      description: 'Os termos que regem o uso do site da Mímir Software Factory.',
+    },
+  },
+}
