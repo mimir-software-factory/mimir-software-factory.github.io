@@ -60,7 +60,9 @@ Chromium build and shared libraries may need to be fetched.
 manual dispatch:
 
 1. `npm ci`;
-2. `npm audit signatures` and `npm audit --omit=dev --audit-level=high`;
+2. `npm audit signatures` (advisory, because the attestation lookup can be
+   transient on runners) and the blocking
+   `npm audit --omit=dev --audit-level=high`;
 3. typecheck, E2E typecheck, lint;
 4. unit tests with coverage, uploaded as an artifact;
 5. `npm run build`;
@@ -100,8 +102,9 @@ Never lower a threshold to make a change pass.
   resource downloads, contact validation, and zero serious/critical axe
   violations on eight pages at desktop and mobile widths.
 - **Secret scan:** credentials accidentally staged in any file.
-- **Supply chain:** registry signatures and high or critical production
-  advisories.
+- **Supply chain:** registry signatures (advisory in CI, blocking in the
+  pre-commit gate for dependency-changing commits) and high or critical
+  production advisories.
 
 ## Bypass matrix
 

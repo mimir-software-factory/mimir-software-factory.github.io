@@ -233,7 +233,7 @@ The GitHub Actions workflow is `.github/workflows/nextjs.yml`.
 On a push to `main` it:
 
 1. installs dependencies with `npm ci`;
-2. verifies registry signatures and the production dependency audit;
+2. verifies registry signatures (advisory) and blocks high or critical production advisories;
 3. runs typecheck, lint and the unit suite with coverage;
 4. builds the static export;
 5. checks internal links, canonicals, hreflang, sitemap and the built artifact;

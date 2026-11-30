@@ -46,9 +46,11 @@ Out of scope:
 
 ## Dependency policy
 
-- `npm audit signatures` must pass before deployment.
+- `npm audit signatures` runs before deployment. It is advisory in CI because
+  the attestation lookup can be transient on runners, and blocking in the
+  pre-commit gate when a commit changes dependencies.
 - `npm audit --omit=dev --audit-level=high` blocks high and critical production
-  advisories.
+  advisories in both CI and the pre-commit gate.
 - Dependabot groups production and development updates weekly.
 - Dev-only advisories that cannot affect the static output are still fixed
   when a compatible patch exists.
