@@ -1,10 +1,10 @@
 {
-  "product-architecture": {
-    "slug": "product-architecture",
-    "title": "data-foundation architecture",
+  "pipeline-flow": {
+    "slug": "pipeline-flow",
+    "title": "Production pipeline",
     "description": "Sources flow through ingestion into a raw zone, a curated layer and governed metrics, then serve BI and a read-only assistant.",
     "width": 1138,
     "height": 514,
-    "sha256": "e710529eb0cb7b736eece9a75386db18274d4d201dac40ffab58dc8b318c39eb"
+    "sha256": "d767e6dc263a438d2ea5c0bdffc6c0538914b043f8887da7d286b01baeb278ba"
   }
 }

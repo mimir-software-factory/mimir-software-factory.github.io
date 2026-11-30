@@ -1195,8 +1195,9 @@ export const en: SiteContent = {
     ],
     architectureTitle: 'The architecture in one view',
     architectureIntro:
-      'Sources land in a raw zone, become a curated layer, then governed metrics. BI and a read-only assistant sit on top.',
-    architectureCaption: 'Sources → ingestion → lakehouse → serving',
+      'Sources land in a raw zone, become a curated layer, then governed metrics. BI and a read-only assistant sit on top. Orchestration runs the pipeline, and data governance applies policy, quality, access and cost controls across every layer.',
+    architectureCaption:
+      'Sources → ingestion → lakehouse → serving, with orchestration and governance across every layer',
     chartTitle: 'Where a readiness sprint starts',
     chartIntro:
       'Six dimensions are scored from zero to five, plus demand. The profile shows where the gaps are before anything is built.',

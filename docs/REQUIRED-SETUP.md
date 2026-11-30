@@ -158,7 +158,7 @@ The value is rendered on all three locale home pages through
 
 1. In Search Console, open **Sitemaps**.
 2. Submit `https://mimir-software-factory.github.io/sitemap.xml`.
-3. The sitemap contains 48 URLs with `hreflang` alternates for `en-AU`,
+3. The sitemap contains 49 URLs with `hreflang` alternates for `en-AU`,
    `pt-BR`, `es-419` and `x-default`.
 
 ### Verify

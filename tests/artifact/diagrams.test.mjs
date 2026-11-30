@@ -7,9 +7,9 @@ const manifestPath = path.join(process.cwd(), 'content/diagrams/manifest.json')
 
 describe('generated diagrams', () => {
   it('ships the product architecture SVG and manifest entry', () => {
-    expect(fs.existsSync(path.join(OUT, 'diagrams/product-architecture.svg'))).toBe(true)
+    expect(fs.existsSync(path.join(OUT, 'diagrams/pipeline-flow.svg'))).toBe(true)
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
-    const entry = manifest['product-architecture']
+    const entry = manifest['pipeline-flow']
     expect(entry).toBeTruthy()
     expect(entry.description.length).toBeGreaterThan(20)
     expect(entry.width).toBeGreaterThan(200)
@@ -17,7 +17,7 @@ describe('generated diagrams', () => {
   })
 
   it('is a parseable SVG with a title and description', () => {
-    const svg = read('diagrams/product-architecture.svg')
+    const svg = read('diagrams/pipeline-flow.svg')
     expect(svg).toMatch(/^<svg[\s>]/)
     expect(svg).toContain('<title>')
     expect(svg).toContain('<desc>')

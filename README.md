@@ -16,6 +16,8 @@ The site is a static Next.js export deployed to GitHub Pages.
 - TypeScript
 - Lucide icons
 - Sharp for one-off brand asset generation
+- Mermaid and ECharts rendered to SVG at build time (no client runtime)
+- ExcelJS for the branded resource workbooks
 - Vitest and Testing Library for unit and component tests
 - Playwright and axe-core for browser and accessibility tests
 - Husky and lint-staged for local quality gates
@@ -43,6 +45,10 @@ npm run lint
 npm run typecheck
 npm run build
 npm run check:site
+npm run icons       # curated Iconify packs and marquee logos
+npm run diagrams    # Mermaid sources to SVG
+npm run charts      # ECharts specs to SVG
+npm run resources   # Markdown sources to Excel workbooks
 ```
 
 To run the full quality gate locally:
@@ -92,17 +98,22 @@ lib/
   seo.ts                Metadata + hreflang helpers
   site.ts               URL, email, form, calendar, analytics and verification settings
 assets/brand/           Original logo source and transparent mark source
+assets/icons/           Generated curated Iconify packs
+content/diagrams/       Mermaid sources and generated manifest
+content/charts/         ECharts specs and generated manifest
+public/diagrams/        Generated diagram SVGs
+public/charts/          Generated chart SVGs
 public/founder/         Optional founder photo (profile.webp/jpg/jpeg/png)
-public/resources/       Downloadable templates in en, pt and es
+public/resources/       Markdown sources and generated Excel workbooks
 public/                 Icons, OG images, 404 page
-scripts/                Image generation, site checks, security and pre-commit helpers
+scripts/                Image generation, diagrams, charts, workbooks, security and pre-commit helpers
 tests/
-  lib/                  Unit tests for routes, schema, SEO, articles and copy
+  lib/                  Unit tests for routes, schema, SEO, articles, copy and diagrams
   components/           jsdom component tests
   artifact/             Contracts over the built out/ directory
-  e2e/                  Playwright journeys, mobile and axe checks
+  e2e/                  Playwright journeys, motion, mobile and axe checks
   support/              Static server mirroring GitHub Pages
-docs/                   Required setup and quality-gate documentation
+docs/                   Setup, quality gates, diagram authoring and release plan
 ops/upptime/            Uptime monitoring configuration
 ```
 
@@ -137,13 +148,19 @@ If you add or remove articles, update:
 ### Resources
 
 The resource hub lives at `/resources/`, `/pt/recursos/` and `/es/recursos/`.
-The six downloadable templates are plain Markdown in `public/resources/{en,pt,es}/`.
-The metadata (titles, descriptions, formats) lives in the `resources` block of each
-dictionary. To add a resource:
+The Markdown files in `public/resources/{en,pt,es}/` are the trilingual source
+of truth. `npm run resources` builds the branded Excel workbooks beside them
+and the page links only to the `.xlsx` files. The metadata (titles,
+descriptions, formats) lives in the `resources` block of each dictionary. To
+add a resource:
 
-1. Add the file to all three `public/resources/<locale>/` folders.
+1. Add the Markdown file to all three `public/resources/<locale>/` folders.
 2. Add the matching entry to `resources.items` in all three dictionaries.
 3. Keep the `slug` identical across locales; the page builds the download path.
+4. Run `npm run resources` and commit the generated workbooks.
+
+Diagram and chart authoring is documented in
+[`docs/diagrams.md`](./docs/diagrams.md).
 
 ### Pricing policy
 

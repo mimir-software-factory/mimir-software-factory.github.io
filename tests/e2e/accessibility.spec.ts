@@ -1,5 +1,10 @@
 import { expect, test } from './support/fixtures'
 
+// Accessibility is measured without motion: scroll-reveal opacity is a
+// transient frame, not a stable user state, and reduced-motion users see the
+// final layout.
+test.use({ reducedMotion: 'reduce' })
+
 const pages = [
   { path: '/', name: 'home EN' },
   { path: '/pt/', name: 'home PT' },

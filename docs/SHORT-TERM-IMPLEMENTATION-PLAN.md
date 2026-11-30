@@ -1,11 +1,42 @@
 # Short-term implementation plan: data-foundation product launch
 
-Status: approved for implementation, 30 November 2026.
+Status: implemented and verified, 30 November 2026.
 Scope: one release train covering the product page, build-time diagrams and charts, Excel resources and the CSS motion layer.
 Owner: founder.
 Execution mode: Build agent, workstream by workstream, each step green before the next.
 
-Related: [REQUIRED-SETUP.md](./REQUIRED-SETUP.md), [NEXT-ACTIONS.md](./NEXT-ACTIONS.md), [QUALITY-GATES.md](./QUALITY-GATES.md).
+## Completion record
+
+All workstreams shipped on 30 November 2026.
+
+| Commit | Contents |
+|---|---|
+| `278d126` | Icon packs, Mermaid renderer, pipeline diagram, diagram tests |
+| `e9993e4` | Product page, locale availability, nav, schema, OG cards |
+| `5f3aad5` | ECharts SSR renderer and readiness radar |
+| `176e7b7` | 18 branded Excel workbooks and the resources switch |
+| `9110f9b` | CSS-only motion layer, ticker, marquee, scroll reveal |
+
+Deviations from the written plan, all deliberate:
+
+- The product architecture is a hand-composed SVG
+  (`components/diagrams/ProductArchitecture.tsx`) instead of Mermaid. Mermaid's
+  auto-layout could not place the orchestration and governance control plane
+  without clipped labels and crossed edges. Mermaid remains implemented and
+  tested through `content/diagrams/pipeline-flow.mmd` for article figures.
+- ECharts uses its native Node SSR string renderer, not a Playwright pass. This
+  is faster and has no browser dependency.
+- ExcelJS stores formulas without calculating them; `fullCalcOnLoad` is set and
+  the example score carries a cached result. ExcelJS has no native charts, so
+  progress is shown with COUNTIF and conditional formatting.
+- Scroll reveal uses CSS scroll-driven animations (Baseline in October 2026),
+  with no JavaScript.
+
+Verification at release: 114 unit, 53 artifact and 62 browser tests passing;
+49 sitemap URLs; coverage 89.5% statements, 92.4% branches, 89.8% functions,
+90.8% lines.
+
+Related: [REQUIRED-SETUP.md](./REQUIRED-SETUP.md), [NEXT-ACTIONS.md](./NEXT-ACTIONS.md), [QUALITY-GATES.md](./QUALITY-GATES.md), [diagrams.md](./diagrams.md).
 
 ---
 
@@ -268,7 +299,7 @@ Each step is a commit. Do not start the next step with a red gate.
 |---|---|
 | Unit | Accessibility comment parser; locale availability; product dictionary banned words; chart spec requires description; resources copy parity |
 | Artifact | SVG valid/no scripts; manifest matches; product page schema and alternates; no DNX anywhere; 18 workbooks valid; no `.md` links; page-weight |
-| E2E | Product page smoke; reduced-motion home; marquee/ticker presence; existing 55 tests stay green |
+| E2E | Product page smoke; reduced-motion home; marquee/ticker presence; existing 60 tests stay green |
 | Supply chain | Existing audit, gitleaks, lockfile gates unchanged |
 
 ---

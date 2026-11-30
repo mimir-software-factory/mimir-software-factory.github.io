@@ -281,7 +281,7 @@ all `data-track` events become no-ops.
 
 Search Console is the only source of truth for indexing, queries, Core Web
 Vitals field data and sitemap errors. The build already ships canonical URLs,
-four hreflang alternates per page and a 48-URL sitemap; verification makes that
+four hreflang alternates per page and a 49-URL sitemap; verification makes that
 visible and actionable.
 
 ### Prerequisites
@@ -311,7 +311,7 @@ visible and actionable.
 
 1. Open **Sitemaps**.
 2. Submit `https://mimir-software-factory.github.io/sitemap.xml`.
-3. Confirm the status becomes **Success** and 48 URLs are discovered.
+3. Confirm the status becomes **Success** and 49 URLs are discovered.
 
 ### Verify
 
@@ -488,7 +488,7 @@ Run these after the actions are complete and a deployment has finished.
 # 1. The live homepage must be the Next.js export, not the README
 curl -s https://mimir-software-factory.github.io/ | grep -o '<title>[^<]*</title>'
 
-# 2. 48 canonical URLs in the sitemap
+# 2. 49 canonical URLs in the sitemap
 curl -s https://mimir-software-factory.github.io/sitemap.xml | grep -c '<loc>'
 
 # 3. Verification meta tags
@@ -504,11 +504,11 @@ npm run verify:full
 Expected results:
 
 - title contains `Mímir Software Factory: Data & AI engineering`;
-- sitemap count is `48`;
+- sitemap count is `49`;
 - both verification tags appear once Google and Bing are configured;
 - `robots.txt` contains `GPTBot`, `OAI-SearchBot`, `ClaudeBot`,
   `PerplexityBot` and the sitemap line;
-- `verify:full` exits 0 with 103 unit, 46 artifact and 55 browser tests passing.
+- `verify:full` exits 0 with 114 unit, 53 artifact and 62 browser tests passing.
 
 ---
 

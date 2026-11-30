@@ -11,7 +11,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FaqList } from '@/components/ui/FaqList'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { LaneCard } from '@/components/ui/LaneCard'
-import { FigureDiagram } from '@/components/ui/FigureDiagram'
+import { ProductArchitecture } from '@/components/diagrams/ProductArchitecture'
 import { FigureChart } from '@/components/ui/FigureChart'
 import { JsonLd } from '@/components/seo/JsonLd'
 
@@ -113,7 +113,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
           />
         </div>
         <div className="mt-10">
-          <FigureDiagram slug="product-architecture" caption={product.architectureCaption} />
+          <ProductArchitecture caption={product.architectureCaption} />
         </div>
       </Section>
 

@@ -83,6 +83,28 @@ const MARQUEE = [
   { file: 'snowflake', icon: 'snowflake', label: 'Snowflake' },
 ]
 
+/** Icons referenced directly by the hand-composed product architecture SVG. */
+const DIAGRAM_ICONS = [
+  'logos:aws-rds',
+  'logos:aws-glue',
+  'logos:aws-s3',
+  'logos:aws-athena',
+  'logos:aws-redshift',
+  'logos:aws-quicksight',
+  'logos:aws-bedrock',
+  'mdi:cloud',
+  'mdi:folder-network',
+  'mdi:sync',
+  'mdi:upload',
+  'mdi:table-large',
+  'mdi:chart-line',
+  'mdi:timer',
+  'mdi:shield-lock',
+  'mdi:check-decagram',
+  'mdi:account-key',
+  'mdi:cash',
+]
+
 async function fetchPack(prefix) {
   const response = await fetch(`${ICONIFY}/${prefix}@1/icons.json`)
   if (!response.ok) throw new Error(`${prefix}: HTTP ${response.status}`)
@@ -187,6 +209,19 @@ async function main() {
     path.join(ROOT, 'content/logos.json'),
     `${JSON.stringify(marqueeManifest, null, 2)}\n`,
   )
+  const iconDir = path.join(ROOT, 'public/brand/icons')
+  fs.mkdirSync(iconDir, { recursive: true })
+  for (const token of DIAGRAM_ICONS) {
+    const [prefix, name] = token.split(':')
+    const pack = packs.find((entry) => entry.prefix === prefix)
+    const icon = pack?.icons[name]
+    if (!pack || !icon) throw new Error(`diagram icon missing: ${token}`)
+    fs.writeFileSync(
+      path.join(iconDir, `${prefix}-${name}.svg`),
+      svgFor(icon, pack.width, pack.height),
+    )
+  }
+
   const catalogPath = path.join(ROOT, 'docs/diagrams/icon-packs.md')
   fs.mkdirSync(path.dirname(catalogPath), { recursive: true })
   fs.writeFileSync(catalogPath, catalogMarkdown(packs))
