@@ -47,7 +47,7 @@ export function ResourcesPage({ locale }: { locale: Locale }) {
               </ul>
               <div className="mt-auto pt-6">
                 <a
-                  href={`/resources/${locale}/${item.slug}.md`}
+                  href={`/resources/${locale}/${item.slug}.xlsx`}
                   download
                   className="btn btn-ink w-full"
                   data-track="resource_download"

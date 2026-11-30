@@ -43,7 +43,7 @@ describe('internal link graph', () => {
     for (const [locale, hub] of Object.entries(hubs)) {
       const html = read(hub)
       const downloads = extractAttrs(html, 'href').filter((href) =>
-        new RegExp(`^/resources/${locale}/[a-z0-9-]+\\.md$`).test(href),
+        new RegExp(`^/resources/${locale}/[a-z0-9-]+\\.xlsx$`).test(href),
       )
       expect(downloads, locale).toHaveLength(6)
     }

@@ -1093,7 +1093,7 @@ export const es: SiteContent = {
         description:
           'Las preguntas que hacemos antes de una auditoría para que las dos semanas se dediquen a evidencia, no a descubrimiento.',
         includes: ['Mapa de stakeholders', 'Inventario de fuentes', 'Cronograma de decisión', 'Checklist de acceso'],
-        format: 'Markdown · 4 secciones',
+        format: 'Excel · editable',
       },
       {
         slug: 'data-platform-readiness',
@@ -1101,7 +1101,7 @@ export const es: SiteContent = {
         description:
           'Doce preguntas que indican si un lakehouse o warehouse sobrevivirá su primer año.',
         includes: ['Responsabilidad y presupuesto', 'Decisiones de modelado', 'Calidad y monitoreo', 'Guardrails de costo'],
-        format: 'Markdown · 12 preguntas',
+        format: 'Excel · editable',
       },
       {
         slug: 'ai-use-case-scoring',
@@ -1109,7 +1109,7 @@ export const es: SiteContent = {
         description:
           'Una matriz simple de valor, viabilidad y preparación para priorizar candidatos antes de construir.',
         includes: ['Criterios de puntuación', 'Pesos', 'Notas de decisión', 'Filas de ejemplo'],
-        format: 'Markdown · plantilla',
+        format: 'Excel · editable',
       },
       {
         slug: 'llm-evaluation-checklist',
@@ -1117,7 +1117,7 @@ export const es: SiteContent = {
         description:
           'Cómo se ve un conjunto de evaluación útil, cómo puntuarlo y cuándo bloquear un release.',
         includes: ['Diseño del conjunto de pruebas', 'Rúbrica de puntuación', 'Chequeos de regresión', 'Gate de release'],
-        format: 'Markdown · checklist',
+        format: 'Excel · editable',
       },
       {
         slug: 'data-contract-template',
@@ -1125,7 +1125,7 @@ export const es: SiteContent = {
         description:
           'Un contrato corto para esquema, calidad, responsabilidad y gestión de cambios entre equipos.',
         includes: ['Esquema y semántica', 'Reglas de calidad', 'Responsabilidad', 'Proceso de cambio'],
-        format: 'Markdown · plantilla',
+        format: 'Excel · editable',
       },
       {
         slug: 'architecture-decision-record',
@@ -1133,7 +1133,7 @@ export const es: SiteContent = {
         description:
           'Un formato de una página para registrar las decisiones caras de revertir.',
         includes: ['Contexto', 'Opciones consideradas', 'Decisión', 'Consecuencias'],
-        format: 'Markdown · plantilla',
+        format: 'Excel · editable',
       },
     ],
     note: 'Estas son plantillas genéricas, no entregables de cliente. Adáptalas a tu contexto y mantén las decisiones registradas.',

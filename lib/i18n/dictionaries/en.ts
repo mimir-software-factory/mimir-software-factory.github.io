@@ -1093,7 +1093,7 @@ export const en: SiteContent = {
         description:
           'The questions we ask before an audit so the two weeks are spent on evidence, not discovery.',
         includes: ['Stakeholder map', 'Source inventory', 'Decision timeline', 'Access checklist'],
-        format: 'Markdown · 4 sections',
+        format: 'Excel · editable',
       },
       {
         slug: 'data-platform-readiness',
@@ -1101,7 +1101,7 @@ export const en: SiteContent = {
         description:
           'Twelve questions that predict whether a lakehouse or warehouse will survive its first year.',
         includes: ['Ownership and funding', 'Modelling decisions', 'Quality and monitoring', 'Cost guardrails'],
-        format: 'Markdown · 12 questions',
+        format: 'Excel · editable',
       },
       {
         slug: 'ai-use-case-scoring',
@@ -1109,7 +1109,7 @@ export const en: SiteContent = {
         description:
           'A simple value, feasibility and readiness matrix for ranking candidates before you build.',
         includes: ['Scoring criteria', 'Weighting', 'Decision notes', 'Example rows'],
-        format: 'Markdown · template',
+        format: 'Excel · editable',
       },
       {
         slug: 'llm-evaluation-checklist',
@@ -1117,7 +1117,7 @@ export const en: SiteContent = {
         description:
           'What a useful evaluation set looks like, how to score it and when to block a release.',
         includes: ['Test set design', 'Scoring rubric', 'Regression checks', 'Release gate'],
-        format: 'Markdown · checklist',
+        format: 'Excel · editable',
       },
       {
         slug: 'data-contract-template',
@@ -1125,7 +1125,7 @@ export const en: SiteContent = {
         description:
           'A short contract for schema, quality, ownership and change management between teams.',
         includes: ['Schema and semantics', 'Quality rules', 'Ownership', 'Change process'],
-        format: 'Markdown · template',
+        format: 'Excel · editable',
       },
       {
         slug: 'architecture-decision-record',
@@ -1133,7 +1133,7 @@ export const en: SiteContent = {
         description:
           'A one-page format for recording the decisions that are expensive to reverse.',
         includes: ['Context', 'Options considered', 'Decision', 'Consequences'],
-        format: 'Markdown · template',
+        format: 'Excel · editable',
       },
     ],
     note: 'These are generic templates, not client deliverables. Adapt them to your context and keep the decisions written down.',

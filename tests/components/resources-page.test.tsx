@@ -23,7 +23,7 @@ describe.each<Locale>(['en', 'pt', 'es'])('ResourcesPage (%s)', (locale) => {
       expect(link).toHaveAttribute('download')
       expect(link).toHaveAttribute('data-track', 'resource_download')
       expect(link.getAttribute('href')).toMatch(
-        new RegExp(`^/resources/${locale}/[a-z0-9-]+\\.md$`),
+        new RegExp(`^/resources/${locale}/[a-z0-9-]+\\.xlsx$`),
       )
     }
   })

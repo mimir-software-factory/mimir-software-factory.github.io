@@ -17,17 +17,17 @@ for (const hub of hubs) {
   })
 }
 
-test('a resource downloads as markdown', async ({ page }) => {
+test('a resource downloads as an Excel workbook', async ({ page }) => {
   await page.goto('/resources/')
-  const link = page.locator('a[download][href$="/audit-readiness-checklist.md"]')
+  const link = page.locator('a[download][href$="/audit-readiness-checklist.xlsx"]')
   await expect(link).toHaveCount(1)
 
   const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
-  expect(download.suggestedFilename()).toBe('audit-readiness-checklist.md')
+  expect(download.suggestedFilename()).toBe('audit-readiness-checklist.xlsx')
 
-  const response = await page.request.get('/resources/en/audit-readiness-checklist.md')
+  const response = await page.request.get('/resources/en/audit-readiness-checklist.xlsx')
   expect(response.status()).toBe(200)
-  expect(response.headers()['content-type']).toContain('text/markdown')
-  const body = await response.text()
-  expect(body.startsWith('# AI and data audit readiness checklist')).toBe(true)
+  expect(response.headers()['content-type']).toContain('spreadsheetml')
+  const body = await response.body()
+  expect(body.subarray(0, 2).toString()).toBe('PK')
 })

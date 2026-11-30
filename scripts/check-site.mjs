@@ -81,7 +81,7 @@ for (const locale of ['en', 'pt', 'es']) {
     errors.push(`missing resources directory: /resources/${locale}/`)
     continue
   }
-  const count = fs.readdirSync(dir).filter((name) => name.endsWith('.md')).length
+  const count = fs.readdirSync(dir).filter((name) => name.endsWith('.xlsx')).length
   if (count < 6) {
     errors.push(`expected 6 resource files in /resources/${locale}/, found ${count}`)
   }
