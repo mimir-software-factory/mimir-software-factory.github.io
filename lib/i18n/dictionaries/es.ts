@@ -64,6 +64,13 @@ export const es: SiteContent = {
       intro:
         'Mímir Software Factory diseña y construye plataformas de datos, pipelines y modelos que convierten pilotos de IA en sistemas confiables para empresas en crecimiento en Australia y América Latina.',
       note: 'Liderado por el fundador · 9+ años · AWS, Azure y GCP',
+    ticker: [
+      'plan: 14 recursos · estimación ok',
+      'política: 15/15 reglas ok',
+      'apply: 22/22 pasos verdes',
+      'entrega: runbook listo',
+    ],
+    stackLabel: 'Componentes usados en los carriles',
     },
     proof: [
       'Ingeniería de Datos',

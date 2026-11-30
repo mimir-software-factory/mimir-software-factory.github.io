@@ -44,6 +44,17 @@ export function SystemFlow({
             strokeWidth="1"
           />
 
+          {[0, 1, 2].map((index) => (
+            <circle
+              key={`packet-${index}`}
+              className={`flow-packet flow-packet-${index + 1}`}
+              cx={centerX}
+              cy={startY + 10}
+              r="2.6"
+              fill="#A9C9FF"
+            />
+          ))}
+
           {labels.map((label, index) => {
             const y = startY + index * (nodeHeight + gap)
             const active = index === 2 || index === 4
@@ -79,6 +90,7 @@ export function SystemFlow({
                   {label}
                 </text>
                 <circle
+                  className="flow-dot"
                   cx={x + nodeWidth - 24}
                   cy={y + nodeHeight / 2}
                   r="3"

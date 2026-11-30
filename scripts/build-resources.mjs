@@ -416,7 +416,6 @@ function buildScoring(workbook, copy, parsed) {
   ])
 
   const firstCriteriaRow = 5
-  const lastCriteriaRow = firstCriteriaRow + Math.max(criteria.length - 1, 0)
   const weightRefs = criteria.map(
     (_, index) => `Criteria!$C$${firstCriteriaRow + index}`,
   )

@@ -23,7 +23,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`${tones[tone]} ${className}`}>
-      <div className="container-page section-pad">{children}</div>
+      <div className="container-page section-pad reveal">{children}</div>
     </section>
   )
 }

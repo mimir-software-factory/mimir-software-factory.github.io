@@ -14,6 +14,8 @@ import { CtaBand } from '@/components/ui/CtaBand'
 import { ArticleCard } from '@/components/ui/ArticleCard'
 import { FounderAvatar } from '@/components/ui/FounderAvatar'
 import { SystemFlow } from '@/components/diagrams/SystemFlow'
+import { TerminalTicker } from '@/components/ui/TerminalTicker'
+import { TechMarquee } from '@/components/ui/TechMarquee'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { websiteSchema } from '@/lib/schema'
 
@@ -62,6 +64,9 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/65">
                 {home.hero.note}
               </p>
+              <div className="mt-5 max-w-sm">
+                <TerminalTicker lines={home.hero.ticker} />
+              </div>
             </div>
 
             <div className="animate-rise animate-rise-delay-2">
@@ -81,6 +86,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <div className="border-b border-line bg-paper">
+        <div className="container-page py-5">
+          <TechMarquee label={home.hero.stackLabel} />
+        </div>
+      </div>
 
       <Section tone="bone">
         <SectionHeading

@@ -238,6 +238,8 @@ export interface SiteContent {
       title: string
       intro: string
       note: string
+      ticker: string[]
+      stackLabel: string
     }
     proof: string[]
     diagram: {

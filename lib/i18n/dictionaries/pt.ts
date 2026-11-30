@@ -64,6 +64,13 @@ export const pt: SiteContent = {
       intro:
         'A Mímir Software Factory projeta e constrói plataformas de dados, pipelines e modelos que transformam pilotos de IA em sistemas confiáveis para empresas em crescimento na Austrália e na América Latina.',
       note: 'Liderado pelo fundador · 9+ anos · AWS, Azure e GCP',
+    ticker: [
+      'plan: 14 recursos · estimativa ok',
+      'política: 15/15 regras ok',
+      'apply: 22/22 etapas verdes',
+      'transição: runbook pronto',
+    ],
+    stackLabel: 'Componentes usados nas trilhas',
     },
     proof: [
       'Engenharia de Dados',

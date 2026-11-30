@@ -21,6 +21,9 @@
 @layer base {
   :root {
     color-scheme: light;
+    --motion-fast: 160ms;
+    --motion-base: 240ms;
+    --motion-slow: 480ms;
   }
 
   * {
@@ -336,6 +339,121 @@
     mask-image: radial-gradient(ellipse at 65% 35%, black 0%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse at 65% 35%, black 0%, transparent 72%);
   }
+
+  .terminal-ticker {
+    position: relative;
+    height: 2.1rem;
+    overflow: hidden;
+    border: 1px solid rgb(245 248 252 / 0.12);
+    border-radius: 0.4rem;
+    background: rgb(11 28 52 / 0.6);
+  }
+
+  .terminal-track {
+    position: relative;
+    height: 100%;
+  }
+
+  .terminal-line {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: rgb(245 248 252 / 0.7);
+    white-space: nowrap;
+    opacity: 0;
+    animation-name: ticker-line;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .terminal-prompt {
+    color: var(--color-accent-light);
+  }
+
+  .tech-marquee {
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .tech-marquee::before,
+  .tech-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 72px;
+    pointer-events: none;
+  }
+
+  .tech-marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-paper), transparent);
+  }
+
+  .tech-marquee::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--color-paper), transparent);
+  }
+
+  .tech-marquee-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 2.5rem;
+    animation: tech-marquee 42s linear infinite;
+  }
+
+  .tech-marquee:hover .tech-marquee-track,
+  .tech-marquee:focus-within .tech-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .tech-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-slate);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .flow-packet {
+    opacity: 0;
+    animation: flow-packet 7s linear infinite;
+  }
+
+  .flow-packet-2 {
+    animation-delay: 2.3s;
+  }
+
+  .flow-packet-3 {
+    animation-delay: 4.6s;
+  }
+
+  .flow-dot {
+    animation: flow-pulse 2.6s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
 }
 
 @layer utilities {
@@ -373,6 +491,78 @@
   }
 }
 
+@keyframes ticker-line {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  2% {
+    opacity: 1;
+    transform: none;
+  }
+  22% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tech-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flow-packet {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(452px);
+    opacity: 0;
+  }
+}
+
+@keyframes flow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -384,5 +574,19 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .terminal-line {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .terminal-line:first-child {
+    opacity: 1;
+  }
+
+  .tech-marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 }
