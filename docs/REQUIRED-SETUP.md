@@ -238,8 +238,8 @@ code changes.
 1. Use a square or near-square photo with the face centred.
 2. At least 640×640 px, ideally 1000×1000 px or larger.
 3. A neutral background works best with the navy card.
-4. Save it as `assets/founder/profile.png` (`.jpg`, `.jpeg` and `.webp` are
-   also accepted).
+4. Save it as `assets/team/leandro.png` (`.jpg`, `.jpeg` and `.webp` are also
+   accepted). The older `assets/founder/profile.*` names work as a fallback.
 
 ### Process it
 

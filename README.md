@@ -173,8 +173,8 @@ This uses `sharp` and writes:
 
 ### Founder photo
 
-Put the original photo at `assets/founder/profile.png` (or `.jpg`, `.jpeg`, `.webp`)
-and run:
+Put the original photo at `assets/team/leandro.png` (`.jpg`, `.jpeg` and
+`.webp` are also accepted) and run:
 
 ```bash
 npm run founder
@@ -183,6 +183,7 @@ npm run founder
 This crops it to a 640x640 WebP at `public/founder/profile.webp`.
 `FounderAvatar` detects that file at build time and replaces the `LA` monogram on
 the home and about pages. If the file is absent, the monogram stays.
+The older `assets/founder/profile.*` names are still accepted as a fallback.
 
 The source art is a JPEG screenshot of a transparency checkerboard; the transparent mark was extracted once and committed. If you replace the source art, regenerate the transparent PNG before running the script.
 
