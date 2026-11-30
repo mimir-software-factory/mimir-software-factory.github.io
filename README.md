@@ -53,8 +53,10 @@ npm run verify:full  # plus browser E2E and axe
 ```
 
 See [docs/QUALITY-GATES.md](./docs/QUALITY-GATES.md) for the five layers, the
-pre-commit and pre-push flows, coverage thresholds and bypass options, and
-[tests/README.md](./tests/README.md) for test conventions.
+pre-commit and pre-push flows, coverage thresholds and bypass options,
+[tests/README.md](./tests/README.md) for test conventions, and
+[docs/SHORT-TERM-IMPLEMENTATION-PLAN.md](./docs/SHORT-TERM-IMPLEMENTATION-PLAN.md)
+for the active release plan.
 
 `npm run build` runs `next build` and then `scripts/postbuild.mjs`, which:
 

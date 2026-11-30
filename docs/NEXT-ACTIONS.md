@@ -528,6 +528,7 @@ Expected results:
 ## Related documents
 
 - [REQUIRED-SETUP.md](./REQUIRED-SETUP.md) — the full manual with troubleshooting
+- [SHORT-TERM-IMPLEMENTATION-PLAN.md](./SHORT-TERM-IMPLEMENTATION-PLAN.md) — the active release plan
 - [QUALITY-GATES.md](./QUALITY-GATES.md) — how to run and trust the gates
 - [../SECURITY.md](../SECURITY.md) — secret handling and analytics privacy
 - [../README.md](../README.md) — stack, deployment and environment reference
