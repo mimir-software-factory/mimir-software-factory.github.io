@@ -18,10 +18,12 @@ const routes = [
   '/pt/',
   '/pt/servicos/',
   '/pt/recursos/',
+  '/pt/produtos/data-foundation/',
   '/pt/contato/',
   '/es/',
   '/es/servicios/',
   '/es/recursos/',
+  '/es/productos/data-foundation/',
   '/es/contacto/',
 ]
 

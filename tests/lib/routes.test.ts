@@ -42,8 +42,8 @@ describe('localized route map', () => {
     expect(routes.product.en).toBe('/products/data-foundation/')
   })
 
-  it('publishes the product in English only for now', () => {
-    expect(localesFor('product')).toEqual(['en'])
+  it('publishes the product in every locale', () => {
+    expect(localesFor('product')).toEqual(['en', 'pt', 'es'])
     expect(localesFor('home')).toEqual(['en', 'pt', 'es'])
   })
 

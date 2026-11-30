@@ -32,8 +32,8 @@ Deviations from the written plan, all deliberate:
 - Scroll reveal uses CSS scroll-driven animations (Baseline in October 2026),
   with no JavaScript.
 
-Verification at release: 114 unit, 53 artifact and 64 browser tests passing;
-49 sitemap URLs; coverage 89.5% statements, 92.4% branches, 89.8% functions,
+Verification at release: 118 unit, 53 artifact and 70 browser tests passing;
+51 sitemap URLs; coverage 89.5% statements, 92.4% branches, 89.8% functions,
 90.8% lines.
 
 Post-release extension, same day: the lane section is now a slide carousel
@@ -42,6 +42,10 @@ agentic development, governance and run), and a stamped-repository section
 explains the three layers that land in the customer repo: infrastructure as
 code, a full-batteries dbt project for transformation and orchestration, and the
 agentic development pipeline on the same gates.
+
+The PT-BR and es-419 product pages shipped in the same release. The locale
+mechanism now returns all three locales, hreflang and the sitemap include the
+translated pages, and the switcher offers EN, PT and ES on the product page.
 
 Related: [REQUIRED-SETUP.md](./REQUIRED-SETUP.md), [NEXT-ACTIONS.md](./NEXT-ACTIONS.md), [QUALITY-GATES.md](./QUALITY-GATES.md), [diagrams.md](./diagrams.md).
 
@@ -384,8 +388,7 @@ Suggested split: days 1–2 pipeline and product page, day 3 charts and workbook
 
 ## 12. Open items outside this release
 
-1. PT/ES product translation and enabling those locales in `productLocales`.
-2. Article figures and article-specific OG cards.
-3. `/products/` hub when a second product exists.
-4. Pages source switch to GitHub Actions (removes the deployment race).
-5. PostHog, Search Console and Bing verification (see [REQUIRED-SETUP.md](./REQUIRED-SETUP.md)).
+1. Article figures and article-specific OG cards.
+2. `/products/` hub when a second product exists.
+3. Pages source switch to GitHub Actions (removes the deployment race).
+4. PostHog, Search Console and Bing verification (see [REQUIRED-SETUP.md](./REQUIRED-SETUP.md)).

@@ -63,9 +63,8 @@ for (const file of htmlFiles) {
       errors.push(`missing canonical: ${page}`)
     }
     const alternates = (html.match(/<link rel="alternate" hrefLang=/g) ?? []).length
-    const expectedAlternates = page.startsWith('products/data-foundation/') ? 2 : 4
-    if (alternates < expectedAlternates) {
-      errors.push(`incomplete hreflang (${alternates}/${expectedAlternates}): ${page}`)
+    if (alternates < 4) {
+      errors.push(`incomplete hreflang (${alternates}/4): ${page}`)
     }
   }
 

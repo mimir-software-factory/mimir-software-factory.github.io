@@ -94,7 +94,7 @@ export const primaryNav: RouteKey[] = [
  * English first; this keeps alternates, the sitemap and the language switcher
  * from pointing at pages that do not exist yet.
  */
-export const productLocales: Locale[] = ['en']
+export const productLocales: Locale[] = [...locales]
 
 export function localesFor(key: RouteKey): Locale[] {
   return key === 'product' ? productLocales : locales

@@ -12,6 +12,8 @@ const pages = [
   { path: '/services/agentic-ai/', name: 'agentic AI' },
   { path: '/resources/', name: 'resources' },
   { path: '/products/data-foundation/', name: 'product' },
+  { path: '/pt/produtos/data-foundation/', name: 'product PT' },
+  { path: '/es/productos/data-foundation/', name: 'product ES' },
   { path: '/pt/recursos/', name: 'recursos' },
   { path: '/contact/', name: 'contact' },
   { path: '/insights/data-contracts-in-practice/', name: 'article' },

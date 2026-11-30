@@ -1147,6 +1147,441 @@ export const es: SiteContent = {
     ctaTitle: '¿Quieres ayuda para aplicarlas?',
     ctaBody: 'Una llamada corta alcanza para decir qué plantilla encaja con tu situación.',
   },
+  product: {
+    eyebrow: 'Producto · data-foundation',
+    title: 'Una plataforma de datos gobernada como código.',
+    intro:
+      'data-foundation de Mímir Software Factory es el producto completo de plataforma de datos: un lakehouse gobernado en tus cuentas de AWS o en tu clúster de Kubernetes, desde la ingestión hasta las métricas gobernadas, BI y un asistente de solo lectura, con orquestación y gobernanza en cada capa.',
+    note: 'La plataforma completa · Todos los carriles · Todas las capas',
+    chips: [
+      'AWS-native',
+      'Databricks',
+      'Lakehouse abierto',
+      'Métricas gobernadas',
+      'BI agéntico',
+      'Servicio de operación',
+    ],
+    problemTitle: 'Por qué se estancan las plataformas de datos',
+    problemIntro:
+      'Las empresas medianas suelen elegir entre armar muchos servicios sin un equipo de datos y contratar un gran programa. Ambos caminos dejan las mismas brechas.',
+    problemItems: [
+      'Los datos viven en bases de aplicaciones, herramientas SaaS y hojas de cálculo, sin una definición compartida de métrica.',
+      'Los tableros existen, pero los pipelines no son confiables y nadie es dueño de la calidad.',
+      'El costo, el acceso y la gobernanza del warehouse se degradan después de la primera entrega.',
+      'La dirección quiere IA, pero los datos y los controles no están listos.',
+      'Las sorpresas de costo aparecen después de la factura, no antes del cambio.',
+    ],
+    pillarsTitle: 'Lo que entrega el producto',
+    pillarsIntro:
+      'Cada capacidad está diseñada para ser verificable, operable y propiedad de tu equipo.',
+    pillars: [
+      {
+        title: 'En tus cuentas',
+        body: 'La plataforma corre en tus cuentas de AWS o en tu clúster de Kubernetes. Tu repositorio, tu estado, tus datos.',
+      },
+      {
+        title: 'Un archivo de configuración',
+        body: 'Cada entorno se configura con un archivo HCL en el layout de Foundation. Todo lo demás es una interfaz tipada.',
+      },
+      {
+        title: 'Costo conocido antes del cambio',
+        body: 'Una estimación de costo corre antes del commit y antes del apply. Un recurso que no podemos cotizar se marca, nunca se cuenta como cero.',
+      },
+      {
+        title: 'Una definición por métrica',
+        body: 'Modelos curados, pruebas, contratos y reconciliación hacen defendibles los números. La capa curada es la fuente para BI e IA.',
+      },
+      {
+        title: 'IA con guardrails',
+        body: 'El asistente responde desde métricas gobernadas. El modelo nunca escribe SQL, y el acceso del agente es de solo lectura por diseño.',
+      },
+      {
+        title: 'Operar, no solo construir',
+        body: 'Monitoreo, señales, FinOps y un informe mensual de salud forman parte de la oferta. Puedes operarla tú o podemos operarla nosotros.',
+      },
+    ],
+    promiseTitle: 'Nuestra promesa',
+    promiseStatement: 'Una plataforma gobernada. Todos los carriles. Todas las capas.',
+    promiseBody:
+      'Recibes los mismos módulos detrás de interfaces tipadas, configurados por un archivo por entorno, en tus cuentas y bajo tu propiedad. Entregamos la plataforma completa, no una colección de scripts, y podemos operarla contigo.',
+    promisePoints: [
+      'Tus cuentas, tu código, tu estado',
+      'Un archivo de configuración por entorno',
+      'Política, calidad, acceso, residencia y costo en cada capa',
+      'Un repositorio generado: infraestructura, dbt y desarrollo agéntico en los mismos gates',
+    ],
+    visionTitle: 'La versión completa que estamos construyendo',
+    visionIntro:
+      'data-foundation no es un pipeline aislado ni una entrega puntual. Es la visión completa de la plataforma: todos los carriles, todas las capas y el modelo operativo que la mantiene sana.',
+    visionPhases: [
+      {
+        phase: 'Fundación',
+        badge: 'El producto',
+        title: 'Un lakehouse gobernado en cada carril',
+        body: 'Orígenes, ingestión, capas cruda y curada, métricas gobernadas, BI, política, calidad, acceso, residencia y controles de costo en un producto.',
+      },
+      {
+        phase: 'BI agéntico',
+        badge: 'Próximo',
+        title: 'Un asistente sobre tus métricas gobernadas',
+        body: 'Un asistente de solo lectura con acceso por usuario, evaluado con tus preguntas de referencia antes del release.',
+      },
+      {
+        phase: 'Operaciones',
+        badge: 'Visión',
+        title: 'MLOps, AIOps y un servicio de operación',
+        body: 'Producción de modelos, operaciones de IA, monitoreo y un informe mensual de salud bajo un solo modelo operativo.',
+      },
+    ],
+    visionNote:
+      'Las fases describen la dirección completa del producto. La plataforma crece con tu entorno.',
+    architectureTitle: 'La arquitectura en una vista',
+    architectureIntro:
+      'Los orígenes llegan a la zona cruda, se convierten en capa curada y luego en métricas gobernadas. BI y un asistente de solo lectura están encima. La orquestación ejecuta el pipeline, y la gobernanza de datos aplica política, calidad, acceso y costo en cada capa.',
+    architectureCaption:
+      'Orígenes → ingestión → lakehouse → consumo, con orquestación y gobernanza en cada capa',
+    chartTitle: 'Dónde empieza un sprint de preparación',
+    chartIntro:
+      'Seis dimensiones se puntúan de cero a cinco, más la demanda. El perfil muestra dónde están las brechas antes de cualquier construcción.',
+    chartCaption: 'Perfil de preparación ilustrativo',
+    chartNote:
+      'Solo ilustrativo. Un sprint de preparación lo reemplaza con evidencia de tu entorno.',
+    howTitle: 'Cómo ocurre una entrega',
+    howIntro: 'Una secuencia fija, con una decisión y un artefacto en cada paso.',
+    howSteps: [
+      {
+        number: '01',
+        title: 'Evaluar',
+        body: 'Un sprint de preparación puntúa seis dimensiones de capacidad y demanda, luego diseña la configuración objetivo y el alcance del Starter.',
+      },
+      {
+        number: '02',
+        title: 'Generar',
+        body: 'Una versión de data-foundation se genera en tu repositorio: infraestructura, un proyecto dbt y el pipeline de desarrollo agéntico.',
+      },
+      {
+        number: '03',
+        title: 'Configurar',
+        body: 'Un archivo HCL por entorno. Los archivos nativos mantienen sus formatos para dbt, métricas y contratos de datos.',
+      },
+      {
+        number: '04',
+        title: 'Validar',
+        body: 'Política como código, estimación de costo y controles de calidad corren antes de cualquier apply.',
+      },
+      {
+        number: '05',
+        title: 'Aplicar',
+        body: 'Los agentes proponen, el CI aplica. Los agentes de entrega no tienen credenciales de apply.',
+      },
+      {
+        number: '06',
+        title: 'Probar',
+        body: 'Criterios de aceptación, reconciliación y una página de preparación muestran lo que es verdad.',
+      },
+      {
+        number: '07',
+        title: 'Operar',
+        body: 'Monitoreo, señales, FinOps y un informe mensual mantienen la plataforma sana después del go-live.',
+      },
+      {
+        number: '08',
+        title: 'Expandir',
+        body: 'Unidades cotizadas agregan un origen, un dominio, métricas gobernadas con el asistente o un paquete de gobernanza.',
+      },
+    ],
+    lanesTitle: 'Cuatro carriles, una solución completa',
+    lanesIntro:
+      'El carril es la elección de tecnología. La solución completa es la misma: una base gobernada, gates de calidad, BI agéntico, MLOps y desarrollo agéntico bajo un modelo operativo.',
+    lanes: [
+      {
+        id: 'aws-native',
+        short: 'AWS-native',
+        name: 'Lakehouse AWS-native',
+        tagline: 'Servicios administrados de AWS; el carril predeterminado.',
+        detail: 'S3, Glue, Lake Formation, Athena, Redshift y Bedrock.',
+        badge: 'Predeterminado',
+        stack: [
+          { label: 'Ingestión con Glue', icon: 'logos-aws-glue' },
+          { label: 'S3 e Iceberg', icon: 'logos-aws-s3' },
+          { label: 'Lake Formation', icon: 'logos-aws-lake-formation' },
+          { label: 'Athena y Redshift', icon: 'logos-aws-athena' },
+          { label: 'Asistente Bedrock', icon: 'logos-aws-bedrock' },
+        ],
+      },
+      {
+        id: 'databricks',
+        short: 'Databricks',
+        name: 'Lakehouse Databricks en AWS',
+        tagline: 'Databricks con Unity Catalog en AWS.',
+        detail: 'Para entornos que ya estandarizan en Databricks.',
+        stack: [
+          { label: 'Lakeflow', icon: 'logos-databricks' },
+          { label: 'Delta Lake', icon: 'mdi-layers' },
+          { label: 'Unity Catalog', icon: 'mdi-shield-check' },
+          { label: 'Databricks SQL', icon: 'mdi-chart-line' },
+          { label: 'Mosaic AI', icon: 'mdi-robot' },
+        ],
+      },
+      {
+        id: 'open-aws',
+        short: 'Abierto en EKS',
+        name: 'Lakehouse abierto en EKS',
+        tagline: 'Componentes open source en Amazon EKS en tus cuentas.',
+        detail: 'EKS, Trino, Polaris e Iceberg.',
+        badge: 'Vista previa técnica',
+        stack: [
+          { label: 'EKS', icon: 'logos-kubernetes' },
+          { label: 'Almacenamiento S3', icon: 'logos-aws-s3' },
+          { label: 'Tablas Iceberg', icon: 'mdi-layers' },
+          { label: 'Catálogo Polaris', icon: 'mdi-shield-check' },
+          { label: 'SQL con Trino', icon: 'mdi-chart-line' },
+        ],
+      },
+      {
+        id: 'open',
+        short: 'Abierto en Kubernetes',
+        name: 'Lakehouse abierto en Kubernetes',
+        tagline: 'Open source en cualquier clúster de Kubernetes, sin cuenta de AWS.',
+        detail: 'K3s o cualquier Kubernetes, SeaweedFS, Trino y Polaris.',
+        badge: 'Vista previa técnica',
+        stack: [
+          { label: 'K3s o Kubernetes', icon: 'logos-kubernetes' },
+          { label: 'SeaweedFS', icon: 'mdi-server' },
+          { label: 'Tablas Iceberg', icon: 'mdi-layers' },
+          { label: 'Catálogo Polaris', icon: 'mdi-shield-check' },
+          { label: 'SQL con Trino', icon: 'mdi-chart-line' },
+        ],
+      },
+    ],
+    solutionTitle: 'La solución completa, en conjunto',
+    solutionIntro:
+      'Cada carril lleva la misma solución completa. La base cambia; los gates de calidad, el BI agéntico, el MLOps, el desarrollo agéntico y el modelo operativo no.',
+    solutionLayers: [
+      {
+        icon: 'mdi-check-decagram',
+        title: 'Gates de calidad',
+        body: 'Contratos, compatibilidad y reconciliación corren como gates de release, no como informes posteriores.',
+        includes: [
+          'Compatibilidad de esquema',
+          'Frescura y volumen',
+          'Reconciliación',
+          'Bloquear o poner en cuarentena',
+        ],
+      },
+      {
+        icon: 'mdi-chart-line',
+        title: 'BI agéntico',
+        body: 'Las respuestas vienen de métricas gobernadas, con permisos aplicados cuando se compila la consulta.',
+        includes: [
+          'Métricas gobernadas',
+          'Permisos en tiempo de compilación',
+          'Linaje en cada respuesta',
+          'Evaluaciones con preguntas de referencia',
+        ],
+      },
+      {
+        icon: 'mdi-brain',
+        title: 'MLOps y LLMOps',
+        body: 'Los modelos y las funciones de LLM pasan por gates de evaluación, con trazas, costo y rollback.',
+        includes: [
+          'Prompts y modelos versionados',
+          'Gates de evaluación',
+          'Trazas y costo por tarea',
+          'Canario y rollback',
+        ],
+      },
+      {
+        icon: 'lucide-git-branch',
+        title: 'Desarrollo agéntico',
+        body: 'Las personas son dueñas de la especificación y del merge; los agentes planifican, construyen y verifican dentro de los gates.',
+        includes: [
+          'Especificación y criterios de aceptación',
+          'Worktrees aislados',
+          'CI y verificaciones independientes',
+          'Revisión humana y merge',
+        ],
+      },
+    ],
+    operationsLabel: 'En todos los carriles',
+    operations: ['Gobernanza de datos', 'FinOps', 'Servicio de operación'],
+    solutionNote:
+      'Las capas se refuerzan: los gates de calidad hacen confiable al asistente, el MLOps mantiene sanos los modelos, el desarrollo agéntico acelera la entrega sin saltar la revisión, y la gobernanza mantiene responsable a cada carril.',
+    repoTitle: 'Un repositorio generado, tres capas integradas',
+    repoIntro:
+      'Después del assessment, generamos tu repositorio a partir de una versión de data-foundation. Infraestructura, transformación y orquestación de datos, y entrega viven juntas, así que cada cambio sigue los mismos gates.',
+    repoLayers: [
+      {
+        number: '01',
+        icon: 'mdi-server',
+        title: 'Infraestructura como código',
+        body: 'El entorno completo: red, almacenamiento, catálogo, acceso, política, costo y la stack del carril.',
+        includes: [
+          'Terraform u OpenTofu',
+          'Un archivo HCL por entorno',
+          'Gates de política y costo',
+          'Estado en tus cuentas',
+        ],
+      },
+      {
+        number: '02',
+        icon: 'mdi-table-large',
+        title: 'Un proyecto dbt completo',
+        body: 'Un proyecto genérico listo para tu primer dominio: transformación y orquestación, desde staging hasta modelos curados, métricas, pruebas y contratos.',
+        includes: [
+          'Modelos de transformación y SCD2',
+          'Orquestación y agendas',
+          'Pruebas y contratos de datos',
+          'Reconciliación y métricas',
+        ],
+      },
+      {
+        number: '03',
+        icon: 'lucide-git-branch',
+        title: 'Un pipeline de desarrollo agéntico',
+        body: 'Especificaciones, agentes, worktrees aislados, CI y verificaciones independientes, con merge humano.',
+        includes: [
+          'Especificación y criterios de aceptación',
+          'Plan y construcción del agente',
+          'CI y verificaciones independientes',
+          'Revisión humana y merge',
+        ],
+      },
+    ],
+    repoPipelineLabel: 'El mismo ciclo para cada cambio',
+    repoPipeline: [
+      {
+        number: '01',
+        title: 'Especificar',
+        body: 'Una persona escribe el resultado y los criterios de aceptación; el agente no puede cambiarlos.',
+      },
+      {
+        number: '02',
+        title: 'Construir',
+        body: 'Los agentes planifican, implementan y verifican en worktrees aislados.',
+      },
+      {
+        number: '03',
+        title: 'Validar',
+        body: 'El CI corre lint, pruebas unitarias, contratos, política, costo y seguridad.',
+      },
+      {
+        number: '04',
+        title: 'Revisar y aplicar',
+        body: 'Una persona revisa la evidencia y hace el merge; el CI aplica en tus cuentas.',
+      },
+    ],
+    repoNote:
+      'El mismo pipeline cambia infraestructura, modelos dbt, orquestación y comportamiento de agentes. No hay una puerta lateral para trabajo generado por IA.',
+    offersTitle: 'Formas de empezar',
+    offersIntro:
+      'Unidades de alcance fijo. Cada entrega termina con algo que tu equipo puede operar.',
+    offers: [
+      {
+        id: 'readiness',
+        name: 'Sprint de preparación',
+        outcome: 'Sabe dónde estás y qué construir primero.',
+        description:
+          'Un assessment corto de seis dimensiones de capacidad y demanda, con arquitectura objetivo y alcance del Starter.',
+        includes: ['Puntuación en seis dimensiones', 'Arquitectura objetivo', 'Alcance del Starter', 'Hoja de ruta'],
+      },
+      {
+        id: 'health-check',
+        name: 'Diagnóstico de la plataforma de datos',
+        outcome: 'Encuentra qué está frenando la plataforma.',
+        description:
+          'Una revisión priorizada de confiabilidad, costo, acceso y gobernanza, con remediación cotizada.',
+        includes: ['Hallazgos priorizados', 'Ganancias rápidas de costo', 'Plan de remediación', 'Propuesta de operación'],
+      },
+      {
+        id: 'starter',
+        name: 'Starter de la plataforma de datos',
+        outcome: 'Una plataforma gobernada, en marcha.',
+        description:
+          'La primera plataforma: lake, warehouse, ingestión, un dominio y tableros, con Run Essentials.',
+        includes: ['Lake y warehouse', 'Unidades de origen incluidas', 'Un dominio', 'Run Essentials'],
+      },
+      {
+        id: 'expansion',
+        name: 'Unidades de expansión',
+        outcome: 'Crece una unidad gobernada por vez.',
+        description:
+          'Un origen más, un dominio más o métricas gobernadas con el asistente.',
+        includes: ['Unidad de origen', 'Unidad de dominio', 'Métricas y asistente', 'Alcance fijo'],
+      },
+      {
+        id: 'run',
+        name: 'Suscripción de operación',
+        outcome: 'Mantén la plataforma sana después del go-live.',
+        description:
+          'Monitoreo, incidentes en horario laboral, FinOps, informe mensual y revisión trimestral.',
+        includes: ['Monitoreo', 'Respuesta a incidentes', 'FinOps', 'Informe de salud'],
+      },
+      {
+        id: 'ai-lab',
+        name: 'Laboratorio de prueba de IA',
+        outcome: 'Prueba un caso de uso contra criterios firmados.',
+        description:
+          'Un gate de preparación en la primera semana, un conjunto de evaluación firmado antes de la construcción y opción de detenerse temprano.',
+        includes: ['Gate de preparación', 'Conjunto de evaluación', 'Prueba o parada', 'Camino a producción'],
+      },
+      {
+        id: 'governance',
+        name: 'Paquete de gobernanza',
+        outcome: 'Haz reales el acceso y la evidencia.',
+        description:
+          'Clasificación, enmascaramiento, revisiones de acceso, linaje y evidencia de auditoría para un conjunto de dominios.',
+        includes: ['Clasificación', 'Enmascaramiento', 'Revisiones de acceso', 'Evidencia de auditoría'],
+      },
+    ],
+    offersNote:
+      'Cada oferta se dimensiona y cotiza individualmente. No se publica ningún precio; recibes una propuesta escrita después de una conversación corta.',
+    notThisTitle: 'Lo que no es',
+    notThis: [
+      'No es un SaaS. Todo corre en tus cuentas o clúster.',
+      'No es una sola tecnología. El carril es la elección; el framework es el código alrededor.',
+      'No es un solo componente. La visión cubre toda la plataforma y su operación.',
+      'No es asesoramiento legal ni de compliance. Hacemos real la evidencia; tu evaluador certifica.',
+      'El lock-in varía por carril. Las elecciones de catálogo y motor se declaran en la propuesta.',
+    ],
+    faqTitle: 'Preguntas sobre data-foundation',
+    faqs: [
+      {
+        question: '¿Necesitamos migrar a una nueva nube?',
+        answer:
+          'No. El carril predeterminado corre en la AWS que ya tienes. Los carriles abiertos corren en Kubernetes.',
+      },
+      {
+        question: '¿Quién es dueño del código y del estado?',
+        answer:
+          'Tú. El repositorio se genera para ti, y el estado de la infraestructura queda en tus cuentas.',
+      },
+      {
+        question: '¿Qué carril deberíamos elegir?',
+        answer:
+          'Decidimos según el volumen de scan, las habilidades actuales y el entorno que ya operas. El predeterminado es AWS-native; Databricks es un carril, no el único.',
+      },
+      {
+        question: '¿Cómo se controla el costo?',
+        answer:
+          'Una estimación corre antes del commit y antes del apply. Tú defines los límites, y un recurso que no podemos cotizar se marca, no se cuenta como cero.',
+      },
+      {
+        question: '¿El asistente puede cambiar nuestros datos?',
+        answer:
+          'No. El modelo nunca escribe SQL, y el acceso del agente es de solo lectura por diseño.',
+      },
+    ],
+    ctaTitle: 'Empieza con un sprint de preparación.',
+    ctaBody:
+      'Una conversación corta muestra dónde estás, qué construir primero y qué hará falta.',
+    crossLink: 'Construido sobre data-foundation',
+    seo: {
+      title: 'data-foundation: la plataforma completa de datos',
+      description:
+        'La plataforma completa de datos: lakehouse gobernado, BI y un asistente de solo lectura en tus cuentas, con orquestación y gobernanza en cada capa.',
+    },
+  },
   contact: {
     eyebrow: 'Contacto',
     title: 'Cuéntanos qué estás tratando de resolver.',
