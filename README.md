@@ -210,6 +210,10 @@ Requirements in the repository settings:
 - **Settings → Actions → General:** actions enabled
 - Optional repository variables for `NEXT_PUBLIC_CAL_LINK`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION`
 
+> Keep **Settings → Pages → Source** on **GitHub Actions**. If it is left on
+> "Deploy from a branch", GitHub also runs a Jekyll build that briefly publishes the
+> repository README after every push, before the Actions deployment replaces it.
+
 ## Uptime monitoring
 
 `ops/upptime/.upptimerc.yml` contains a ready-to-use Upptime configuration for the
