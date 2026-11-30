@@ -1208,7 +1208,7 @@ export const en: SiteContent = {
       'Your accounts, your code, your state',
       'One configuration file per environment',
       'Policy, quality, access, residency and cost in every layer',
-      'A path from the first lakehouse to agentic BI, MLOps and AIOps',
+      'One stamped repository: infrastructure, dbt and agentic development on the same gates',
     ],
     visionTitle: 'The full version we are building',
     visionIntro:
@@ -1257,7 +1257,7 @@ export const en: SiteContent = {
       {
         number: '02',
         title: 'Stamp',
-        body: 'A customer repository is created from a product release tag. The lane selects the stack roots.',
+        body: 'A versioned data-foundation release is stamped into your repository: infrastructure, a dbt project and the agentic development pipeline.',
       },
       {
         number: '03',
@@ -1290,37 +1290,189 @@ export const en: SiteContent = {
         body: 'Priced units add a source, a domain, governed metrics with the assistant, or a governance pack.',
       },
     ],
-    lanesTitle: 'Four deployment lanes',
-    lanesIntro: 'The lane is the technology choice. The framework is the code around it.',
+    lanesTitle: 'Four lanes, one complete solution',
+    lanesIntro:
+      'The lane is the technology choice. The complete solution is the same: a governed foundation, quality gates, agentic BI, MLOps and agentic development, under one operating model.',
     lanes: [
       {
         id: 'aws-native',
+        short: 'AWS-native',
         name: 'AWS-native lakehouse',
         tagline: 'AWS managed services; the default lane.',
         detail: 'S3, Glue, Lake Formation, Athena, Redshift and Bedrock.',
         badge: 'Default',
+        stack: [
+          { label: 'Glue ingestion', icon: 'logos-aws-glue' },
+          { label: 'S3 and Iceberg', icon: 'logos-aws-s3' },
+          { label: 'Lake Formation', icon: 'logos-aws-lake-formation' },
+          { label: 'Athena and Redshift', icon: 'logos-aws-athena' },
+          { label: 'Bedrock assistant', icon: 'logos-aws-bedrock' },
+        ],
       },
       {
         id: 'databricks',
+        short: 'Databricks',
         name: 'AWS Databricks lakehouse',
         tagline: 'Databricks with Unity Catalog on AWS.',
         detail: 'For estates that already standardise on Databricks.',
+        stack: [
+          { label: 'Lakeflow', icon: 'logos-databricks' },
+          { label: 'Delta Lake', icon: 'mdi-layers' },
+          { label: 'Unity Catalog', icon: 'mdi-shield-check' },
+          { label: 'Databricks SQL', icon: 'mdi-chart-line' },
+          { label: 'Mosaic AI', icon: 'mdi-robot' },
+        ],
       },
       {
         id: 'open-aws',
+        short: 'Open on EKS',
         name: 'Open lakehouse on EKS',
         tagline: 'Open source components on Amazon EKS in your accounts.',
         detail: 'EKS, Trino, Polaris and Iceberg.',
         badge: 'Technical preview',
+        stack: [
+          { label: 'EKS', icon: 'logos-kubernetes' },
+          { label: 'S3 storage', icon: 'logos-aws-s3' },
+          { label: 'Iceberg tables', icon: 'mdi-layers' },
+          { label: 'Polaris catalog', icon: 'mdi-shield-check' },
+          { label: 'Trino SQL', icon: 'mdi-chart-line' },
+        ],
       },
       {
         id: 'open',
+        short: 'Open on Kubernetes',
         name: 'Open lakehouse on Kubernetes',
         tagline: 'Open source on any Kubernetes cluster, no AWS account required.',
         detail: 'K3s or any Kubernetes, SeaweedFS, Trino and Polaris.',
         badge: 'Technical preview',
+        stack: [
+          { label: 'K3s or Kubernetes', icon: 'logos-kubernetes' },
+          { label: 'SeaweedFS', icon: 'mdi-server' },
+          { label: 'Iceberg tables', icon: 'mdi-layers' },
+          { label: 'Polaris catalog', icon: 'mdi-shield-check' },
+          { label: 'Trino SQL', icon: 'mdi-chart-line' },
+        ],
       },
     ],
+    solutionTitle: 'The complete solution, together',
+    solutionIntro:
+      'Every lane carries the same complete solution. The foundation differs; the quality gates, agentic BI, MLOps, agentic development and operating model do not.',
+    solutionLayers: [
+      {
+        icon: 'mdi-check-decagram',
+        title: 'Quality gates',
+        body: 'Contracts, compatibility and reconciliation run as release gates, not after-the-fact reports.',
+        includes: [
+          'Schema compatibility',
+          'Freshness and volume',
+          'Reconciliation',
+          'Block or quarantine',
+        ],
+      },
+      {
+        icon: 'mdi-chart-line',
+        title: 'Agentic BI',
+        body: 'Answers come from governed metrics, with permissions applied when the query is compiled.',
+        includes: [
+          'Governed metrics',
+          'Compile-time permissions',
+          'Lineage with every answer',
+          'Golden-question evals',
+        ],
+      },
+      {
+        icon: 'mdi-brain',
+        title: 'MLOps and LLMOps',
+        body: 'Models and LLM features ship through evaluation gates, with traces, cost and rollback.',
+        includes: [
+          'Versioned prompts and models',
+          'Evaluation gates',
+          'Tracing and cost per task',
+          'Canary and rollback',
+        ],
+      },
+      {
+        icon: 'lucide-git-branch',
+        title: 'Agentic development',
+        body: 'People own the spec and the merge; agents plan, build and verify inside the gates.',
+        includes: [
+          'Spec and acceptance criteria',
+          'Isolated worktrees',
+          'CI and independent checks',
+          'Human review and merge',
+        ],
+      },
+    ],
+    operationsLabel: 'Across every lane',
+    operations: ['Data governance', 'FinOps', 'Run service'],
+    solutionNote:
+      'The layers reinforce each other: quality gates make the assistant trustworthy, MLOps keeps models healthy, agentic development accelerates delivery without bypassing review, and governance keeps every lane accountable.',
+    repoTitle: 'One stamped repository, three integrated layers',
+    repoIntro:
+      'After the assessment we stamp a versioned data-foundation release into your repository. Infrastructure, data transformation and orchestration, and delivery live together, so every change follows the same gates.',
+    repoLayers: [
+      {
+        number: '01',
+        icon: 'mdi-server',
+        title: 'Infrastructure as code',
+        body: 'The complete environment: network, storage, catalog, access, policy, cost and the lane stack.',
+        includes: [
+          'Terraform or OpenTofu',
+          'One HCL file per environment',
+          'Policy and cost gates',
+          'State in your accounts',
+        ],
+      },
+      {
+        number: '02',
+        icon: 'mdi-table-large',
+        title: 'A full-batteries dbt project',
+        body: 'A generic project ready for your first domain: transformation and orchestration, from staging to curated models, metrics, tests and contracts.',
+        includes: [
+          'Transformation models and SCD2',
+          'Orchestration and schedules',
+          'Tests and data contracts',
+          'Reconciliation and metrics',
+        ],
+      },
+      {
+        number: '03',
+        icon: 'lucide-git-branch',
+        title: 'An agentic development pipeline',
+        body: 'Specs, agents, isolated worktrees, CI and independent checks, with a human merge.',
+        includes: [
+          'Spec and acceptance criteria',
+          'Agent plan and build',
+          'CI and independent checks',
+          'Human review and merge',
+        ],
+      },
+    ],
+    repoPipelineLabel: 'The same loop for every change',
+    repoPipeline: [
+      {
+        number: '01',
+        title: 'Specify',
+        body: 'A person writes the outcome and acceptance criteria; the agent cannot change them.',
+      },
+      {
+        number: '02',
+        title: 'Build',
+        body: 'Agents plan, implement and verify in isolated worktrees.',
+      },
+      {
+        number: '03',
+        title: 'Gate',
+        body: 'CI runs lint, unit, contract, policy, cost and security checks.',
+      },
+      {
+        number: '04',
+        title: 'Merge and apply',
+        body: 'A person reviews the evidence and merges; CI applies to your accounts.',
+      },
+    ],
+    repoNote:
+      'The same pipeline changes infrastructure, dbt models, orchestration and agent behaviour. There is no separate side door for AI-generated work.',
     offersTitle: 'Ways to start',
     offersIntro:
       'Fixed-scope units. Every engagement ends with something your team can operate.',

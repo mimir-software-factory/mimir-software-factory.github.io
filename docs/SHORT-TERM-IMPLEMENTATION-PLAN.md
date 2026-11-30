@@ -32,9 +32,16 @@ Deviations from the written plan, all deliberate:
 - Scroll reveal uses CSS scroll-driven animations (Baseline in October 2026),
   with no JavaScript.
 
-Verification at release: 114 unit, 53 artifact and 62 browser tests passing;
+Verification at release: 114 unit, 53 artifact and 64 browser tests passing;
 49 sitemap URLs; coverage 89.5% statements, 92.4% branches, 89.8% functions,
 90.8% lines.
+
+Post-release extension, same day: the lane section is now a slide carousel
+where each lane shows the complete solution (quality gates, agentic BI, MLOps,
+agentic development, governance and run), and a stamped-repository section
+explains the three layers that land in the customer repo: infrastructure as
+code, a full-batteries dbt project for transformation and orchestration, and the
+agentic development pipeline on the same gates.
 
 Related: [REQUIRED-SETUP.md](./REQUIRED-SETUP.md), [NEXT-ACTIONS.md](./NEXT-ACTIONS.md), [QUALITY-GATES.md](./QUALITY-GATES.md), [diagrams.md](./diagrams.md).
 

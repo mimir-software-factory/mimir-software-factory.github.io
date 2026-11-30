@@ -50,12 +50,20 @@ test('product page renders the architecture, lanes and offers', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'A governed data platform as code',
   )
-  await expect(page.getByRole('heading', { name: 'Four deployment lanes' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Four lanes, one complete solution' }),
+  ).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Ways to start' })).toBeVisible()
   await expect(page.getByText('One governed platform. Every lane. Every layer.')).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'The full version we are building' }),
   ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'One stamped repository, three integrated layers' }),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'A full-batteries dbt project' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'An agentic development pipeline' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Merge and apply' })).toBeVisible()
   await expect(page.getByRole('img', { name: /Sources flow through ingestion/i })).toBeVisible()
   await expect(
     page.getByRole('img', { name: /Illustrative readiness profile/i }),

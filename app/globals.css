@@ -445,6 +445,32 @@
     animation: flow-pulse 2.6s ease-in-out infinite;
   }
 
+  .lane-carousel {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .lane-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lane-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-margin-top: 6rem;
+  }
+
+  .lane-slide:target {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-line));
+    box-shadow: 0 18px 40px rgb(11 18 32 / 0.06);
+  }
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .reveal {

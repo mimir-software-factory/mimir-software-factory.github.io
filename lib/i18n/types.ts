@@ -119,10 +119,12 @@ export interface ProductPillar {
 
 export interface ProductLane {
   id: string
+  short: string
   name: string
   tagline: string
   detail: string
   badge?: string
+  stack: { label: string; icon: string }[]
 }
 
 export interface ProductOffer {
@@ -166,6 +168,18 @@ export interface ProductContent {
   lanesTitle: string
   lanesIntro: string
   lanes: ProductLane[]
+  solutionTitle: string
+  solutionIntro: string
+  solutionLayers: { icon: string; title: string; body: string; includes: string[] }[]
+  operationsLabel: string
+  operations: string[]
+  solutionNote: string
+  repoTitle: string
+  repoIntro: string
+  repoLayers: { number: string; icon: string; title: string; body: string; includes: string[] }[]
+  repoPipelineLabel: string
+  repoPipeline: { number: string; title: string; body: string }[]
+  repoNote: string
   offersTitle: string
   offersIntro: string
   offers: ProductOffer[]

@@ -508,7 +508,7 @@ Expected results:
 - both verification tags appear once Google and Bing are configured;
 - `robots.txt` contains `GPTBot`, `OAI-SearchBot`, `ClaudeBot`,
   `PerplexityBot` and the sitemap line;
-- `verify:full` exits 0 with 114 unit, 53 artifact and 62 browser tests passing.
+- `verify:full` exits 0 with 114 unit, 53 artifact and 64 browser tests passing.
 
 ---
 

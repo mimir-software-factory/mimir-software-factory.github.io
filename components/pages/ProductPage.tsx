@@ -10,7 +10,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FaqList } from '@/components/ui/FaqList'
 import { CtaBand } from '@/components/ui/CtaBand'
-import { LaneCard } from '@/components/ui/LaneCard'
+import { LaneSolutionCarousel } from '@/components/ui/LaneSolutionCarousel'
+import { StampedRepository } from '@/components/ui/StampedRepository'
 import { ProductArchitecture } from '@/components/diagrams/ProductArchitecture'
 import { FigureChart } from '@/components/ui/FigureChart'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -190,10 +191,21 @@ export function ProductPage({ locale }: { locale: Locale }) {
 
       <Section tone="bone">
         <SectionHeading title={product.lanesTitle} intro={product.lanesIntro} />
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {product.lanes.map((lane) => (
-            <LaneCard key={lane.id} lane={lane} />
-          ))}
+        <div className="mt-10 border-t border-line pt-8">
+          <h3 className="text-2xl text-ink sm:text-3xl">{product.solutionTitle}</h3>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate">
+            {product.solutionIntro}
+          </p>
+          <div className="mt-8">
+            <LaneSolutionCarousel product={product} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="mist">
+        <SectionHeading title={product.repoTitle} intro={product.repoIntro} />
+        <div className="mt-10">
+          <StampedRepository product={product} />
         </div>
       </Section>
 
