@@ -182,10 +182,14 @@ Copy `.env.example` to `.env.local` for local overrides. Public variables are in
 Formspree is used because GitHub Pages cannot run server-side form handlers. The form includes a honeypot, client-side validation, a consent checkbox and a real error path. It redirects to the localized thank-you page on success.
 
 Analytics is disabled unless `NEXT_PUBLIC_POSTHOG_KEY` is set. PostHog runs with
-`persistence: 'memory'`, autocapture off and session recording off, so no cookies or
-local storage are written. Only the explicit `data-track` events are captured
-(`booking_click`, `contact_submit_button`, `resource_download`, navigation CTAs,
-language switches and article reads).
+`cookieless_mode: 'always'` and `person_profiles: 'never'`, so no cookies or local
+storage are written and no person profiles are created. Only the explicit
+`data-track` events are captured (`booking_click`, `contact_submit_button`,
+`resource_download`, navigation CTAs, language switches and article reads).
+
+Before analytics will record anything, enable **cookieless tracking** in PostHog
+under **Settings → Project → Web analytics**. Without that project setting PostHog
+silently discards cookieless events.
 
 ## Deployment
 
