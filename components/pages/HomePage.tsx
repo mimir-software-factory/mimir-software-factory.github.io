@@ -12,9 +12,10 @@ import { ServiceCard } from '@/components/ui/ServiceCard'
 import { FaqList } from '@/components/ui/FaqList'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { ArticleCard } from '@/components/ui/ArticleCard'
+import { FounderAvatar } from '@/components/ui/FounderAvatar'
 import { SystemFlow } from '@/components/diagrams/SystemFlow'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { faqSchema, websiteSchema } from '@/lib/schema'
+import { websiteSchema } from '@/lib/schema'
 
 export function HomePage({ locale }: { locale: Locale }) {
   const content = getContent(locale)
@@ -22,7 +23,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <JsonLd data={[websiteSchema(locale), faqSchema(home.faq.items)]} />
+      <JsonLd data={websiteSchema(locale)} />
 
       <section
         id="home"
@@ -171,7 +172,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {content.common.seeServices}
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {home.services.items.map((item) => (
             <ServiceCard
               key={item.key}
@@ -211,9 +212,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
           <div className="relative border border-bone/15 bg-bone/[0.03] p-6 sm:p-8">
             <div className="flex items-center gap-5">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-display text-3xl text-accent-light">
-                LA
-              </div>
+              <FounderAvatar size="sm" />
               <div>
                 <p className="font-display text-2xl text-bone">{home.founder.name}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-bone/65">
@@ -236,6 +235,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Image
                 src="/brand/mimir-mark-light.webp"
                 alt=""
+                aria-hidden="true"
                 width={900}
                 height={442}
                 className="h-7 w-auto opacity-70"

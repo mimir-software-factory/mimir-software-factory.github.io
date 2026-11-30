@@ -13,6 +13,7 @@ export const en: SiteContent = {
     about: 'About',
     lab: 'Lab',
     insights: 'Insights',
+    resources: 'Resources',
     contact: 'Contact',
     cta: 'Start a conversation',
     menu: 'Open menu',
@@ -37,6 +38,8 @@ export const en: SiteContent = {
     responseTime: 'We reply within one business day.',
     learnMore: 'Learn more',
     takeaway: 'Takeaway',
+    download: 'Download',
+    browseResources: 'Browse resources',
   },
   footer: {
     blurb:
@@ -115,7 +118,7 @@ export const en: SiteContent = {
       eyebrow: 'Services',
       title: 'From data ambition to a working system.',
       intro:
-        'Start with an audit, build the foundation, or take one model to production. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
+        'Start with an audit, build the foundation, take one model to production or put an agent to work. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
       items: [
         {
           key: 'audit',
@@ -143,6 +146,15 @@ export const en: SiteContent = {
           description:
             'A focused build sprint with evaluation, deployment, monitoring and a runbook your team can own.',
           deliverables: ['Evaluation set', 'Model or LLM pipeline', 'Deployment & monitoring', 'Runbook'],
+        },
+        {
+          key: 'agenticAi',
+          number: '04',
+          title: 'Agentic AI',
+          outcome: 'Put agents to work on real operations.',
+          description:
+            'Design and ship one AI agent with scoped tools, guardrails, evaluation and an operating model your team can run.',
+          deliverables: ['Use case & risk framing', 'Agent architecture', 'Guardrails & evaluation', 'Runbook'],
         },
       ],
     },
@@ -261,9 +273,9 @@ export const en: SiteContent = {
   services: {
     hub: {
       eyebrow: 'Services',
-      title: 'Three ways to move from data ambition to a working system.',
+      title: 'Four ways to move from data ambition to a working system.',
       intro:
-        'Start with an audit, build the foundation, or take one model to production. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
+        'Start with an audit, build the foundation, take one model to production or put an agent to work. Each engagement is fixed-scope and designed to leave your team with something it can operate.',
       items: [
         {
           key: 'audit',
@@ -291,6 +303,15 @@ export const en: SiteContent = {
           description:
             'A focused build sprint with evaluation, deployment, monitoring and a runbook your team can own.',
           deliverables: ['Evaluation set', 'Model or LLM pipeline', 'Deployment & monitoring', 'Runbook'],
+        },
+        {
+          key: 'agenticAi',
+          number: '04',
+          title: 'Agentic AI',
+          outcome: 'Put agents to work on real operations.',
+          description:
+            'One agent in production with scoped tools, guardrails, evaluation and a runbook your team can own.',
+          deliverables: ['Use case & risk framing', 'Agent architecture', 'Guardrails & evaluation', 'Runbook'],
         },
       ],
       processTitle: 'How scoping works',
@@ -612,6 +633,99 @@ export const en: SiteContent = {
       ctaTitle: 'One use case, taken seriously.',
       ctaBody: 'Bring the prototype or the problem. We will tell you what production actually requires.',
     },
+    agenticAi: {
+      eyebrow: 'Agentic AI',
+      title: 'Put agents to work on real operations.',
+      intro:
+        'A focused engagement to design, build and operate one AI agent that uses your tools and data, with the guardrails and evaluation a production system needs.',
+      forWhoTitle: 'Who it is for',
+      forWho: [
+        'Teams exploring agents for support, operations or internal knowledge work',
+        'Companies with a validated use case and no safe way to deploy it',
+        'Platform teams that need an agent architecture the organisation can govern',
+      ],
+      problemTitle: 'The problem',
+      problem:
+        'An agent demo is easy. Production is not. Agents need scoped tools, permissions, retries, human escalation, evaluation, cost controls and an owner when something goes wrong. Most pilots skip those pieces and stall.',
+      deliverablesTitle: 'Deliverables',
+      deliverables: [
+        {
+          title: 'Use case and risk framing',
+          body: 'One workflow worth automating, the decisions the agent may take and the ones it may not.',
+        },
+        {
+          title: 'Agent architecture',
+          body: 'Orchestration, tools, memory and retrieval, with clear boundaries between them.',
+        },
+        {
+          title: 'Guardrails and permissions',
+          body: 'Scoped tool access, confirmation steps, human escalation and audit logs.',
+        },
+        {
+          title: 'Evaluation harness',
+          body: 'A business-specific test set, regression checks and a release gate.',
+        },
+        {
+          title: 'Deployment and runbook',
+          body: 'Monitoring, cost limits, rollback and a documented handover.',
+        },
+      ],
+      processTitle: 'How we build it',
+      process: [
+        {
+          number: '01',
+          title: 'Frame',
+          body: 'Define the workflow, the decisions and the cost of a wrong action.',
+        },
+        {
+          number: '02',
+          title: 'Scope',
+          body: 'Give the agent the smallest set of tools and data it needs, with explicit permissions.',
+        },
+        {
+          number: '03',
+          title: 'Evaluate',
+          body: 'Build the test set before tuning the agent, then iterate against evidence.',
+        },
+        {
+          number: '04',
+          title: 'Operate',
+          body: 'Deploy with monitoring, escalation and a runbook the team can follow.',
+        },
+      ],
+      outcomesTitle: 'What changes',
+      outcomes: [
+        'One agent in production, not ten demos',
+        'Clear permissions and escalation paths',
+        'Evidence that quality holds over time',
+        'Visibility into cost and failures',
+      ],
+      faqTitle: 'Questions about agentic AI',
+      faqs: [
+        {
+          question: 'Do we need a specific model or vendor?',
+          answer:
+            'No. We choose models and frameworks based on the task, data residency, cost and your existing stack.',
+        },
+        {
+          question: 'How do you stop an agent doing something wrong?',
+          answer:
+            'By limiting tools and permissions, adding confirmation steps for irreversible actions and monitoring outcomes. Autonomy is earned, not assumed.',
+        },
+        {
+          question: 'Can this connect to our internal systems?',
+          answer:
+            'Yes, through scoped APIs or tools. We start with read-only access and expand only where the evidence supports it.',
+        },
+        {
+          question: 'What about cost?',
+          answer:
+            'Token and tool costs are part of the design. We set budgets, track usage and leave a cost model with the runbook.',
+        },
+      ],
+      ctaTitle: 'Start with one workflow, not a platform.',
+      ctaBody: 'Bring a process you want to automate. We will tell you whether an agent is the right tool and what production requires.',
+    },
   },
   about: {
     eyebrow: 'About Mímir',
@@ -894,9 +1008,136 @@ export const en: SiteContent = {
         takeaway:
           'A good mid-market platform is judged by what the team can operate next quarter, not by how closely it resembles a conference architecture diagram.',
       },
+      {
+        slug: articleSlugs.contracts.en,
+        title: 'Data contracts in practice',
+        excerpt:
+          'A data contract is a small agreement that prevents silent failures. Here is what to include and what to leave out.',
+        date: '2026-11-26',
+        readingTime: '6 min read',
+        category: 'Data platforms',
+        intro:
+          'Most data incidents are not dramatic. A column changes type, a refresh arrives late and a dashboard keeps rendering a number that is no longer true. A data contract makes those assumptions visible.',
+        sections: [
+          {
+            heading: 'What a data contract is',
+            paragraphs: [
+              'A data contract is an agreement between the team that produces a dataset and the teams that consume it. It describes the schema, the quality expectations, the ownership and the process for change.',
+              'It is not a tool, a platform or a legal document. A table in a shared repository can be enough. The value comes from the conversation and from writing the assumptions down.',
+            ],
+          },
+          {
+            heading: 'The four parts that matter',
+            paragraphs: [
+              'Most contracts can stay short. Four things do the work: what the data means, how fresh it must be, who owns it and how it may change.',
+            ],
+            bullets: [
+              'Semantics: columns, types, keys, grain, units and the definition of ambiguous fields.',
+              'Quality: freshness, volume, uniqueness and completeness thresholds that are checked automatically.',
+              'Ownership: a named team and person, plus a channel for incidents.',
+              'Change: notice period, deprecation window and a migration path.',
+            ],
+          },
+          {
+            heading: 'What to leave out',
+            paragraphs: [
+              'A contract is not a specification of every downstream use. Do not list every dashboard, every query or every consumer preference. That document will be stale within a month.',
+              'Avoid promises the producer cannot keep. If freshness depends on an upstream vendor, say so and define what happens when that vendor is late. A contract that is always violated trains people to ignore contracts.',
+            ],
+          },
+          {
+            heading: 'When a contract is worth it',
+            paragraphs: [
+              'Not every dataset needs one. Start where a silent failure would be expensive: the tables behind financial reporting, operational decisions or a production model.',
+              'A useful test is the blast radius. If a column changes and nobody notices for a week, write the contract. If a consumer can inspect the data in minutes and recover, a simple check may be enough.',
+            ],
+          },
+          {
+            heading: 'Enforcement without bureaucracy',
+            paragraphs: [
+              'The contract should fail loudly and early. Wire the quality rules into the pipeline, route failures to the owner and keep the results visible where consumers work.',
+              'Review contracts quarterly, not in a yearly workshop. The useful review question is simple: which assumption changed since the last review, and did anyone notice?',
+            ],
+          },
+          {
+            heading: 'A short starting template',
+            paragraphs: [
+              'Begin with one page: dataset, owner, consumers, schema, four quality rules and a change process. Add detail only when a real incident shows the need.',
+            ],
+            bullets: [
+              'Dataset and owner at the top.',
+              'Keys and grain, not every column.',
+              'Quality rules that can be automated today.',
+              'A named contact and a response expectation.',
+              'A deprecation and migration note.',
+            ],
+          },
+        ],
+        takeaway:
+          'A data contract is cheap to write and expensive to skip. Start with the dataset whose failure would be hardest to explain.',
+      },
     ],
     ctaTitle: 'Have a platform decision coming up?',
     ctaBody: 'We can review the architecture and the trade-offs before you commit to a build.',
+  },
+  resources: {
+    eyebrow: 'Resources',
+    title: 'Working templates, free to use.',
+    intro:
+      'The checklists and templates we use on real engagements. Download them, adapt them and keep them. No email required.',
+    items: [
+      {
+        slug: 'audit-readiness-checklist',
+        title: 'AI & data audit readiness checklist',
+        description:
+          'The questions we ask before an audit so the two weeks are spent on evidence, not discovery.',
+        includes: ['Stakeholder map', 'Source inventory', 'Decision timeline', 'Access checklist'],
+        format: 'Markdown · 4 sections',
+      },
+      {
+        slug: 'data-platform-readiness',
+        title: 'Data platform readiness checklist',
+        description:
+          'Twelve questions that predict whether a lakehouse or warehouse will survive its first year.',
+        includes: ['Ownership and funding', 'Modelling decisions', 'Quality and monitoring', 'Cost guardrails'],
+        format: 'Markdown · 12 questions',
+      },
+      {
+        slug: 'ai-use-case-scoring',
+        title: 'AI use case scoring template',
+        description:
+          'A simple value, feasibility and readiness matrix for ranking candidates before you build.',
+        includes: ['Scoring criteria', 'Weighting', 'Decision notes', 'Example rows'],
+        format: 'Markdown · template',
+      },
+      {
+        slug: 'llm-evaluation-checklist',
+        title: 'LLM evaluation checklist',
+        description:
+          'What a useful evaluation set looks like, how to score it and when to block a release.',
+        includes: ['Test set design', 'Scoring rubric', 'Regression checks', 'Release gate'],
+        format: 'Markdown · checklist',
+      },
+      {
+        slug: 'data-contract-template',
+        title: 'Data contract template',
+        description:
+          'A short contract for schema, quality, ownership and change management between teams.',
+        includes: ['Schema and semantics', 'Quality rules', 'Ownership', 'Change process'],
+        format: 'Markdown · template',
+      },
+      {
+        slug: 'architecture-decision-record',
+        title: 'Architecture decision record template',
+        description:
+          'A one-page format for recording the decisions that are expensive to reverse.',
+        includes: ['Context', 'Options considered', 'Decision', 'Consequences'],
+        format: 'Markdown · template',
+      },
+    ],
+    note: 'These are generic templates, not client deliverables. Adapt them to your context and keep the decisions written down.',
+    ctaTitle: 'Want help applying them?',
+    ctaBody: 'A short call is enough to tell which template fits your situation.',
   },
   contact: {
     eyebrow: 'Contact',
@@ -1154,6 +1395,11 @@ export const en: SiteContent = {
       description:
         'Take one high-value model or LLM use case to production with evaluation, deployment, monitoring and a documented handover.',
     },
+    agenticAi: {
+      title: 'Agentic AI engineering',
+      description:
+        'Put one AI agent into production with scoped tools, guardrails, evaluation and a runbook your team can operate.',
+    },
     about: {
       title: 'About Mímir',
       description:
@@ -1168,6 +1414,11 @@ export const en: SiteContent = {
       title: 'Insights on data platforms & AI',
       description:
         'Practical notes on data platforms, AI delivery and the decisions that determine whether a system survives production.',
+    },
+    resources: {
+      title: 'Free templates and checklists',
+      description:
+        'Download the checklists and templates we use on data platform, AI audit and LLM evaluation engagements.',
     },
     contact: {
       title: 'Contact Mímir',

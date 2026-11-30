@@ -3,7 +3,7 @@ import { getContent } from '@/lib/i18n'
 import { localeConfig } from '@/lib/i18n/config'
 import type { Locale } from '@/lib/i18n/types'
 import { fraunces, inter } from '@/lib/fonts'
-import { organizationSchema } from '@/lib/schema'
+import { organizationSchema, personSchema } from '@/lib/schema'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { SkipLink } from '@/components/layout/SkipLink'
@@ -32,6 +32,7 @@ export function RootShell({
         <JsonLd
           data={[
             organizationSchema(locale, content.seo.home.description),
+            personSchema(locale),
           ]}
         />
         <Analytics />

@@ -8,8 +8,6 @@ import { ServiceCard } from '@/components/ui/ServiceCard'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FaqList } from '@/components/ui/FaqList'
 import { CtaBand } from '@/components/ui/CtaBand'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { faqSchema } from '@/lib/schema'
 
 export function ServicesHubPage({ locale }: { locale: Locale }) {
   const content = getContent(locale)
@@ -17,7 +15,6 @@ export function ServicesHubPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <JsonLd data={faqSchema(hub.faqs)} />
       <PageHero
         eyebrow={hub.eyebrow}
         title={hub.title}
@@ -47,7 +44,7 @@ export function ServicesHubPage({ locale }: { locale: Locale }) {
       </PageHero>
 
       <Section tone="bone">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {hub.items.map((item) => (
             <ServiceCard
               key={item.key}

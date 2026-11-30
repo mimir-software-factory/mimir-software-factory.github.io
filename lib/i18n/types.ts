@@ -6,15 +6,18 @@ export type RouteKey =
   | 'audit'
   | 'dataPlatforms'
   | 'aiMl'
+  | 'agenticAi'
   | 'about'
   | 'lab'
   | 'insights'
+  | 'resources'
   | 'contact'
   | 'privacy'
   | 'terms'
   | 'thankYou'
   | 'articlePilots'
   | 'articleLakehouse'
+  | 'articleContracts'
 
 export interface LocaleConfig {
   label: string
@@ -30,7 +33,7 @@ export interface Faq {
 }
 
 export interface ServiceCardContent {
-  key: 'audit' | 'dataPlatforms' | 'aiMl'
+  key: 'audit' | 'dataPlatforms' | 'aiMl' | 'agenticAi'
   number: string
   title: string
   outcome: string
@@ -100,6 +103,14 @@ export interface LegalDoc {
   sections: LegalSection[]
 }
 
+export interface ResourceItem {
+  slug: string
+  title: string
+  description: string
+  includes: string[]
+  format: string
+}
+
 export interface SeoEntry {
   title: string
   description: string
@@ -117,6 +128,7 @@ export interface SiteContent {
     about: string
     lab: string
     insights: string
+    resources: string
     contact: string
     cta: string
     menu: string
@@ -141,6 +153,8 @@ export interface SiteContent {
     responseTime: string
     learnMore: string
     takeaway: string
+    download: string
+    browseResources: string
   }
   footer: {
     blurb: string
@@ -248,6 +262,7 @@ export interface SiteContent {
     audit: ServiceDetailContent
     dataPlatforms: ServiceDetailContent
     aiMl: ServiceDetailContent
+    agenticAi: ServiceDetailContent
   }
   about: {
     eyebrow: string
@@ -297,6 +312,15 @@ export interface SiteContent {
     title: string
     intro: string
     articles: ArticleContent[]
+    ctaTitle: string
+    ctaBody: string
+  }
+  resources: {
+    eyebrow: string
+    title: string
+    intro: string
+    items: ResourceItem[]
+    note: string
     ctaTitle: string
     ctaBody: string
   }
@@ -355,9 +379,11 @@ export interface SiteContent {
     audit: SeoEntry
     dataPlatforms: SeoEntry
     aiMl: SeoEntry
+    agenticAi: SeoEntry
     about: SeoEntry
     lab: SeoEntry
     insights: SeoEntry
+    resources: SeoEntry
     contact: SeoEntry
     privacy: SeoEntry
     terms: SeoEntry

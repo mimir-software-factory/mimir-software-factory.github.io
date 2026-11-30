@@ -9,14 +9,23 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FaqList } from '@/components/ui/FaqList'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { faqSchema, serviceSchema } from '@/lib/schema'
+import { serviceSchema } from '@/lib/schema'
+import { ServiceDiagram } from '@/components/diagrams/ServiceDiagram'
 
-type ServiceKey = 'audit' | 'dataPlatforms' | 'aiMl'
+type ServiceKey = 'audit' | 'dataPlatforms' | 'aiMl' | 'agenticAi'
 
 const routeKeys = {
   audit: 'audit',
   dataPlatforms: 'dataPlatforms',
   aiMl: 'aiMl',
+  agenticAi: 'agenticAi',
+} as const
+
+const accents = {
+  audit: '03',
+  dataPlatforms: '04',
+  aiMl: '05',
+  agenticAi: '06',
 } as const
 
 export function ServiceDetailPage({
@@ -33,15 +42,12 @@ export function ServiceDetailPage({
   return (
     <>
       <JsonLd
-        data={[
-          serviceSchema({
-            locale,
-            routeKey,
-            name: service.eyebrow,
-            description: service.intro,
-          }),
-          faqSchema(service.faqs),
-        ]}
+        data={serviceSchema({
+          locale,
+          routeKey,
+          name: service.eyebrow,
+          description: service.intro,
+        })}
       />
       <PageHero
         eyebrow={service.eyebrow}
@@ -52,7 +58,7 @@ export function ServiceDetailPage({
           { label: content.nav.services, href: routes.services[locale] },
           { label: service.eyebrow },
         ]}
-        accent={serviceKey === 'audit' ? '03' : serviceKey === 'dataPlatforms' ? '04' : '05'}
+        accent={accents[serviceKey]}
       >
         <ButtonLink
           href={routes.contact[locale]}
@@ -71,6 +77,8 @@ export function ServiceDetailPage({
           {content.nav.services}
         </ButtonLink>
       </PageHero>
+
+      <ServiceDiagram serviceKey={serviceKey} locale={locale} />
 
       <Section tone="bone">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">

@@ -1,4 +1,4 @@
-import { BrainCircuit, Check, Database, SearchCheck } from 'lucide-react'
+import { Bot, BrainCircuit, Check, Database, SearchCheck } from 'lucide-react'
 import type { Locale, ServiceCardContent } from '@/lib/i18n/types'
 import { routes } from '@/lib/i18n/routes'
 import { ButtonLink } from './ButtonLink'
@@ -7,12 +7,14 @@ const icons = {
   audit: SearchCheck,
   dataPlatforms: Database,
   aiMl: BrainCircuit,
+  agenticAi: Bot,
 } as const
 
 const hrefs = {
   audit: 'audit',
   dataPlatforms: 'dataPlatforms',
   aiMl: 'aiMl',
+  agenticAi: 'agenticAi',
 } as const
 
 export function ServiceCard({

@@ -31,6 +31,7 @@ export function MobileNav({
     about: content.nav.about,
     lab: content.nav.lab,
     insights: content.nav.insights,
+    resources: content.nav.resources,
     contact: content.nav.contact,
   }
 

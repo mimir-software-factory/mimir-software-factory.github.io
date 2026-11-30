@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArticlePage } from '@/components/pages/ArticlePage'
-import { articleRouteKeyForSlug, articleSlugs } from '@/lib/article'
+import { articleOgImage, articleRouteKeyForSlug, articleSlugs } from '@/lib/article'
 import { getContent } from '@/lib/i18n'
 import { pageMetadata } from '@/lib/seo'
 
@@ -28,6 +28,7 @@ export async function generateMetadata({
     description: article.excerpt,
     type: 'article',
     publishedTime: article.date,
+    image: articleOgImage(routeKey, 'pt'),
   })
 }
 

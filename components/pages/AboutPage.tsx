@@ -9,6 +9,7 @@ import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { CtaBand } from '@/components/ui/CtaBand'
+import { FounderAvatar } from '@/components/ui/FounderAvatar'
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const content = getContent(locale)
@@ -24,7 +25,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           { label: content.nav.home, href: routes.home[locale] },
           { label: content.nav.about },
         ]}
-        accent="06"
+        accent="07"
       >
         <ButtonLink
           href={routes.contact[locale]}
@@ -111,12 +112,11 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
           <div className="border border-bone/15 bg-bone/[0.03] p-6 sm:p-8">
             <div className="flex items-center gap-5">
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-display text-4xl text-accent-light">
-                LA
-              </div>
+              <FounderAvatar size="lg" />
               <Image
                 src="/brand/mimir-mark-light.webp"
                 alt=""
+                aria-hidden="true"
                 width={900}
                 height={442}
                 className="h-10 w-auto opacity-60"

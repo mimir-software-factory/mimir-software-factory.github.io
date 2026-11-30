@@ -11,6 +11,11 @@ export const articleSlugs = {
     pt: 'arquitetura-lakehouse-pragmatica',
     es: 'arquitectura-lakehouse-pragmatica',
   },
+  contracts: {
+    en: 'data-contracts-in-practice',
+    pt: 'contratos-de-dados-na-pratica',
+    es: 'contratos-de-datos-en-la-practica',
+  },
 } as const
 
 export const routes: Record<RouteKey, Record<Locale, string>> = {
@@ -31,9 +36,15 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
     pt: '/pt/servicos/ia-e-machine-learning/',
     es: '/es/servicios/ia-y-machine-learning/',
   },
+  agenticAi: {
+    en: '/services/agentic-ai/',
+    pt: '/pt/servicos/ia-agentica/',
+    es: '/es/servicios/ia-agentica/',
+  },
   about: { en: '/about/', pt: '/pt/sobre/', es: '/es/sobre-nosotros/' },
   lab: { en: '/lab/', pt: '/pt/laboratorio/', es: '/es/laboratorio/' },
   insights: { en: '/insights/', pt: '/pt/artigos/', es: '/es/articulos/' },
+  resources: { en: '/resources/', pt: '/pt/recursos/', es: '/es/recursos/' },
   contact: { en: '/contact/', pt: '/pt/contato/', es: '/es/contacto/' },
   privacy: {
     en: '/legal/privacy/',
@@ -56,6 +67,11 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
     pt: `/pt/artigos/${articleSlugs.lakehouse.pt}/`,
     es: `/es/articulos/${articleSlugs.lakehouse.es}/`,
   },
+  articleContracts: {
+    en: `/insights/${articleSlugs.contracts.en}/`,
+    pt: `/pt/artigos/${articleSlugs.contracts.pt}/`,
+    es: `/es/articulos/${articleSlugs.contracts.es}/`,
+  },
 }
 
 export const primaryNav: RouteKey[] = [
@@ -63,6 +79,7 @@ export const primaryNav: RouteKey[] = [
   'about',
   'lab',
   'insights',
+  'resources',
   'contact',
 ]
 

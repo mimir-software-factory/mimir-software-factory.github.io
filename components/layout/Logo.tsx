@@ -21,6 +21,7 @@ export function Logo({
       <Image
         src="/brand/mimir-mark-160.webp"
         alt=""
+        aria-hidden="true"
         width={160}
         height={79}
         priority={priority}

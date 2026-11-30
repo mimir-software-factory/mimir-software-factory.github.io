@@ -79,7 +79,11 @@ export function LabPage({ locale }: { locale: Locale }) {
                   </dl>
                 </div>
                 <div className="flex items-center rounded-lg border border-line bg-bone p-4 sm:p-6">
-                  {index === 0 ? <DataPlatformDiagram /> : <EvaluationDiagram />}
+                  {index === 0 ? (
+                    <DataPlatformDiagram locale={locale} />
+                  ) : (
+                    <EvaluationDiagram locale={locale} />
+                  )}
                 </div>
               </div>
             </article>

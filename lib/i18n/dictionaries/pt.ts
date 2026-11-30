@@ -13,6 +13,7 @@ export const pt: SiteContent = {
     about: 'Sobre',
     lab: 'Laboratório',
     insights: 'Artigos',
+    resources: 'Recursos',
     contact: 'Contato',
     cta: 'Iniciar conversa',
     menu: 'Abrir menu',
@@ -37,6 +38,8 @@ export const pt: SiteContent = {
     responseTime: 'Respondemos em até um dia útil.',
     learnMore: 'Saiba mais',
     takeaway: 'Conclusão',
+    download: 'Baixar',
+    browseResources: 'Ver recursos',
   },
   footer: {
     blurb:
@@ -115,7 +118,7 @@ export const pt: SiteContent = {
       eyebrow: 'Serviços',
       title: 'Da ambição com dados a um sistema funcionando.',
       intro:
-        'Comece com uma auditoria, construa a base ou leve um modelo para produção. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
+        'Comece com uma auditoria, construa a base, leve um modelo para produção ou coloque um agente para trabalhar. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
       items: [
         {
           key: 'audit',
@@ -143,6 +146,15 @@ export const pt: SiteContent = {
           description:
             'Um sprint focado com avaliação, implantação, monitoramento e um runbook que seu time pode assumir.',
           deliverables: ['Conjunto de avaliação', 'Pipeline de modelo ou LLM', 'Deploy e monitoramento', 'Runbook'],
+        },
+        {
+          key: 'agenticAi',
+          number: '04',
+          title: 'IA Agêntica',
+          outcome: 'Coloque agentes para trabalhar em operações reais.',
+          description:
+            'Desenhe e implante um agente de IA com ferramentas restritas, guardrails, avaliação e um modelo operacional que seu time consiga executar.',
+          deliverables: ['Caso de uso e riscos', 'Arquitetura do agente', 'Guardrails e avaliação', 'Runbook'],
         },
       ],
     },
@@ -261,9 +273,9 @@ export const pt: SiteContent = {
   services: {
     hub: {
       eyebrow: 'Serviços',
-      title: 'Três formas de sair da ambição com dados para um sistema funcionando.',
+      title: 'Quatro formas de sair da ambição com dados para um sistema funcionando.',
       intro:
-        'Comece com uma auditoria, construa a base ou leve um modelo para produção. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
+        'Comece com uma auditoria, construa a base, leve um modelo para produção ou coloque um agente para trabalhar. Cada projeto tem escopo fixo e é desenhado para deixar algo que seu time consiga operar.',
       items: [
         {
           key: 'audit',
@@ -291,6 +303,15 @@ export const pt: SiteContent = {
           description:
             'Um sprint focado com avaliação, implantação, monitoramento e um runbook que seu time pode assumir.',
           deliverables: ['Conjunto de avaliação', 'Pipeline de modelo ou LLM', 'Deploy e monitoramento', 'Runbook'],
+        },
+        {
+          key: 'agenticAi',
+          number: '04',
+          title: 'IA Agêntica',
+          outcome: 'Coloque agentes para trabalhar em operações reais.',
+          description:
+            'Um agente em produção com ferramentas restritas, guardrails, avaliação e um runbook que seu time pode assumir.',
+          deliverables: ['Caso de uso e riscos', 'Arquitetura do agente', 'Guardrails e avaliação', 'Runbook'],
         },
       ],
       processTitle: 'Como definimos o escopo',
@@ -612,6 +633,99 @@ export const pt: SiteContent = {
       ctaTitle: 'Um caso de uso, levado a sério.',
       ctaBody: 'Traga o protótipo ou o problema. Diremos o que produção realmente exige.',
     },
+    agenticAi: {
+      eyebrow: 'IA Agêntica',
+      title: 'Coloque agentes para trabalhar em operações reais.',
+      intro:
+        'Um projeto focado para desenhar, construir e operar um agente de IA que usa suas ferramentas e dados, com os guardrails e a avaliação que um sistema de produção exige.',
+      forWhoTitle: 'Para quem é',
+      forWho: [
+        'Times explorando agentes para atendimento, operações ou conhecimento interno',
+        'Empresas com um caso de uso validado e sem uma forma segura de implantar',
+        'Times de plataforma que precisam de uma arquitetura de agentes governável',
+      ],
+      problemTitle: 'O problema',
+      problem:
+        'Um demo de agente é fácil. Produção não é. Agentes precisam de ferramentas com escopo, permissões, retentativas, escalonamento humano, avaliação, controle de custos e um responsável quando algo dá errado. A maioria dos pilotos pula essas partes e trava.',
+      deliverablesTitle: 'Entregáveis',
+      deliverables: [
+        {
+          title: 'Caso de uso e riscos',
+          body: 'Um fluxo que vale automatizar, as decisões que o agente pode tomar e as que não pode.',
+        },
+        {
+          title: 'Arquitetura do agente',
+          body: 'Orquestração, ferramentas, memória e recuperação, com limites claros entre elas.',
+        },
+        {
+          title: 'Guardrails e permissões',
+          body: 'Acesso restrito a ferramentas, etapas de confirmação, escalonamento humano e logs de auditoria.',
+        },
+        {
+          title: 'Harness de avaliação',
+          body: 'Um conjunto de testes do negócio, checagens de regressão e um gate de release.',
+        },
+        {
+          title: 'Deploy e runbook',
+          body: 'Monitoramento, limites de custo, rollback e uma transição documentada.',
+        },
+      ],
+      processTitle: 'Como construímos',
+      process: [
+        {
+          number: '01',
+          title: 'Enquadrar',
+          body: 'Defina o fluxo, as decisões e o custo de uma ação errada.',
+        },
+        {
+          number: '02',
+          title: 'Delimitar',
+          body: 'Dê ao agente o menor conjunto de ferramentas e dados de que ele precisa, com permissões explícitas.',
+        },
+        {
+          number: '03',
+          title: 'Avaliar',
+          body: 'Construa o conjunto de testes antes de ajustar o agente, depois itere com evidências.',
+        },
+        {
+          number: '04',
+          title: 'Operar',
+          body: 'Implante com monitoramento, escalonamento e um runbook que o time consiga seguir.',
+        },
+      ],
+      outcomesTitle: 'O que muda',
+      outcomes: [
+        'Um agente em produção, não dez demos',
+        'Permissões e caminhos de escalonamento claros',
+        'Evidência de que a qualidade se mantém ao longo do tempo',
+        'Visibilidade de custo e falhas',
+      ],
+      faqTitle: 'Perguntas sobre IA agêntica',
+      faqs: [
+        {
+          question: 'Precisamos de um modelo ou fornecedor específico?',
+          answer:
+            'Não. Escolhemos modelos e frameworks com base na tarefa, residência dos dados, custo e stack atual.',
+        },
+        {
+          question: 'Como vocês impedem que um agente faça algo errado?',
+          answer:
+            'Limitando ferramentas e permissões, adicionando confirmação para ações irreversíveis e monitorando resultados. Autonomia se conquista, não se assume.',
+        },
+        {
+          question: 'Isso conecta aos nossos sistemas internos?',
+          answer:
+            'Sim, por APIs ou ferramentas com escopo. Começamos com acesso somente leitura e ampliamos apenas com evidência.',
+        },
+        {
+          question: 'E o custo?',
+          answer:
+            'Custos de tokens e ferramentas fazem parte do design. Definimos orçamentos, acompanhamos o uso e deixamos um modelo de custo no runbook.',
+        },
+      ],
+      ctaTitle: 'Comece com um fluxo, não com uma plataforma.',
+      ctaBody: 'Traga um processo que você quer automatizar. Diremos se um agente é a ferramenta certa e o que produção exige.',
+    },
   },
   about: {
     eyebrow: 'Sobre a Mímir',
@@ -894,9 +1008,136 @@ export const pt: SiteContent = {
         takeaway:
           'Uma boa plataforma de médio porte é julgada pelo que o time consegue operar no próximo trimestre, não por quão parecida é com um diagrama de conferência.',
       },
+      {
+        slug: articleSlugs.contracts.pt,
+        title: 'Contratos de dados na prática',
+        excerpt:
+          'Um contrato de dados é um acordo pequeno que evita falhas silenciosas. Veja o que incluir e o que deixar de fora.',
+        date: '2026-11-26',
+        readingTime: '6 min de leitura',
+        category: 'Plataformas de dados',
+        intro:
+          'A maioria dos incidentes de dados não é dramática. Uma coluna muda de tipo, uma atualização chega atrasada e um painel continua mostrando um número que já não é verdade. Um contrato de dados torna essas premissas visíveis.',
+        sections: [
+          {
+            heading: 'O que é um contrato de dados',
+            paragraphs: [
+              'Um contrato de dados é um acordo entre o time que produz um conjunto de dados e os times que o consomem. Ele descreve o schema, as expectativas de qualidade, a responsabilidade e o processo de mudança.',
+              'Não é uma ferramenta, uma plataforma nem um documento jurídico. Uma tabela em um repositório compartilhado pode bastar. O valor vem da conversa e de registrar as premissas por escrito.',
+            ],
+          },
+          {
+            heading: 'As quatro partes que importam',
+            paragraphs: [
+              'A maioria dos contratos pode ser curta. Quatro coisas fazem o trabalho: o que o dado significa, quão atual ele precisa estar, quem é o responsável e como ele pode mudar.',
+            ],
+            bullets: [
+              'Semântica: colunas, tipos, chaves, granularidade, unidades e a definição de campos ambíguos.',
+              'Qualidade: limites de atualidade, volume, unicidade e completude verificados automaticamente.',
+              'Responsabilidade: um time e uma pessoa nomeados, além de um canal para incidentes.',
+              'Mudança: prazo de aviso, janela de descontinuação e um caminho de migração.',
+            ],
+          },
+          {
+            heading: 'O que deixar de fora',
+            paragraphs: [
+              'Um contrato não é a especificação de todo uso a jusante. Não liste cada painel, cada consulta ou cada preferência de consumidor. Esse documento ficará desatualizado em um mês.',
+              'Evite promessas que o produtor não consegue cumprir. Se a atualidade depende de um fornecedor a montante, diga isso e defina o que acontece quando ele atrasa. Um contrato sempre violado ensina as pessoas a ignorar contratos.',
+            ],
+          },
+          {
+            heading: 'Quando vale a pena',
+            paragraphs: [
+              'Nem todo conjunto de dados precisa de um. Comece onde uma falha silenciosa seria caro: as tabelas por trás de relatórios financeiros, decisões operacionais ou um modelo em produção.',
+              'Um teste útil é o raio de impacto. Se uma coluna muda e ninguém percebe por uma semana, escreva o contrato. Se um consumidor consegue inspecionar os dados em minutos e se recuperar, uma checagem simples pode bastar.',
+            ],
+          },
+          {
+            heading: 'Aplicação sem burocracia',
+            paragraphs: [
+              'O contrato deve falhar de forma visível e cedo. Conecte as regras de qualidade ao pipeline, direcione as falhas ao responsável e mantenha os resultados visíveis onde os consumidores trabalham.',
+              'Revise os contratos trimestralmente, não em um workshop anual. A pergunta útil é simples: qual premissa mudou desde a última revisão e alguém percebeu?',
+            ],
+          },
+          {
+            heading: 'Um modelo curto para começar',
+            paragraphs: [
+              'Comece com uma página: conjunto de dados, responsável, consumidores, schema, quatro regras de qualidade e um processo de mudança. Adicione detalhe apenas quando um incidente real mostrar a necessidade.',
+            ],
+            bullets: [
+              'Conjunto de dados e responsável no topo.',
+              'Chaves e granularidade, não todas as colunas.',
+              'Regras de qualidade que podem ser automatizadas hoje.',
+              'Um contato nomeado e uma expectativa de resposta.',
+              'Uma nota de descontinuação e migração.',
+            ],
+          },
+        ],
+        takeaway:
+          'Um contrato de dados é barato de escrever e caro de ignorar. Comece pelo conjunto de dados cuja falha seria mais difícil de explicar.',
+      },
     ],
     ctaTitle: 'Tem uma decisão de plataforma chegando?',
     ctaBody: 'Podemos revisar a arquitetura e os trade-offs antes de você se comprometer com uma construção.',
+  },
+  resources: {
+    eyebrow: 'Recursos',
+    title: 'Modelos de trabalho, gratuitos para usar.',
+    intro:
+      'As checklists e os modelos que usamos em projetos reais. Baixe, adapte e mantenha. Sem necessidade de e-mail.',
+    items: [
+      {
+        slug: 'audit-readiness-checklist',
+        title: 'Checklist de preparação para auditoria de IA e dados',
+        description:
+          'As perguntas que fazemos antes de uma auditoria para que as duas semanas sejam gastas em evidências, não em descoberta.',
+        includes: ['Mapa de stakeholders', 'Inventário de fontes', 'Cronograma de decisão', 'Checklist de acesso'],
+        format: 'Markdown · 4 seções',
+      },
+      {
+        slug: 'data-platform-readiness',
+        title: 'Checklist de prontidão de plataforma de dados',
+        description:
+          'Doze perguntas que indicam se um lakehouse ou warehouse sobreviverá ao primeiro ano.',
+        includes: ['Responsabilidade e orçamento', 'Decisões de modelagem', 'Qualidade e monitoramento', 'Guardrails de custo'],
+        format: 'Markdown · 12 perguntas',
+      },
+      {
+        slug: 'ai-use-case-scoring',
+        title: 'Modelo de pontuação de casos de uso de IA',
+        description:
+          'Uma matriz simples de valor, viabilidade e prontidão para ranquear candidatos antes de construir.',
+        includes: ['Critérios de pontuação', 'Pesos', 'Notas de decisão', 'Linhas de exemplo'],
+        format: 'Markdown · modelo',
+      },
+      {
+        slug: 'llm-evaluation-checklist',
+        title: 'Checklist de avaliação de LLMs',
+        description:
+          'Como é um conjunto de avaliação útil, como pontuar e quando bloquear um release.',
+        includes: ['Design do conjunto de testes', 'Rubrica de pontuação', 'Checagens de regressão', 'Gate de release'],
+        format: 'Markdown · checklist',
+      },
+      {
+        slug: 'data-contract-template',
+        title: 'Modelo de contrato de dados',
+        description:
+          'Um contrato curto para schema, qualidade, responsabilidade e gestão de mudanças entre times.',
+        includes: ['Schema e semântica', 'Regras de qualidade', 'Responsabilidade', 'Processo de mudança'],
+        format: 'Markdown · modelo',
+      },
+      {
+        slug: 'architecture-decision-record',
+        title: 'Modelo de registro de decisão de arquitetura',
+        description:
+          'Um formato de uma página para registrar as decisões caras de reverter.',
+        includes: ['Contexto', 'Opções consideradas', 'Decisão', 'Consequências'],
+        format: 'Markdown · modelo',
+      },
+    ],
+    note: 'Estes são modelos genéricos, não entregáveis de cliente. Adapte ao seu contexto e mantenha as decisões registradas.',
+    ctaTitle: 'Quer ajuda para aplicar?',
+    ctaBody: 'Uma conversa curta basta para dizer qual modelo se encaixa na sua situação.',
   },
   contact: {
     eyebrow: 'Contato',
@@ -1154,6 +1395,11 @@ export const pt: SiteContent = {
       description:
         'Leve um caso de uso de ML ou LLM de alto valor para produção com avaliação, implantação, monitoramento e transição documentada.',
     },
+    agenticAi: {
+      title: 'Engenharia de IA agêntica',
+      description:
+        'Coloque um agente de IA em produção com ferramentas restritas, guardrails, avaliação e um runbook que seu time consiga operar.',
+    },
     about: {
       title: 'Sobre a Mímir',
       description:
@@ -1168,6 +1414,11 @@ export const pt: SiteContent = {
       title: 'Artigos sobre plataformas de dados e IA',
       description:
         'Notas práticas sobre plataformas de dados, entrega de IA e as decisões que determinam se um sistema sobrevive à produção.',
+    },
+    resources: {
+      title: 'Modelos e checklists gratuitos',
+      description:
+        'Baixe as checklists e os modelos que usamos em projetos de plataforma de dados, auditoria de IA e avaliação de LLMs.',
     },
     contact: {
       title: 'Contato Mímir',

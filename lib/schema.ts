@@ -2,10 +2,11 @@ import { siteEmail, siteUrl, socialLinks, company } from './site'
 import { absoluteUrl } from './seo'
 import { localeConfig } from './i18n/config'
 import { routes } from './i18n/routes'
-import type { ArticleContent, Faq, Locale, RouteKey } from './i18n/types'
+import type { ArticleContent, Locale, RouteKey } from './i18n/types'
 
 export const organizationId = `${siteUrl}/#organization`
 export const websiteId = `${siteUrl}/#website`
+export const founderId = `${siteUrl}/#founder`
 
 export function organizationSchema(locale: Locale, description: string) {
   const services = [
@@ -39,11 +40,21 @@ export function organizationSchema(locale: Locale, description: string) {
             : 'Evaluation, deployment, monitoring and handover for one production AI use case.',
       url: absoluteUrl(routes.aiMl[locale]),
     },
+    {
+      name: locale === 'pt' ? 'IA Agêntica' : locale === 'es' ? 'IA Agéntica' : 'Agentic AI',
+      description:
+        locale === 'pt'
+          ? 'Agentes de IA em produção com ferramentas, guardrails, avaliação e um modelo operacional claro.'
+          : locale === 'es'
+            ? 'Agentes de IA en producción con herramientas, guardrails, evaluación y un modelo operativo claro.'
+            : 'Production AI agents with tools, guardrails, evaluation and a clear operating model.',
+      url: absoluteUrl(routes.agenticAi[locale]),
+    },
   ]
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     '@id': organizationId,
     name: company.name,
     legalName: company.legalName,
@@ -53,18 +64,7 @@ export function organizationSchema(locale: Locale, description: string) {
     description,
     email: siteEmail,
     foundingDate: company.foundingDate,
-    founder: {
-      '@type': 'Person',
-      name: 'Leandro Alves',
-      jobTitle:
-        locale === 'pt'
-          ? 'Fundador e consultor principal'
-          : locale === 'es'
-            ? 'Fundador y consultor principal'
-            : 'Founder & principal consultant',
-      sameAs: [socialLinks.founderLinkedin],
-      alumniOf: 'Universidade Federal de Santa Catarina (UFSC)',
-    },
+    founder: { '@id': founderId },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Sydney',
@@ -73,6 +73,16 @@ export function organizationSchema(locale: Locale, description: string) {
     },
     areaServed: company.regions.map((name) => ({ '@type': 'Place', name })),
     knowsLanguage: ['en-AU', 'pt-BR', 'es-419'],
+    knowsAbout: [
+      'Data engineering',
+      'Data platforms',
+      'Analytics engineering',
+      'Machine learning',
+      'Large language models',
+      'Agentic AI',
+      'MLOps',
+      'Cloud data architecture',
+    ],
     sameAs: [socialLinks.linkedin, socialLinks.github, socialLinks.founderLinkedin],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -89,6 +99,37 @@ export function organizationSchema(locale: Locale, description: string) {
         url: service.url,
       })),
     },
+  }
+}
+
+export function personSchema(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': founderId,
+    name: 'Leandro Alves',
+    jobTitle:
+      locale === 'pt'
+        ? 'Fundador e consultor principal'
+        : locale === 'es'
+          ? 'Fundador y consultor principal'
+          : 'Founder & principal consultant',
+    url: socialLinks.founderLinkedin,
+    worksFor: { '@id': organizationId },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universidade Federal de Santa Catarina (UFSC)',
+    },
+    knowsLanguage: ['pt-BR', 'en-AU', 'es-419'],
+    knowsAbout: [
+      'Data engineering',
+      'Data platforms',
+      'Machine learning',
+      'MLOps',
+      'LLM evaluation',
+      'Agentic AI',
+    ],
+    sameAs: [socialLinks.founderLinkedin, socialLinks.github],
   }
 }
 
@@ -130,21 +171,6 @@ export function serviceSchema({
   }
 }
 
-export function faqSchema(items: Faq[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  }
-}
-
 export function articleSchema(
   article: ArticleContent,
   locale: Locale,
@@ -161,14 +187,16 @@ export function articleSchema(
     dateModified: article.date,
     inLanguage: localeConfig[locale].htmlLang,
     articleSection: article.category,
-    author: {
-      '@type': 'Person',
-      name: 'Leandro Alves',
-      url: socialLinks.founderLinkedin,
-    },
+    author: { '@id': founderId },
     publisher: { '@id': organizationId },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: absoluteUrl(`/og/${locale}.png`),
+    image: absoluteUrl(
+      routeKey === 'articlePilots'
+        ? `/og/articles/pilots-${locale}.png`
+        : routeKey === 'articleLakehouse'
+          ? `/og/articles/lakehouse-${locale}.png`
+          : `/og/articles/contracts-${locale}.png`,
+    ),
   }
 }
 

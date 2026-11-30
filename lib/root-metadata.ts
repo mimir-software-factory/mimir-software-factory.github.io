@@ -4,7 +4,7 @@ import { localeConfig, locales } from './i18n/config'
 import { routes } from './i18n/routes'
 import type { Locale } from './i18n/types'
 import { absoluteUrl, languageAlternates } from './seo'
-import { googleSiteVerification, siteUrl } from './site'
+import { googleSiteVerification, bingSiteVerification, siteUrl } from './site'
 
 export function rootMetadata(locale: Locale): Metadata {
   const content = getContent(locale)
@@ -55,8 +55,15 @@ export function rootMetadata(locale: Locale): Metadata {
       description: homeSeo.description,
       images: [image],
     },
-    ...(googleSiteVerification
-      ? { verification: { google: googleSiteVerification } }
+    ...(googleSiteVerification || bingSiteVerification
+      ? {
+          verification: {
+            ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+            ...(bingSiteVerification
+              ? { other: { 'msvalidate.01': bingSiteVerification } }
+              : {}),
+          },
+        }
       : {}),
   }
 }

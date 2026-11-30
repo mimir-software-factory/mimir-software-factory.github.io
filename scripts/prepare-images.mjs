@@ -142,31 +142,7 @@ const markMeta = await sharp(markOg).metadata()
 const markLeft = 1200 - markMeta.width - 54
 const markTop = 165
 
-const variants = [
-  {
-    key: 'en',
-    eyebrow: 'DATA & AI ENGINEERING · SYDNEY',
-    line1: 'AI that makes it',
-    line2: 'to production.',
-    sub: 'Data platforms, analytics and ML for growing companies.',
-  },
-  {
-    key: 'pt',
-    eyebrow: 'ENGENHARIA DE DADOS E IA · SYDNEY',
-    line1: 'IA que chega',
-    line2: 'à produção.',
-    sub: 'Plataformas de dados, analytics e ML para empresas em crescimento.',
-  },
-  {
-    key: 'es',
-    eyebrow: 'INGENIERÍA DE DATOS E IA · SYDNEY',
-    line1: 'IA que llega',
-    line2: 'a producción.',
-    sub: 'Plataformas de datos, analítica y ML para empresas en crecimiento.',
-  },
-]
-
-for (const variant of variants) {
+async function writeOg({ file, eyebrow, line1, line2, sub }) {
   const svg = `
 <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#061225"/>
@@ -175,10 +151,10 @@ for (const variant of variants) {
     <path d="M0 140 H1200 M0 280 H1200 M0 420 H1200 M0 560 H1200"/>
     <path d="M120 0 V630 M320 0 V630 M520 0 V630 M720 0 V630 M920 0 V630 M1120 0 V630"/>
   </g>
-  <text x="80" y="118" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="4" fill="#A9C9FF">${escapeXml(variant.eyebrow)}</text>
-  <text x="80" y="286" font-family="DejaVu Serif, serif" font-size="78" font-weight="bold" fill="#F5F8FC">${escapeXml(variant.line1)}</text>
-  <text x="80" y="372" font-family="DejaVu Serif, serif" font-size="78" font-weight="bold" fill="#F5F8FC">${escapeXml(variant.line2)}</text>
-  <text x="80" y="440" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#B9C7D8">${escapeXml(variant.sub)}</text>
+  <text x="80" y="118" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="4" fill="#A9C9FF">${escapeXml(eyebrow)}</text>
+  <text x="80" y="286" font-family="DejaVu Serif, serif" font-size="72" font-weight="bold" fill="#F5F8FC">${escapeXml(line1)}</text>
+  <text x="80" y="372" font-family="DejaVu Serif, serif" font-size="72" font-weight="bold" fill="#F5F8FC">${escapeXml(line2)}</text>
+  <text x="80" y="440" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#B9C7D8">${escapeXml(sub)}</text>
   <text x="80" y="554" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold" fill="#F5F8FC">Mímir Software Factory</text>
   <text x="80" y="592" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#A9C9FF">DATA &amp; AI ENGINEERING · SYDNEY · BRASIL</text>
 </svg>`
@@ -186,9 +162,131 @@ for (const variant of variants) {
   await sharp(Buffer.from(svg))
     .composite([{ input: markOg, left: markLeft, top: markTop }])
     .png({ compressionLevel: 9 })
-    .toFile(path.join(ogDir, `${variant.key}.png`))
+    .toFile(path.join(ogDir, file))
+}
+
+const variants = [
+  {
+    file: 'en.png',
+    eyebrow: 'DATA & AI ENGINEERING · SYDNEY',
+    line1: 'AI that makes it',
+    line2: 'to production.',
+    sub: 'Data platforms, analytics and ML for growing companies.',
+  },
+  {
+    file: 'pt.png',
+    eyebrow: 'ENGENHARIA DE DADOS E IA · SYDNEY',
+    line1: 'IA que chega',
+    line2: 'à produção.',
+    sub: 'Plataformas de dados, analytics e ML para empresas em crescimento.',
+  },
+  {
+    file: 'es.png',
+    eyebrow: 'INGENIERÍA DE DATOS E IA · SYDNEY',
+    line1: 'IA que llega',
+    line2: 'a producción.',
+    sub: 'Plataformas de datos, analítica y ML para empresas en crecimiento.',
+  },
+]
+
+for (const variant of variants) {
+  await writeOg(variant)
 }
 
 await fs.copyFile(path.join(ogDir, 'en.png'), path.join(ogDir, 'default.png'))
+
+// Per-article social cards, so shared links match the topic.
+await fs.mkdir(path.join(ogDir, 'articles'), { recursive: true })
+
+const articleCards = [
+  {
+    file: 'articles/pilots-en.png',
+    eyebrow: 'INSIGHTS · AI DELIVERY',
+    line1: 'Why AI pilots stall',
+    line2: 'before production.',
+    sub: 'The operating model, data contracts and ownership.',
+  },
+  {
+    file: 'articles/pilots-pt.png',
+    eyebrow: 'ARTIGOS · ENTREGA DE IA',
+    line1: 'Por que pilotos de IA',
+    line2: 'param antes da produção.',
+    sub: 'Modelo operacional, contratos de dados e responsabilidade.',
+  },
+  {
+    file: 'articles/pilots-es.png',
+    eyebrow: 'ARTÍCULOS · ENTREGA DE IA',
+    line1: 'Por qué los pilotos',
+    line2: 'de IA se estancan.',
+    sub: 'Modelo operativo, contratos de datos y responsabilidad.',
+  },
+  {
+    file: 'articles/lakehouse-en.png',
+    eyebrow: 'INSIGHTS · DATA PLATFORMS',
+    line1: 'A pragmatic lakehouse',
+    line2: 'for mid-market teams.',
+    sub: 'A few decisions made well, not a platform department.',
+  },
+  {
+    file: 'articles/lakehouse-pt.png',
+    eyebrow: 'ARTIGOS · PLATAFORMAS DE DADOS',
+    line1: 'Lakehouse pragmático',
+    line2: 'para médio porte.',
+    sub: 'Poucas decisões bem tomadas, sem departamento de plataforma.',
+  },
+  {
+    file: 'articles/lakehouse-es.png',
+    eyebrow: 'ARTÍCULOS · PLATAFORMAS DE DATOS',
+    line1: 'Lakehouse pragmático',
+    line2: 'para empresas medianas.',
+    sub: 'Pocas decisiones bien tomadas, sin departamento de plataforma.',
+  },
+  {
+    file: 'articles/contracts-en.png',
+    eyebrow: 'INSIGHTS · DATA PLATFORMS',
+    line1: 'Data contracts',
+    line2: 'in practice.',
+    sub: 'Small agreements that prevent silent failures.',
+  },
+  {
+    file: 'articles/contracts-pt.png',
+    eyebrow: 'ARTIGOS · PLATAFORMAS DE DADOS',
+    line1: 'Contratos de dados',
+    line2: 'na prática.',
+    sub: 'Acordos pequenos que evitam falhas silenciosas.',
+  },
+  {
+    file: 'articles/contracts-es.png',
+    eyebrow: 'ARTÍCULOS · PLATAFORMAS DE DATOS',
+    line1: 'Contratos de datos',
+    line2: 'en la práctica.',
+    sub: 'Acuerdos pequeños que evitan fallas silenciosas.',
+  },
+  {
+    file: 'agentic-ai-en.png',
+    eyebrow: 'SERVICE · AGENTIC AI',
+    line1: 'Agents that make it',
+    line2: 'to production.',
+    sub: 'Scoped tools, guardrails and evaluation.',
+  },
+  {
+    file: 'agentic-ai-pt.png',
+    eyebrow: 'SERVIÇO · IA AGÊNTICA',
+    line1: 'Agentes que chegam',
+    line2: 'à produção.',
+    sub: 'Ferramentas restritas, guardrails e avaliação.',
+  },
+  {
+    file: 'agentic-ai-es.png',
+    eyebrow: 'SERVICIO · IA AGÉNTICA',
+    line1: 'Agentes que llegan',
+    line2: 'a producción.',
+    sub: 'Herramientas acotadas, guardrails y evaluación.',
+  },
+]
+
+for (const card of articleCards) {
+  await writeOg(card)
+}
 
 console.log('Brand assets generated.')

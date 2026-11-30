@@ -1,0 +1,28 @@
+owner: mimir-software-factory
+repo: upptime
+
+sites:
+  - name: Website (English)
+    url: https://mimir-software-factory.github.io/
+  - name: Website (Portuguese)
+    url: https://mimir-software-factory.github.io/pt/
+  - name: Website (Spanish)
+    url: https://mimir-software-factory.github.io/es/
+  - name: Sitemap
+    url: https://mimir-software-factory.github.io/sitemap.xml
+
+status-website:
+  name: Mímir status
+  logoUrl: https://mimir-software-factory.github.io/brand/mimir-mark-160.webp
+  introTitle: Mímir Software Factory status
+  introMessage: Availability of the public website and its locale homepages.
+  navbar:
+    - title: Website
+      href: https://mimir-software-factory.github.io/
+
+i18n:
+  activeIncidents: Active incidents
+  allSystemsOperational: All systems are operational
+  degradedPerformance: Degraded performance
+  partialOutage: Partial outage
+  majorOutage: Major outage

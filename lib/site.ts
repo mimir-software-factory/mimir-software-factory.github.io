@@ -10,10 +10,15 @@ export const formspreeEndpoint =
 
 export const calLink = process.env.NEXT_PUBLIC_CAL_LINK || ''
 
-export const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || ''
+export const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
+export const posthogHost =
+  process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com'
 
 export const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
+
+export const bingSiteVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || ''
 
 export const socialLinks = {
   linkedin: 'https://www.linkedin.com/company/mimir-software-factory/',

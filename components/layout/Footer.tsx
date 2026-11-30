@@ -18,12 +18,14 @@ export function Footer({
     { label: content.services.audit.eyebrow, href: routes.audit[locale] },
     { label: content.services.dataPlatforms.eyebrow, href: routes.dataPlatforms[locale] },
     { label: content.services.aiMl.eyebrow, href: routes.aiMl[locale] },
+    { label: content.services.agenticAi.eyebrow, href: routes.agenticAi[locale] },
   ]
 
   const companyLinks = [
     { label: content.nav.about, href: routes.about[locale] },
     { label: content.nav.lab, href: routes.lab[locale] },
     { label: content.nav.insights, href: routes.insights[locale] },
+    { label: content.nav.resources, href: routes.resources[locale] },
     { label: content.nav.contact, href: routes.contact[locale] },
   ]
 

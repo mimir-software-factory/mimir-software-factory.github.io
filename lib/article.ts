@@ -1,7 +1,11 @@
 import type { Locale, RouteKey } from './i18n/types'
 import { getContent } from './i18n'
 
-const articleRouteKeys = ['articlePilots', 'articleLakehouse'] as const
+const articleRouteKeys = [
+  'articlePilots',
+  'articleLakehouse',
+  'articleContracts',
+] as const
 
 export type ArticleRouteKey = (typeof articleRouteKeys)[number]
 
@@ -17,6 +21,19 @@ export function articleRouteKeyForSlug(
 
 export function articleSlugs(locale: Locale): string[] {
   return getContent(locale).insights.articles.map((article) => article.slug)
+}
+
+export function articleOgImage(
+  routeKey: ArticleRouteKey,
+  locale: Locale,
+): string {
+  const stem =
+    routeKey === 'articlePilots'
+      ? 'pilots'
+      : routeKey === 'articleLakehouse'
+        ? 'lakehouse'
+        : 'contracts'
+  return `/og/articles/${stem}-${locale}.png`
 }
 
 export function routeKeyForArticleIndex(index: number): RouteKey {

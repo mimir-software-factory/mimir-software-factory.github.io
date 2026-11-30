@@ -39,6 +39,7 @@ Node 22 is the current target (`.node-version` and the CI workflow). Next.js 16 
 npm run lint
 npm run typecheck
 npm run build
+npm run check:site
 ```
 
 `npm run build` runs `next build` and then `scripts/postbuild.mjs`, which:
@@ -71,18 +72,19 @@ lib/
     routes.ts           Localized route map + article slugs
     types.ts            SiteContent contract
     dictionaries/       en.ts, pt.ts, es.ts
-  schema.ts             Organization, Service, FAQ, Article, Breadcrumb JSON-LD
+  schema.ts             Organization, Person, Service, Article, Breadcrumb JSON-LD
   seo.ts                Metadata + hreflang helpers
-  site.ts               URL, email, form, calendar, analytics settings
+  site.ts               URL, email, form, calendar, analytics and verification settings
 assets/brand/           Original logo source and transparent mark source
+public/founder/         Optional founder photo (profile.webp/jpg/jpeg/png)
+public/resources/       Downloadable templates in en, pt and es
 public/                 Icons, OG images, 404 page
-scripts/                Image generation + post-build verification
+scripts/                Image generation, post-build verification and link checks
 ```
 
 ## Editing content
 
 All page copy lives in the three typed dictionaries:
-
 - `lib/i18n/dictionaries/en.ts`
 - `lib/i18n/dictionaries/pt.ts`
 - `lib/i18n/dictionaries/es.ts`
@@ -108,6 +110,17 @@ If you add or remove articles, update:
 - the `articles` arrays in all three dictionaries
 - `articleRouteKeys` in `lib/article.ts` if the number of articles changes
 
+### Resources
+
+The resource hub lives at `/resources/`, `/pt/recursos/` and `/es/recursos/`.
+The six downloadable templates are plain Markdown in `public/resources/{en,pt,es}/`.
+The metadata (titles, descriptions, formats) lives in the `resources` block of each
+dictionary. To add a resource:
+
+1. Add the file to all three `public/resources/<locale>/` folders.
+2. Add the matching entry to `resources.items` in all three dictionaries.
+3. Keep the `slug` identical across locales; the page builds the download path.
+
 ### Pricing policy
 
 The site intentionally contains **no prices, currencies, “from” amounts or price schema**. Every engagement is described by scope, deliverables and process; the fee is quoted in a written proposal after a 20-minute call.
@@ -120,7 +133,7 @@ Brand palette: deep navy `#061225`, brand blue `#155EEF`, silver `#F5F8FC`, whit
 
 The supplied source image is at `assets/brand/mimir-icon-source.jpg`. The background-removed mark is `assets/brand/mimir-mark-source.png`.
 
-Regenerate the favicons, mark variants and OG images:
+Regenerate the favicons, mark variants, locale OG images and per-article OG cards:
 
 ```bash
 npm run images
@@ -133,6 +146,21 @@ This uses `sharp` and writes:
 - `app/icon.png`
 - `app/apple-icon.png`
 - `public/og/{en,pt,es}.png`
+- `public/og/articles/*-{en,pt,es}.png`
+- `public/og/agentic-ai-{en,pt,es}.png`
+
+### Founder photo
+
+Put the original photo at `assets/founder/profile.png` (or `.jpg`, `.jpeg`, `.webp`)
+and run:
+
+```bash
+npm run founder
+```
+
+This crops it to a 640x640 WebP at `public/founder/profile.webp`.
+`FounderAvatar` detects that file at build time and replaces the `LA` monogram on
+the home and about pages. If the file is absent, the monogram stays.
 
 The source art is a JPEG screenshot of a transparency checkerboard; the transparent mark was extracted once and committed. If you replace the source art, regenerate the transparent PNG before running the script.
 
@@ -146,12 +174,18 @@ Copy `.env.example` to `.env.local` for local overrides. Public variables are in
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Displayed contact email |
 | `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | Contact form endpoint |
 | `NEXT_PUBLIC_CAL_LINK` | Optional Cal.com booking URL |
-| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Optional Plausible analytics domain |
+| `NEXT_PUBLIC_POSTHOG_KEY` | Optional PostHog project key; analytics is disabled when empty |
+| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog host, defaults to `https://eu.i.posthog.com` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` value |
 
 Formspree is used because GitHub Pages cannot run server-side form handlers. The form includes a honeypot, client-side validation, a consent checkbox and a real error path. It redirects to the localized thank-you page on success.
 
-Analytics is disabled unless `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set. Plausible is cookieless, so no cookie banner is required.
+Analytics is disabled unless `NEXT_PUBLIC_POSTHOG_KEY` is set. PostHog runs with
+`persistence: 'memory'`, autocapture off and session recording off, so no cookies or
+local storage are written. Only the explicit `data-track` events are captured
+(`booking_click`, `contact_submit_button`, `resource_download`, navigation CTAs,
+language switches and article reads).
 
 ## Deployment
 
@@ -161,14 +195,28 @@ On a push to `main` it:
 
 1. installs dependencies with `npm ci`;
 2. runs lint, typecheck and the static build;
-3. uploads `./out` as the Pages artifact;
-4. deploys to GitHub Pages.
+3. checks internal links, canonicals and hreflang with `npm run check:site`;
+4. runs Lighthouse CI (non-blocking, reports accessibility and SEO budgets);
+5. uploads `./out` as the Pages artifact;
+6. deploys to GitHub Pages.
 
 Requirements in the repository settings:
 
 - **Settings → Pages → Build and deployment → Source:** GitHub Actions
 - **Settings → Actions → General:** actions enabled
-- Optional repository variables for `NEXT_PUBLIC_CAL_LINK`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+- Optional repository variables for `NEXT_PUBLIC_CAL_LINK`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION`
+
+## Uptime monitoring
+
+`ops/upptime/.upptimerc.yml` contains a ready-to-use Upptime configuration for the
+three locale homepages. Upptime runs in its own repository:
+
+1. Create a repository from the Upptime template under the `mimir-software-factory`
+   organisation.
+2. Copy `ops/upptime/.upptimerc.yml` into it.
+3. Enable GitHub Pages for that repository.
+
+It checks every five minutes and opens a GitHub issue when a site is down.
 
 If Pages is not already enabled, the workflow will fail with a `Not Found` error from `configure-pages`. Enable Pages manually first; `enablement: true` requires a token other than the default `GITHUB_TOKEN`, so the workflow does not try to enable it automatically.
 

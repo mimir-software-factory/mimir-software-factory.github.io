@@ -18,7 +18,7 @@ export function ArticlePage({
 }: {
   locale: Locale
   slug: string
-  routeKey: 'articlePilots' | 'articleLakehouse'
+  routeKey: 'articlePilots' | 'articleLakehouse' | 'articleContracts'
 }) {
   const content = getContent(locale)
   const article = content.insights.articles.find((item) => item.slug === slug)

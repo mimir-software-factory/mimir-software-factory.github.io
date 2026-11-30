@@ -20,15 +20,16 @@ export function DesktopNav({
     about: content.nav.about,
     lab: content.nav.lab,
     insights: content.nav.insights,
+    resources: content.nav.resources,
     contact: content.nav.contact,
   }
 
   const isActive = (key: string) =>
     key === activeKey ||
     (key === 'services' &&
-      ['audit', 'dataPlatforms', 'aiMl'].includes(activeKey)) ||
+      ['audit', 'dataPlatforms', 'aiMl', 'agenticAi'].includes(activeKey)) ||
     (key === 'insights' &&
-      ['articlePilots', 'articleLakehouse'].includes(activeKey))
+      ['articlePilots', 'articleLakehouse', 'articleContracts'].includes(activeKey))
 
   return (
     <nav
