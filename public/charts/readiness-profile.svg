@@ -1,0 +1,41 @@
+<svg width="720" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 720 460" role="img"><title>Illustrative readiness profile</title><desc>Illustrative readiness profile across six dimensions: technology, process, team and models, quality, governance and AI, each scored from zero to five.</desc>
+<rect width="720" height="460" x="0" y="0" fill="none"></rect>
+<path d="M360 210.7L335.3 224.9L335.3 253.5L360 267.7L384.7 253.5L384.7 224.9L360 210.7L360 239.2ZM360 153.6L285.9 196.4L285.9 282L360 324.8L434.1 282L434.1 196.4L360 153.6L360 182.2L409.4 210.7L409.4 267.7L360 296.2L310.6 267.7L310.6 210.7L360 182.2ZM360 96.6L236.5 167.9L236.5 310.5L360 381.8L483.5 310.5L483.5 167.9L360 96.6L360 125.1L458.8 182.2L458.8 296.2L360 353.3L261.2 296.2L261.2 182.2L360 125.1Z" fill="#FFFFFF" class="zr0-cls-0"></path>
+<path d="M360 182.2L310.6 210.7L310.6 267.7L360 296.2L409.4 267.7L409.4 210.7L360 182.2L360 210.7L384.7 224.9L384.7 253.5L360 267.7L335.3 253.5L335.3 224.9L360 210.7ZM360 125.1L261.2 182.2L261.2 296.2L360 353.3L458.8 296.2L458.8 182.2L360 125.1L360 153.6L434.1 196.4L434.1 282L360 324.8L285.9 282L285.9 196.4L360 153.6Z" fill="#F5F8FC" class="zr0-cls-0"></path>
+<path d="M360 239.2M360 210.7L335.3 224.9L335.3 253.5L360 267.7L384.7 253.5L384.7 224.9L360 210.7M360 182.2L310.6 210.7L310.6 267.7L360 296.2L409.4 267.7L409.4 210.7L360 182.2M360 153.6L285.9 196.4L285.9 282L360 324.8L434.1 282L434.1 196.4L360 153.6M360 125.1L261.2 182.2L261.2 296.2L360 353.3L458.8 296.2L458.8 182.2L360 125.1M360 96.6L236.5 167.9L236.5 310.5L360 381.8L483.5 310.5L483.5 167.9L360 96.6" fill="none" pointer-events="visible" stroke="#D7E0EA" class="zr0-cls-0"></path>
+<path d="M360.5 239.2L360.5 96.6" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="-6" transform="translate(360 81.6)" fill="#4F5F73">Technology</text>
+<path d="M360 239.2L236.5 167.9" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(223.5144 160.4)" fill="#4F5F73">Process</text>
+<path d="M360 239.2L236.5 310.5" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(223.5144 318)" fill="#4F5F73">Team and models</text>
+<path d="M360.5 239.2L360.5 381.8" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(360 396.8)" fill="#4F5F73">Quality</text>
+<path d="M360 239.2L483.5 310.5" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" transform="translate(496.4856 318)" fill="#4F5F73">Governance</text>
+<path d="M360 239.2L483.5 167.9" fill="none" pointer-events="visible" stroke="#D7E0EA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" transform="translate(496.4856 160.4)" fill="#4F5F73">AI</text>
+<polyline points="360 153.6 310.6 210.7 310.6 267.7 360 267.7 409.4 267.7 434.1 196.4 360 153.6" fill="none" pointer-events="visible" stroke="#155EEF" stroke-width="2" stroke-linejoin="round" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-1"></polyline>
+<polygon points="360 153.6 310.6 210.7 310.6 267.7 360 267.7 409.4 267.7 434.1 196.4 360 153.6" fill="#155EEF" fill-opacity="0.16" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></polygon>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,360,153.64)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,310.6019,210.68)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,310.6019,267.72)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,360,267.72)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,409.3981,267.72)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(3,0,0,3,434.0971,196.42)" fill="#155EEF" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+fill:rgba(23,103,255,1);
+}
+
+]]>
+
+</style>
+</svg>

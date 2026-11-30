@@ -1190,6 +1190,12 @@ export const en: SiteContent = {
     architectureIntro:
       'Sources land in a raw zone, become a curated layer, then governed metrics. BI and a read-only assistant sit on top.',
     architectureCaption: 'Sources → ingestion → lakehouse → serving',
+    chartTitle: 'Where a readiness sprint starts',
+    chartIntro:
+      'Six dimensions are scored from zero to five, plus demand. The profile shows where the gaps are before anything is built.',
+    chartCaption: 'Illustrative readiness profile',
+    chartNote:
+      'Illustrative only. A readiness sprint replaces it with evidence from your estate.',
     howTitle: 'How a delivery runs',
     howIntro: 'A fixed sequence, with a decision and an artefact at every step.',
     howSteps: [

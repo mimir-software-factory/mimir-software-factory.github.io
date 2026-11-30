@@ -1,0 +1,51 @@
+{
+  "slug": "readiness-profile",
+  "title": "Illustrative readiness profile",
+  "description": "Illustrative readiness profile across six dimensions: technology, process, team and models, quality, governance and AI, each scored from zero to five.",
+  "width": 720,
+  "height": 460,
+  "option": {
+    "color": ["#155EEF"],
+    "radar": {
+      "indicator": [
+        { "name": "Technology", "max": 5 },
+        { "name": "Process", "max": 5 },
+        { "name": "Team and models", "max": 5 },
+        { "name": "Quality", "max": 5 },
+        { "name": "Governance", "max": 5 },
+        { "name": "AI", "max": 5 }
+      ],
+      "radius": "62%",
+      "center": ["50%", "52%"],
+      "axisName": {
+        "color": "#4F5F73",
+        "fontSize": 12
+      },
+      "splitLine": {
+        "lineStyle": { "color": "#D7E0EA" }
+      },
+      "splitArea": {
+        "areaStyle": { "color": ["#FFFFFF", "#F5F8FC"] }
+      },
+      "axisLine": {
+        "lineStyle": { "color": "#D7E0EA" }
+      }
+    },
+    "series": [
+      {
+        "type": "radar",
+        "symbolSize": 6,
+        "lineStyle": { "width": 2 },
+        "areaStyle": { "opacity": 0.16 },
+        "data": [
+          {
+            "value": [3, 2, 2, 1, 2, 3],
+            "name": "Illustrative profile"
+          }
+        ]
+      }
+    ],
+    "tooltip": { "show": false },
+    "legend": { "show": false }
+  }
+}

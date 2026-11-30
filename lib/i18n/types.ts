@@ -148,6 +148,10 @@ export interface ProductContent {
   architectureTitle: string
   architectureIntro: string
   architectureCaption: string
+  chartTitle: string
+  chartIntro: string
+  chartCaption: string
+  chartNote: string
   howTitle: string
   howIntro: string
   howSteps: StepContent[]

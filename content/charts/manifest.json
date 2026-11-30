@@ -1,0 +1,10 @@
+{
+  "readiness-profile": {
+    "slug": "readiness-profile",
+    "title": "Illustrative readiness profile",
+    "description": "Illustrative readiness profile across six dimensions: technology, process, team and models, quality, governance and AI, each scored from zero to five.",
+    "width": 720,
+    "height": 460,
+    "sha256": "2662979bb8429d30f77df03d5089e2187b570b04f2b71e113ec4ba0f92f15043"
+  }
+}
