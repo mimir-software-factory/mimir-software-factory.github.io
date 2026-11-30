@@ -7,6 +7,7 @@ export type RouteKey =
   | 'dataPlatforms'
   | 'aiMl'
   | 'agenticAi'
+  | 'product'
   | 'about'
   | 'lab'
   | 'insights'
@@ -111,6 +112,62 @@ export interface ResourceItem {
   format: string
 }
 
+export interface ProductPillar {
+  title: string
+  body: string
+}
+
+export interface ProductLane {
+  id: string
+  name: string
+  tagline: string
+  detail: string
+  badge?: string
+}
+
+export interface ProductOffer {
+  id: string
+  name: string
+  outcome: string
+  description: string
+  includes: string[]
+}
+
+export interface ProductContent {
+  eyebrow: string
+  title: string
+  intro: string
+  note: string
+  chips: string[]
+  problemTitle: string
+  problemIntro: string
+  problemItems: string[]
+  pillarsTitle: string
+  pillarsIntro: string
+  pillars: ProductPillar[]
+  architectureTitle: string
+  architectureIntro: string
+  architectureCaption: string
+  howTitle: string
+  howIntro: string
+  howSteps: StepContent[]
+  lanesTitle: string
+  lanesIntro: string
+  lanes: ProductLane[]
+  offersTitle: string
+  offersIntro: string
+  offers: ProductOffer[]
+  offersNote: string
+  notThisTitle: string
+  notThis: string[]
+  faqTitle: string
+  faqs: Faq[]
+  ctaTitle: string
+  ctaBody: string
+  crossLink: string
+  seo: SeoEntry
+}
+
 export interface SeoEntry {
   title: string
   description: string
@@ -125,6 +182,7 @@ export interface SiteContent {
   }
   nav: {
     services: string
+    product: string
     about: string
     lab: string
     insights: string
@@ -324,6 +382,7 @@ export interface SiteContent {
     ctaTitle: string
     ctaBody: string
   }
+  product?: ProductContent
   contact: {
     eyebrow: string
     title: string
@@ -384,6 +443,7 @@ export interface SiteContent {
     lab: SeoEntry
     insights: SeoEntry
     resources: SeoEntry
+    product?: SeoEntry
     contact: SeoEntry
     privacy: SeoEntry
     terms: SeoEntry

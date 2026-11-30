@@ -38,6 +38,7 @@ describe('sitemap consistency', () => {
       `${ORIGIN}/resources/`,
       `${ORIGIN}/pt/recursos/`,
       `${ORIGIN}/es/recursos/`,
+      `${ORIGIN}/products/data-foundation/`,
       `${ORIGIN}/insights/data-contracts-in-practice/`,
     ]
     expect(required.filter((url) => !locs.includes(url))).toEqual([])

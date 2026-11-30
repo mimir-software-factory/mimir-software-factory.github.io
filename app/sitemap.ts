@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { locales } from '@/lib/i18n/config'
-import { routes } from '@/lib/i18n/routes'
+import { localesFor, routes } from '@/lib/i18n/routes'
 import type { RouteKey } from '@/lib/i18n/types'
 import { absoluteUrl, languageAlternates } from '@/lib/seo'
 
@@ -13,6 +12,7 @@ const indexableRoutes: { key: RouteKey; priority: number; changeFrequency: Metad
   { key: 'dataPlatforms', priority: 0.8, changeFrequency: 'monthly' },
   { key: 'aiMl', priority: 0.8, changeFrequency: 'monthly' },
   { key: 'agenticAi', priority: 0.8, changeFrequency: 'monthly' },
+  { key: 'product', priority: 0.9, changeFrequency: 'monthly' },
   { key: 'about', priority: 0.7, changeFrequency: 'yearly' },
   { key: 'lab', priority: 0.7, changeFrequency: 'monthly' },
   { key: 'insights', priority: 0.8, changeFrequency: 'weekly' },
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
 
   return indexableRoutes.flatMap(({ key, priority, changeFrequency }) =>
-    locales.map((locale) => ({
+    localesFor(key).map((locale) => ({
       url: absoluteUrl(routes[key][locale]),
       lastModified,
       changeFrequency,

@@ -7,6 +7,7 @@ import {
   organizationSchema,
   personSchema,
   serviceSchema,
+  softwareProductSchema,
   websiteId,
   websiteSchema,
 } from '@/lib/schema'
@@ -82,8 +83,24 @@ describe('service schema', () => {
   }
 })
 
-describe('article schema', () => {
-  it('points at the per-article social image', () => {
+describe('software product schema', () => {
+  const schema = softwareProductSchema({
+    locale: 'en',
+    name: 'data-foundation',
+    description: 'A governed data platform as code.',
+    features: ['In your accounts', 'Cost known before change'],
+  })
+
+  it('is a SoftwareProduct provided by the organization', () => {
+    expect(schema['@type']).toBe('SoftwareProduct')
+    expect(schema['@id']).toBe(`${siteUrl}${routes.product.en}#product`)
+    expect(schema.provider).toEqual({ '@id': organizationId })
+    expect(schema.featureList).toHaveLength(2)
+    expect(schema.inLanguage).toBe('en-AU')
+  })
+})
+
+describe('article schema', () => {  it('points at the per-article social image', () => {
     const content = getContent('en')
     const article = content.insights.articles[2]
     const schema = articleSchema(article, 'en', 'articleContracts')

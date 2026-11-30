@@ -14,6 +14,7 @@ const routes = [
   '/insights/',
   '/resources/',
   '/contact/',
+  '/products/data-foundation/',
   '/pt/',
   '/pt/servicos/',
   '/pt/recursos/',

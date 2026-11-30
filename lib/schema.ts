@@ -171,6 +171,33 @@ export function serviceSchema({
   }
 }
 
+export function softwareProductSchema({
+  locale,
+  name,
+  description,
+  features,
+}: {
+  locale: Locale
+  name: string
+  description: string
+  features: string[]
+}) {
+  const url = absoluteUrl(routes.product[locale])
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareProduct',
+    '@id': `${url}#product`,
+    name,
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'AWS, Kubernetes',
+    url,
+    inLanguage: localeConfig[locale].htmlLang,
+    provider: { '@id': organizationId },
+    featureList: features,
+  }
+}
+
 export function articleSchema(
   article: ArticleContent,
   locale: Locale,

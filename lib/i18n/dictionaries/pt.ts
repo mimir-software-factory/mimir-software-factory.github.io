@@ -10,6 +10,7 @@ export const pt: SiteContent = {
   },
   nav: {
     services: 'Serviços',
+    product: 'Produto',
     about: 'Sobre',
     lab: 'Laboratório',
     insights: 'Artigos',

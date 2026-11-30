@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '@/components/icons/BrandIcons'
-import { routes } from '@/lib/i18n/routes'
+import { localesFor, routes } from '@/lib/i18n/routes'
 import type { Locale, SiteContent } from '@/lib/i18n/types'
 import { siteEmail, socialLinks } from '@/lib/site'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -20,6 +20,10 @@ export function Footer({
     { label: content.services.aiMl.eyebrow, href: routes.aiMl[locale] },
     { label: content.services.agenticAi.eyebrow, href: routes.agenticAi[locale] },
   ]
+
+  if (localesFor('product').includes(locale)) {
+    serviceLinks.push({ label: content.nav.product, href: routes.product[locale] })
+  }
 
   const companyLinks = [
     { label: content.nav.about, href: routes.about[locale] },

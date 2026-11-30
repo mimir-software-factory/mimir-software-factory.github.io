@@ -18,3 +18,10 @@ test('switching locale on the resource hub keeps the hub', async ({ page }) => {
   await expect(page).toHaveURL(/\/es\/recursos\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Plantillas')
 })
+
+test('the product page only offers locales that have content', async ({ page }) => {
+  await page.goto('/products/data-foundation/')
+  await expect(page.getByRole('link', { name: 'EN', exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'PT', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'ES', exact: true })).toHaveCount(0)
+})

@@ -1,12 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { dictionaries } from '@/lib/i18n'
 import { locales } from '@/lib/i18n/config'
+import type { SiteContent } from '@/lib/i18n/types'
 
 /**
  * Structural parity across the three dictionaries. TypeScript enforces the
  * object shape, but not array lengths, unique slugs or accidental omissions
  * introduced through casts, so this test checks the runtime data.
+ *
+ * The product block is optional and ships in English first; it is excluded
+ * from cross-locale parity until the PT/ES translation lands.
  */
+function comparable(content: SiteContent): Omit<SiteContent, 'product'> {
+  const { product: _product, ...rest } = content
+  return rest
+}
+
 function shape(
   value: unknown,
   prefix: string,
@@ -27,7 +36,7 @@ function shape(
   return out
 }
 
-const reference = shape(dictionaries.en, '', new Map())
+const reference = shape(comparable(dictionaries.en), '', new Map())
 
 describe('dictionary parity', () => {
   it('builds a non-trivial reference shape', () => {
@@ -36,7 +45,7 @@ describe('dictionary parity', () => {
 
   for (const locale of locales.filter((item) => item !== 'en')) {
     it(`${locale} matches the English shape exactly`, () => {
-      const actual = shape(dictionaries[locale], '', new Map())
+      const actual = shape(comparable(dictionaries[locale]), '', new Map())
       expect([...actual.keys()].sort()).toEqual([...reference.keys()].sort())
       for (const [key, value] of reference) {
         expect(actual.get(key), `${locale}.${key}`).toBe(value)
@@ -48,6 +57,12 @@ describe('dictionary parity', () => {
     for (const locale of locales) {
       expect(dictionaries[locale].locale).toBe(locale)
     }
+  })
+
+  it('ships the product block in English only', () => {
+    expect(dictionaries.en.product).toBeTruthy()
+    expect(dictionaries.pt.product).toBeUndefined()
+    expect(dictionaries.es.product).toBeUndefined()
   })
 })
 
@@ -110,4 +125,17 @@ describe('required content per locale', () => {
       expect(content.common.download.length).toBeGreaterThan(0)
     })
   }
+
+  it('EN: product content is complete and claim-safe', () => {
+    const product = dictionaries.en.product
+    expect(product).toBeTruthy()
+    expect(product?.pillars).toHaveLength(6)
+    expect(product?.lanes).toHaveLength(4)
+    expect(product?.offers.length).toBeGreaterThanOrEqual(7)
+    expect(product?.howSteps).toHaveLength(8)
+    expect(product?.faqs.length).toBeGreaterThanOrEqual(4)
+    expect(product?.seo.title.length).toBeLessThanOrEqual(65)
+    expect(product?.seo.description.length).toBeGreaterThan(50)
+    expect(product?.seo.description.length).toBeLessThanOrEqual(180)
+  })
 })

@@ -44,6 +44,17 @@ test.describe('not found', () => {
   })
 })
 
+test('product page renders the architecture, lanes and offers', async ({ page }) => {
+  const response = await page.goto('/products/data-foundation/')
+  expect(response?.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'A governed data platform as code',
+  )
+  await expect(page.getByRole('heading', { name: 'Four deployment lanes' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ways to start' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Sources flow through ingestion/i })).toBeVisible()
+})
+
 test('contact page renders the form', async ({ page }) => {
   await page.goto('/contact/')
   await expect(page.locator('#contact-form')).toBeVisible()

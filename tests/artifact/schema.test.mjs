@@ -67,8 +67,17 @@ describe('structured data', () => {
     }
   })
 
-  it('publishes breadcrumbs on every indexable page except the homes', () => {
-    const missing = pages
+  it('publishes SoftwareProduct on the product page', () => {
+    const page = pages.find((item) => item.route === '/products/data-foundation/')
+    expect(page).toBeTruthy()
+    const product = parseJsonLd(page.html).find((node) => node['@type'] === 'SoftwareProduct')
+    expect(product).toBeTruthy()
+    expect(product.name).toBe('data-foundation')
+    expect(product.provider['@id']).toMatch(/#organization$/)
+    expect(Array.isArray(product.featureList)).toBe(true)
+  })
+
+  it('publishes breadcrumbs on every indexable page except the homes', () => {    const missing = pages
       .filter((page) => !['/', '/pt/', '/es/'].includes(page.route))
       .filter((page) => !/name="robots" content="noindex/.test(page.html))
       .filter((page) => page.route !== '/404/')

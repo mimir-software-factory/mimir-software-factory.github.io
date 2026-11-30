@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import {
   localeConfig,
-  locales,
+  localesFor,
   routeFor,
   routeKeyForPath,
 } from '@/lib/i18n'
@@ -20,6 +20,7 @@ export function LanguageSwitcher({
 }) {
   const pathname = usePathname() || '/'
   const routeKey = routeKeyForPath(pathname)
+  const available = localesFor(routeKey)
   const dark = tone === 'dark'
 
   return (
@@ -30,7 +31,7 @@ export function LanguageSwitcher({
         dark ? 'border-bone/15' : 'border-line'
       }`}
     >
-      {locales.map((item) => {
+      {available.map((item) => {
         const active = item === locale
         return (
           <a

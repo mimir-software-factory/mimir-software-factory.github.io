@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { siteUrl } from './site'
 import { localeConfig, locales } from './i18n/config'
-import { routes } from './i18n/routes'
+import { localesFor, routes } from './i18n/routes'
 import type { Locale, RouteKey } from './i18n/types'
 
 export function absoluteUrl(path: string): string {
@@ -9,12 +9,15 @@ export function absoluteUrl(path: string): string {
 }
 
 export function languageAlternates(routeKey: RouteKey): Record<string, string> {
-  return {
-    'en-AU': absoluteUrl(routes[routeKey].en),
-    'pt-BR': absoluteUrl(routes[routeKey].pt),
-    'es-419': absoluteUrl(routes[routeKey].es),
-    'x-default': absoluteUrl(routes[routeKey].en),
+  const available = localesFor(routeKey)
+  const alternates: Record<string, string> = {}
+  for (const locale of available) {
+    alternates[localeConfig[locale].htmlLang] = absoluteUrl(routes[routeKey][locale])
   }
+  if (available.includes('en')) {
+    alternates['x-default'] = absoluteUrl(routes[routeKey].en)
+  }
+  return alternates
 }
 
 interface PageMetadataOptions {

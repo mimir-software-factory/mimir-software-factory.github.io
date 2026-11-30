@@ -6,6 +6,7 @@ const pages = [
   { path: '/es/', name: 'home ES' },
   { path: '/services/agentic-ai/', name: 'agentic AI' },
   { path: '/resources/', name: 'resources' },
+  { path: '/products/data-foundation/', name: 'product' },
   { path: '/pt/recursos/', name: 'recursos' },
   { path: '/contact/', name: 'contact' },
   { path: '/insights/data-contracts-in-practice/', name: 'article' },

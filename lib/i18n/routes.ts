@@ -1,3 +1,4 @@
+import { locales } from './config'
 import type { Locale, RouteKey } from './types'
 
 export const articleSlugs = {
@@ -41,6 +42,11 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
     pt: '/pt/servicos/ia-agentica/',
     es: '/es/servicios/ia-agentica/',
   },
+  product: {
+    en: '/products/data-foundation/',
+    pt: '/pt/produtos/data-foundation/',
+    es: '/es/productos/data-foundation/',
+  },
   about: { en: '/about/', pt: '/pt/sobre/', es: '/es/sobre-nosotros/' },
   lab: { en: '/lab/', pt: '/pt/laboratorio/', es: '/es/laboratorio/' },
   insights: { en: '/insights/', pt: '/pt/artigos/', es: '/es/articulos/' },
@@ -76,12 +82,23 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
 
 export const primaryNav: RouteKey[] = [
   'services',
+  'product',
   'about',
-  'lab',
   'insights',
   'resources',
   'contact',
 ]
+
+/**
+ * Locales that currently have content for a route. The product page ships in
+ * English first; this keeps alternates, the sitemap and the language switcher
+ * from pointing at pages that do not exist yet.
+ */
+export const productLocales: Locale[] = ['en']
+
+export function localesFor(key: RouteKey): Locale[] {
+  return key === 'product' ? productLocales : locales
+}
 
 export function routeFor(key: RouteKey, locale: Locale): string {
   return routes[key][locale]

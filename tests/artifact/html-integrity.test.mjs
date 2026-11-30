@@ -55,7 +55,8 @@ describe('HTML integrity', () => {
       const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1]
       if (canonical !== `${ORIGIN}${route}`) bad.push(`${route}: canonical=${canonical}`)
       const alternates = (html.match(/rel="alternate" hrefLang=/g) ?? []).length
-      if (alternates !== 4) bad.push(`${route}: hreflang=${alternates}`)
+      const expectedAlternates = route === '/products/data-foundation/' ? 2 : 4
+      if (alternates !== expectedAlternates) bad.push(`${route}: hreflang=${alternates}`)
     }
     expect(bad).toEqual([])
   })

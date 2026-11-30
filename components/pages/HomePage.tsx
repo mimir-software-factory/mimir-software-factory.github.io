@@ -184,6 +184,40 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
+      {content.product ? (
+        <Section tone="paper">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="eyebrow text-accent-dark">{content.product.eyebrow}</p>
+              <h2 className="mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
+                {content.product.title}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
+                {content.product.intro}
+              </p>
+              <div className="mt-8">
+                <ButtonLink
+                  href={routes.product[locale]}
+                  variant="ink"
+                  arrow="right"
+                  track="home_product"
+                >
+                  {content.common.learnMore}
+                </ButtonLink>
+              </div>
+            </div>
+            <div className="grid gap-px border-y border-line bg-line sm:grid-cols-2">
+              {content.product.pillars.slice(0, 4).map((pillar) => (
+                <div key={pillar.title} className="bg-paper p-5">
+                  <h3 className="text-lg text-ink">{pillar.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate">{pillar.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
       <Section tone="ink" id="about">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>

@@ -76,6 +76,14 @@ describe('search metadata', () => {
       }
     })
 
+    if (content.product) {
+      it(`${locale}: product SEO metadata fits the snippet budget`, () => {
+        expect(content.product?.seo.title.length).toBeLessThanOrEqual(65)
+        expect(content.product?.seo.description.length).toBeLessThanOrEqual(180)
+        expect(content.product?.seo.description.length).toBeGreaterThan(50)
+      })
+    }
+
     it(`${locale}: article metadata is complete`, () => {
       for (const article of content.insights.articles) {
         expect(article.title.length).toBeLessThanOrEqual(80)

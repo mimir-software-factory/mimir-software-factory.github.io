@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { primaryNav, routes, routeKeyForPath } from '@/lib/i18n/routes'
+import { localesFor, primaryNav, routes, routeKeyForPath } from '@/lib/i18n/routes'
 import type { Locale, SiteContent } from '@/lib/i18n/types'
 
 export function DesktopNav({
@@ -17,6 +17,7 @@ export function DesktopNav({
 
   const labels: Record<string, string> = {
     services: content.nav.services,
+    product: content.nav.product,
     about: content.nav.about,
     lab: content.nav.lab,
     insights: content.nav.insights,
@@ -36,7 +37,9 @@ export function DesktopNav({
       aria-label={content.nav.primaryLabel}
       className="hidden items-center gap-7 xl:flex"
     >
-      {primaryNav.map((key) => {
+      {primaryNav
+        .filter((key) => localesFor(key).includes(locale))
+        .map((key) => {
         const active = isActive(key)
         return (
           <Link

@@ -283,6 +283,27 @@ const articleCards = [
     line2: 'a producción.',
     sub: 'Herramientas acotadas, guardrails y evaluación.',
   },
+  {
+    file: 'product-en.png',
+    eyebrow: 'PRODUCT · DATA-FOUNDATION',
+    line1: 'A governed data',
+    line2: 'platform as code.',
+    sub: 'data-foundation by Mímir Software Factory.',
+  },
+  {
+    file: 'product-pt.png',
+    eyebrow: 'PRODUTO · DATA-FOUNDATION',
+    line1: 'Uma plataforma de dados',
+    line2: 'governada como código.',
+    sub: 'data-foundation by Mímir Software Factory.',
+  },
+  {
+    file: 'product-es.png',
+    eyebrow: 'PRODUCTO · DATA-FOUNDATION',
+    line1: 'Una plataforma de datos',
+    line2: 'gobernada como código.',
+    sub: 'data-foundation by Mímir Software Factory.',
+  },
 ]
 
 for (const card of articleCards) {

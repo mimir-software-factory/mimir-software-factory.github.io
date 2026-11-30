@@ -10,6 +10,7 @@ export const en: SiteContent = {
   },
   nav: {
     services: 'Services',
+    product: 'Product',
     about: 'About',
     lab: 'Lab',
     insights: 'Insights',
@@ -1138,6 +1139,240 @@ export const en: SiteContent = {
     note: 'These are generic templates, not client deliverables. Adapt them to your context and keep the decisions written down.',
     ctaTitle: 'Want help applying them?',
     ctaBody: 'A short call is enough to tell which template fits your situation.',
+  },
+  product: {
+    eyebrow: 'Product · data-foundation',
+    title: 'A governed data platform as code.',
+    intro:
+      'data-foundation by Mímir Software Factory delivers a governed lakehouse in your own AWS accounts or Kubernetes cluster. One configuration file per environment, open table formats, cost estimated before every change, and a platform your team can operate.',
+    note: 'Built as code · In your accounts · Open table formats',
+    chips: ['AWS-native', 'Databricks', 'Open lakehouse', 'Governed metrics', 'Read-only assistant'],
+    problemTitle: 'Why data platforms stall',
+    problemIntro:
+      'Mid-market teams usually choose between assembling many services without a data team and buying a large programme. Both leave the same gaps.',
+    problemItems: [
+      'Data lives in application databases, SaaS tools and spreadsheets, with no shared definition of a metric.',
+      'Dashboards exist, but pipelines are unreliable and nobody owns quality.',
+      'Warehouse cost, access and governance drift after the first release.',
+      'Leadership wants AI, but the data and controls are not ready.',
+      'Platform cost surprises appear after the bill, not before the change.',
+    ],
+    pillarsTitle: 'What the product gives you',
+    pillarsIntro:
+      'Every capability is designed to be checkable, operable and owned by your team.',
+    pillars: [
+      {
+        title: 'In your accounts',
+        body: 'The platform runs in your AWS accounts or Kubernetes cluster. Your repository, your state, your data.',
+      },
+      {
+        title: 'One configuration file',
+        body: 'Each environment is configured by one HCL file in the Foundation layout. Everything else is a typed interface.',
+      },
+      {
+        title: 'Cost known before change',
+        body: 'A cost estimate runs before commit and before apply. A resource we cannot price is flagged, never counted as zero.',
+      },
+      {
+        title: 'One definition per metric',
+        body: 'Curated models, tests, contracts and reconciliation make the numbers defensible. The curated layer is the source for BI and AI.',
+      },
+      {
+        title: 'AI with guardrails',
+        body: 'The assistant answers from governed metrics. The model never writes SQL, and agent access is read-only by design.',
+      },
+      {
+        title: 'Run, not just build',
+        body: 'Monitoring, signals, FinOps and a monthly health report are part of the offer. You can run it or we can.',
+      },
+    ],
+    architectureTitle: 'The architecture in one view',
+    architectureIntro:
+      'Sources land in a raw zone, become a curated layer, then governed metrics. BI and a read-only assistant sit on top.',
+    architectureCaption: 'Sources → ingestion → lakehouse → serving',
+    howTitle: 'How a delivery runs',
+    howIntro: 'A fixed sequence, with a decision and an artefact at every step.',
+    howSteps: [
+      {
+        number: '01',
+        title: 'Assess',
+        body: 'A readiness sprint scores six capability dimensions plus demand, then drafts the target configuration and a Starter scope.',
+      },
+      {
+        number: '02',
+        title: 'Stamp',
+        body: 'A customer repository is created from a product release tag. The lane selects the stack roots.',
+      },
+      {
+        number: '03',
+        title: 'Configure',
+        body: 'One HCL file per environment. Tool-native files keep their own formats for dbt, metrics and data contracts.',
+      },
+      {
+        number: '04',
+        title: 'Gate',
+        body: 'Policy as code, the cost estimate and quality checks run before anything is applied.',
+      },
+      {
+        number: '05',
+        title: 'Apply',
+        body: 'Agents propose, CI applies. Delivery agents hold no apply credentials.',
+      },
+      {
+        number: '06',
+        title: 'Prove',
+        body: 'Acceptance checks, reconciliation sign-off and a readiness page show what is true.',
+      },
+      {
+        number: '07',
+        title: 'Run',
+        body: 'Monitoring, signals, FinOps and a monthly health report keep the platform healthy after go-live.',
+      },
+      {
+        number: '08',
+        title: 'Expand',
+        body: 'Priced units add a source, a domain, governed metrics with the assistant, or a governance pack.',
+      },
+    ],
+    lanesTitle: 'Four deployment lanes',
+    lanesIntro: 'The lane is the technology choice. The framework is the code around it.',
+    lanes: [
+      {
+        id: 'aws-native',
+        name: 'AWS-native lakehouse',
+        tagline: 'AWS managed services; the default lane.',
+        detail: 'S3, Glue, Lake Formation, Athena, Redshift and Bedrock.',
+        badge: 'Default',
+      },
+      {
+        id: 'databricks',
+        name: 'AWS Databricks lakehouse',
+        tagline: 'Databricks with Unity Catalog on AWS.',
+        detail: 'For estates that already standardise on Databricks.',
+      },
+      {
+        id: 'open-aws',
+        name: 'Open lakehouse on EKS',
+        tagline: 'Open source components on Amazon EKS in your accounts.',
+        detail: 'EKS, Trino, Polaris and Iceberg.',
+        badge: 'Technical preview',
+      },
+      {
+        id: 'open',
+        name: 'Open lakehouse on Kubernetes',
+        tagline: 'Open source on any Kubernetes cluster, no AWS account required.',
+        detail: 'K3s or any Kubernetes, SeaweedFS, Trino and Polaris.',
+        badge: 'Technical preview',
+      },
+    ],
+    offersTitle: 'Ways to start',
+    offersIntro:
+      'Fixed-scope units. Every engagement ends with something your team can operate.',
+    offers: [
+      {
+        id: 'readiness',
+        name: 'Readiness Sprint',
+        outcome: 'Know where you are and what to build first.',
+        description:
+          'A short assessment of six capability dimensions plus demand, with a target architecture and a Starter scope.',
+        includes: ['Six-dimension score', 'Target architecture', 'Starter scope', 'Roadmap'],
+      },
+      {
+        id: 'health-check',
+        name: 'Data Platform Health Check',
+        outcome: 'Find what is slowing the platform down.',
+        description:
+          'A ranked review of reliability, cost, access and governance, with priced remediation.',
+        includes: ['Ranked findings', 'Cost quick wins', 'Remediation plan', 'Run proposal'],
+      },
+      {
+        id: 'starter',
+        name: 'Data Platform Starter',
+        outcome: 'A governed platform, live.',
+        description:
+          'The first platform: lake, warehouse, ingestion, one domain and dashboards, with Run Essentials.',
+        includes: ['Lake and warehouse', 'Included source units', 'One domain', 'Run Essentials'],
+      },
+      {
+        id: 'expansion',
+        name: 'Expansion units',
+        outcome: 'Grow one governed unit at a time.',
+        description:
+          'One more source, one more domain, or governed metrics with the assistant.',
+        includes: ['Source unit', 'Domain unit', 'Metrics and assistant', 'Fixed scope'],
+      },
+      {
+        id: 'run',
+        name: 'Run subscription',
+        outcome: 'Keep it healthy after go-live.',
+        description:
+          'Monitoring, business-hours incidents, FinOps, a monthly health report and a quarterly review.',
+        includes: ['Monitoring', 'Incident response', 'FinOps', 'Health report'],
+      },
+      {
+        id: 'ai-lab',
+        name: 'AI Proof Lab',
+        outcome: 'Test one use case against signed criteria.',
+        description:
+          'A readiness gate in week one, an evaluation set signed before the build, and a stop-early option.',
+        includes: ['Readiness gate', 'Evaluation set', 'Proof or stop', 'Production path'],
+      },
+      {
+        id: 'governance',
+        name: 'Governance Pack',
+        outcome: 'Make access and evidence real.',
+        description:
+          'Classification, masking, access reviews, lineage and audit evidence for one domain set.',
+        includes: ['Classification', 'Masking', 'Access reviews', 'Audit evidence'],
+      },
+    ],
+    offersNote:
+      'Every offer is scoped and quoted individually. No price is published; you receive a written proposal after a short call.',
+    notThisTitle: 'What it is not',
+    notThis: [
+      'Not a SaaS. Everything runs in your accounts or cluster.',
+      'Not a single technology. The lane is the choice; the framework is the code around it.',
+      'Not legal or compliance advice. We make evidence real; your assessor attests.',
+      'Not a streaming, lineage or ML platform today. Those are roadmap items.',
+      'Lock-in differs by lane. Catalog and engine choices are stated in the proposal.',
+    ],
+    faqTitle: 'Questions about data-foundation',
+    faqs: [
+      {
+        question: 'Do we need to move to a new cloud?',
+        answer:
+          'No. The default lane runs on the AWS you already have. The open lanes run on Kubernetes.',
+      },
+      {
+        question: 'Who owns the code and the state?',
+        answer:
+          'You do. The repository is stamped for you, and the infrastructure state stays in your accounts.',
+      },
+      {
+        question: 'Which lane should we choose?',
+        answer:
+          'We decide on scan volume, existing skills and the estate you already run. The default is AWS-native; Databricks is one lane, not the only one.',
+      },
+      {
+        question: 'How is cost controlled?',
+        answer:
+          'A cost estimate runs before commit and before apply. You set the thresholds, and a resource we cannot price is flagged rather than counted as zero.',
+      },
+      {
+        question: 'Can the assistant change our data?',
+        answer:
+          'No. The model never writes SQL, and agent access is read-only by design.',
+      },
+    ],
+    ctaTitle: 'Start with a readiness sprint.',
+    ctaBody:
+      'A short engagement tells you where you are, what to build first and what it will take.',
+    crossLink: 'Built on data-foundation',
+    seo: {
+      title: 'data-foundation: governed data platform as code',
+      description:
+        'A governed data platform as code in your AWS accounts: four lanes, open table formats, cost estimated before every change, BI and a read-only assistant.',
+    },
   },
   contact: {
     eyebrow: 'Contact',

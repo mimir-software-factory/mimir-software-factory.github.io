@@ -80,6 +80,24 @@ export function ServiceDetailPage({
 
       <ServiceDiagram serviceKey={serviceKey} locale={locale} />
 
+      {serviceKey === 'dataPlatforms' && content.product ? (
+        <div className="border-b border-line bg-paper">
+          <div className="container-page flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate">
+              <span className="font-semibold text-ink">{content.product.crossLink}</span>
+            </p>
+            <ButtonLink
+              href={routes.product[locale]}
+              variant="link"
+              arrow="right"
+              track="service_product"
+            >
+              {content.nav.product}
+            </ButtonLink>
+          </div>
+        </div>
+      ) : null}
+
       <Section tone="bone">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>

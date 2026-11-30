@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { primaryNav, routes } from '@/lib/i18n/routes'
+import { localesFor, primaryNav, routes } from '@/lib/i18n/routes'
 import { siteEmail } from '@/lib/site'
 import type { Locale, SiteContent } from '@/lib/i18n/types'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -28,6 +28,7 @@ export function MobileNav({
 
   const labels: Record<string, string> = {
     services: content.nav.services,
+    product: content.nav.product,
     about: content.nav.about,
     lab: content.nav.lab,
     insights: content.nav.insights,
@@ -62,7 +63,9 @@ export function MobileNav({
           aria-label={content.nav.primaryLabel}
           className="container-page flex h-full flex-col py-5"
         >
-          {primaryNav.map((key) => (
+          {primaryNav
+            .filter((key) => localesFor(key).includes(locale))
+            .map((key) => (
             <Link
               key={key}
               href={routes[key][locale]}

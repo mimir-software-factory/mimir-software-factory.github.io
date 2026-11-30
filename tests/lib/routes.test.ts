@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   articleSlugs,
+  localesFor,
   normalizePath,
   pathToRouteKey,
   primaryNav,
@@ -38,6 +39,12 @@ describe('localized route map', () => {
     expect(routes.resources.en).toBe('/resources/')
     expect(routes.resources.pt).toBe('/pt/recursos/')
     expect(routes.resources.es).toBe('/es/recursos/')
+    expect(routes.product.en).toBe('/products/data-foundation/')
+  })
+
+  it('publishes the product in English only for now', () => {
+    expect(localesFor('product')).toEqual(['en'])
+    expect(localesFor('home')).toEqual(['en', 'pt', 'es'])
   })
 
   it('keeps article slugs unique across locales', () => {
@@ -47,9 +54,11 @@ describe('localized route map', () => {
     }
   })
 
-  it('includes resources in primary navigation', () => {
+  it('includes resources and the product in primary navigation', () => {
     expect(primaryNav).toContain('resources')
+    expect(primaryNav).toContain('product')
     expect(primaryNav).toContain('services')
+    expect(primaryNav).not.toContain('lab')
   })
 })
 
