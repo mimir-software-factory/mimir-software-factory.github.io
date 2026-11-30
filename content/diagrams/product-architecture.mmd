@@ -1,0 +1,41 @@
+%% title: data-foundation architecture
+%% description: Sources flow through ingestion into a raw zone, a curated layer and governed metrics, then serve BI and a read-only assistant.
+flowchart LR
+  subgraph src[Sources]
+    direction TB
+    appdb@{ icon: "logos:aws-rds", form: "square", label: "Application DB", pos: "b", h: 48 }
+    saas@{ icon: "mdi:cloud", form: "square", label: "SaaS tools", pos: "b", h: 48 }
+    files@{ icon: "mdi:folder-network", form: "square", label: "Files", pos: "b", h: 48 }
+  end
+  subgraph ing[Ingestion]
+    direction TB
+    zeroetl@{ icon: "logos:aws-glue", form: "square", label: "Zero-ETL", pos: "b", h: 48 }
+    dlt@{ icon: "mdi:sync", form: "square", label: "dlt jobs", pos: "b", h: 48 }
+    landing@{ icon: "mdi:upload", form: "square", label: "File landing", pos: "b", h: 48 }
+  end
+  subgraph lake[Lakehouse]
+    direction TB
+    raw@{ icon: "logos:aws-s3", form: "square", label: "Raw zone", pos: "b", h: 48 }
+    curated@{ icon: "mdi:table-large", form: "square", label: "Curated layer", pos: "b", h: 48 }
+    metrics@{ icon: "mdi:chart-line", form: "square", label: "Governed metrics", pos: "b", h: 48 }
+  end
+  subgraph serve[Serving]
+    direction TB
+    athena@{ icon: "logos:aws-athena", form: "square", label: "Athena", pos: "b", h: 48 }
+    redshift@{ icon: "logos:aws-redshift", form: "square", label: "Redshift", pos: "b", h: 48 }
+    bi@{ icon: "logos:aws-quicksight", form: "square", label: "BI", pos: "b", h: 48 }
+    assistant@{ icon: "logos:aws-bedrock", form: "square", label: "Assistant", pos: "b", h: 48 }
+  end
+  appdb --> zeroetl
+  saas --> dlt
+  files --> landing
+  zeroetl --> raw
+  dlt --> raw
+  landing --> raw
+  raw --> curated
+  curated --> metrics
+  metrics --> athena
+  metrics --> redshift
+  metrics --> assistant
+  athena --> bi
+  redshift --> bi

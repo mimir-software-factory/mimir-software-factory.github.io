@@ -1,0 +1,42 @@
+[
+  {
+    "file": "aws",
+    "icon": "aws",
+    "label": "AWS"
+  },
+  {
+    "file": "dbt",
+    "icon": "dbt",
+    "label": "dbt Core"
+  },
+  {
+    "file": "terraform",
+    "icon": "terraform",
+    "label": "Terraform"
+  },
+  {
+    "file": "kubernetes",
+    "icon": "kubernetes",
+    "label": "Kubernetes"
+  },
+  {
+    "file": "postgresql",
+    "icon": "postgresql",
+    "label": "PostgreSQL"
+  },
+  {
+    "file": "spark",
+    "icon": "apache-spark",
+    "label": "Apache Spark"
+  },
+  {
+    "file": "databricks",
+    "icon": "databricks",
+    "label": "Databricks"
+  },
+  {
+    "file": "snowflake",
+    "icon": "snowflake",
+    "label": "Snowflake"
+  }
+]
