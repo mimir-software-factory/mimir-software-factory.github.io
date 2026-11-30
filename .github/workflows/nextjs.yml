@@ -3,6 +3,8 @@ name: Deploy Next.js site to Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: false
 
 env:
@@ -27,9 +29,12 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -51,28 +56,96 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify dependency provenance
+        run: |
+          npm audit signatures
+          npm audit --omit=dev --audit-level=high
+
+      - name: Typecheck
+        run: |
+          npm run typecheck
+          npm run typecheck:e2e
+
       - name: Lint
         run: npm run lint
 
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Unit tests and coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: .coverage
+          if-no-files-found: ignore
 
       - name: Build static export
         run: npm run build
 
-      - name: Check internal links, canonical and hreflang
+      - name: Check internal links, canonical, hreflang and sitemap
         run: npm run check:site
+
+      - name: Artifact integration tests
+        run: npm run test:artifact
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser E2E and accessibility
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
 
       - name: Lighthouse CI
         continue-on-error: true
         run: npx --yes @lhci/cli@0.16.1 autorun
 
+      - name: Check published size
+        run: |
+          SIZE=$(du -sb out | cut -f1)
+          FILES=$(find out -type f | wc -l)
+          LARGEST=$(find out -type f -printf '%s\n' | sort -nr | head -n 1)
+          echo "Published output: $((SIZE/1024/1024)) MB across $FILES files (largest: $((LARGEST/1024)) KiB)"
+          status=0
+          if [ "$FILES" -gt 1000 ]; then
+            echo "::error::$FILES files exceeds the 1,000-file budget"
+            status=1
+          fi
+          if [ "$LARGEST" -gt 1048576 ]; then
+            echo "::error::a single file exceeds the 1 MB budget"
+            status=1
+          fi
+          if [ "$SIZE" -gt 41943040 ]; then
+            echo "::error::out/ exceeds the 40 MB budget"
+            status=1
+          fi
+          exit $status
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

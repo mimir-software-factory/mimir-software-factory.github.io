@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+# Husky pre-push hook: the full local quality gate.
+#
+# Runs the same layers as CI: full secret scan, CI parity, a fresh static
+# build, the artifact integration suite and Chromium E2E (including axe).
+#
+# Bypass once: SKIP_PREPUSH=1 git push
+# Bypass tests but keep the rest: SKIP_INTEGRATION=1 git push
+if [ "$SKIP_PREPUSH" = "1" ]; then
+  echo "pre-push: skipped (SKIP_PREPUSH=1)"
+  exit 0
+fi
+
+node scripts/precommit-prepare.mjs --e2e || exit 1
+node scripts/security-gitleaks.mjs --full || exit 1
+node scripts/precommit-ci-parity.mjs || exit 1
+
+if [ "$SKIP_INTEGRATION" = "1" ]; then
+  echo "pre-push: SKIP_INTEGRATION=1 - build, artifact and E2E tests skipped"
+  exit 0
+fi
+
+npm run build || exit 1
+npm run check:site || exit 1
+npm run test:artifact || exit 1
+npm run test:e2e || exit 1

@@ -16,6 +16,9 @@ The site is a static Next.js export deployed to GitHub Pages.
 - TypeScript
 - Lucide icons
 - Sharp for one-off brand asset generation
+- Vitest and Testing Library for unit and component tests
+- Playwright and axe-core for browser and accessibility tests
+- Husky and lint-staged for local quality gates
 
 ## Getting started
 
@@ -41,6 +44,17 @@ npm run typecheck
 npm run build
 npm run check:site
 ```
+
+To run the full quality gate locally:
+
+```bash
+npm run verify       # types, lint, unit, build, site checks, artifact
+npm run verify:full  # plus browser E2E and axe
+```
+
+See [docs/QUALITY-GATES.md](./docs/QUALITY-GATES.md) for the five layers, the
+pre-commit and pre-push flows, coverage thresholds and bypass options, and
+[tests/README.md](./tests/README.md) for test conventions.
 
 `npm run build` runs `next build` and then `scripts/postbuild.mjs`, which:
 
@@ -79,7 +93,15 @@ assets/brand/           Original logo source and transparent mark source
 public/founder/         Optional founder photo (profile.webp/jpg/jpeg/png)
 public/resources/       Downloadable templates in en, pt and es
 public/                 Icons, OG images, 404 page
-scripts/                Image generation, post-build verification and link checks
+scripts/                Image generation, site checks, security and pre-commit helpers
+tests/
+  lib/                  Unit tests for routes, schema, SEO, articles and copy
+  components/           jsdom component tests
+  artifact/             Contracts over the built out/ directory
+  e2e/                  Playwright journeys, mobile and axe checks
+  support/              Static server mirroring GitHub Pages
+docs/                   Required setup and quality-gate documentation
+ops/upptime/            Uptime monitoring configuration
 ```
 
 ## Editing content
@@ -191,6 +213,19 @@ Before analytics will record anything, enable **cookieless tracking** in PostHog
 under **Settings → Project → Web analytics**. Without that project setting PostHog
 silently discards cookieless events.
 
+## Required setup
+
+The repository is complete without the following items, but these accounts and
+settings unlock analytics, search verification, the real founder photo and the
+cleanest deployment path. The full step-by-step guide is
+[docs/REQUIRED-SETUP.md](./docs/REQUIRED-SETUP.md).
+
+1. PostHog project plus the **Enable cookieless tracking** project setting.
+2. Google Search Console verification token.
+3. Bing Webmaster Tools verification token.
+4. Founder photo at `assets/founder/profile.png`, processed with `npm run founder`.
+5. GitHub Pages source set to **GitHub Actions**.
+
 ## Deployment
 
 The GitHub Actions workflow is `.github/workflows/nextjs.yml`.
@@ -198,11 +233,15 @@ The GitHub Actions workflow is `.github/workflows/nextjs.yml`.
 On a push to `main` it:
 
 1. installs dependencies with `npm ci`;
-2. runs lint, typecheck and the static build;
-3. checks internal links, canonicals and hreflang with `npm run check:site`;
-4. runs Lighthouse CI (non-blocking, reports accessibility and SEO budgets);
-5. uploads `./out` as the Pages artifact;
-6. deploys to GitHub Pages.
+2. verifies registry signatures and the production dependency audit;
+3. runs typecheck, lint and the unit suite with coverage;
+4. builds the static export;
+5. checks internal links, canonicals, hreflang, sitemap and the built artifact;
+6. runs Chromium E2E and axe checks;
+7. runs Lighthouse CI and the published-size budget;
+8. uploads `./out` as the Pages artifact and deploys it.
+
+Pull requests run the same gates but do not deploy.
 
 Requirements in the repository settings:
 

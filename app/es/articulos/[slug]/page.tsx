@@ -28,6 +28,7 @@ export async function generateMetadata({
     description: article.excerpt,
     type: 'article',
     publishedTime: article.date,
+    absoluteTitle: true,
     image: articleOgImage(routeKey, 'es'),
   })
 }

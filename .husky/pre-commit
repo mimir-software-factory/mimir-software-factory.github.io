@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# Husky pre-commit hook.
+#
+# 1. Preparation: Node version, stale E2E server, build state.
+# 2. Secret scan: pinned, checksum-verified gitleaks against the staged diff.
+# 3. lint-staged: vitest related + eslint --fix for staged TS/TSX, and the
+#    supply-chain gate when package.json or the lockfile changes.
+# 4. CI parity: lockfile sync, typecheck, lint and the full unit suite with
+#    the coverage ratchet.
+#
+# Build, artifact and browser tests run on pre-push and in CI.
+#
+# Bypass once: SKIP_GITLEAKS=1 / SKIP_PRECOMMIT_CI=1 / SKIP_SECURITY_LOCKFILE=1
+# Bypass all:  git commit --no-verify
+node scripts/precommit-prepare.mjs || exit 1
+node scripts/security-gitleaks.mjs || exit 1
+npx lint-staged || exit 1
+node scripts/precommit-ci-parity.mjs || exit 1

@@ -1,0 +1,23 @@
+# Gitleaks configuration for the Mímir Software Factory site.
+#
+# `scripts/security-gitleaks.mjs` runs the pinned, checksum-verified gitleaks
+# binary against the staged diff before every commit. Run a full scan with:
+#   npm run security:gitleaks:full
+#
+# The allowlist is limited to build output and local tool caches. Add a path
+# only when it is generated, never to hide a real credential.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output, dependency caches and test artefacts"
+paths = [
+  '''^\.next/''',
+  '''^out/''',
+  '''^node_modules/''',
+  '''^\.coverage/''',
+  '''^coverage/''',
+  '''^playwright-report/''',
+  '''^test-results/''',
+]

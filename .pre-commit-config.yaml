@@ -1,0 +1,10 @@
+# Optional pre-commit framework entry point.
+#
+# Day-to-day commits use the Husky hook (.husky/pre-commit), which is the
+# primary gate and works without Python. This file exists for contributors who
+# already use pre-commit and want the same secret scan there.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
