@@ -1151,9 +1151,16 @@ export const en: SiteContent = {
     eyebrow: 'Product · data-foundation',
     title: 'A governed data platform as code.',
     intro:
-      'data-foundation by Mímir Software Factory delivers a governed lakehouse in your own AWS accounts or Kubernetes cluster. One configuration file per environment, open table formats, cost estimated before every change, and a platform your team can operate.',
-    note: 'Built as code · In your accounts · Open table formats',
-    chips: ['AWS-native', 'Databricks', 'Open lakehouse', 'Governed metrics', 'Read-only assistant'],
+      'data-foundation by Mímir Software Factory is the full data platform product: a governed lakehouse in your own AWS accounts or Kubernetes cluster, from ingestion to governed metrics, BI and a read-only assistant, with orchestration and governance across every layer.',
+    note: 'The full platform · Every lane · Every layer',
+    chips: [
+      'AWS-native',
+      'Databricks',
+      'Open lakehouse',
+      'Governed metrics',
+      'Agentic BI',
+      'Run service',
+    ],
     problemTitle: 'Why data platforms stall',
     problemIntro:
       'Mid-market teams usually choose between assembling many services without a data team and buying a large programme. Both leave the same gaps.',
@@ -1193,6 +1200,41 @@ export const en: SiteContent = {
         body: 'Monitoring, signals, FinOps and a monthly health report are part of the offer. You can run it or we can.',
       },
     ],
+    promiseTitle: 'Our promise',
+    promiseStatement: 'One governed platform. Every lane. Every layer.',
+    promiseBody:
+      'You get the same modules behind typed interfaces, configured by one file per environment, in your accounts and under your ownership. We bring the full platform, not a collection of scripts, and we can run it with you.',
+    promisePoints: [
+      'Your accounts, your code, your state',
+      'One configuration file per environment',
+      'Policy, quality, access, residency and cost in every layer',
+      'A path from the first lakehouse to agentic BI, MLOps and AIOps',
+    ],
+    visionTitle: 'The full version we are building',
+    visionIntro:
+      'data-foundation is not a single pipeline or a one-off build. It is the complete platform vision: every lane, every layer, and the operating model that keeps it healthy.',
+    visionPhases: [
+      {
+        phase: 'Foundation',
+        badge: 'The product',
+        title: 'A governed lakehouse in every lane',
+        body: 'Sources, ingestion, raw and curated layers, governed metrics, BI, policy, quality, access, residency and cost controls in one product.',
+      },
+      {
+        phase: 'Agentic BI',
+        badge: 'Next',
+        title: 'An assistant on your governed metrics',
+        body: 'A read-only assistant with per-user access, evaluated on your golden questions before release.',
+      },
+      {
+        phase: 'Operations',
+        badge: 'Vision',
+        title: 'MLOps, AIOps and a run service',
+        body: 'Model productionisation, AI operations, monitoring and a monthly health report under one operating model.',
+      },
+    ],
+    visionNote:
+      'The phases describe the full product direction. The platform grows with your estate.',
     architectureTitle: 'The architecture in one view',
     architectureIntro:
       'Sources land in a raw zone, become a curated layer, then governed metrics. BI and a read-only assistant sit on top. Orchestration runs the pipeline, and data governance applies policy, quality, access and cost controls across every layer.',
@@ -1346,8 +1388,8 @@ export const en: SiteContent = {
     notThis: [
       'Not a SaaS. Everything runs in your accounts or cluster.',
       'Not a single technology. The lane is the choice; the framework is the code around it.',
+      'Not a single component. The vision covers the whole platform and its operation.',
       'Not legal or compliance advice. We make evidence real; your assessor attests.',
-      'Not a streaming, lineage or ML platform today. Those are roadmap items.',
       'Lock-in differs by lane. Catalog and engine choices are stated in the proposal.',
     ],
     faqTitle: 'Questions about data-foundation',
@@ -1383,9 +1425,9 @@ export const en: SiteContent = {
       'A short engagement tells you where you are, what to build first and what it will take.',
     crossLink: 'Built on data-foundation',
     seo: {
-      title: 'data-foundation: governed data platform as code',
+      title: 'data-foundation: the full governed data platform',
       description:
-        'A governed data platform as code in your AWS accounts: four lanes, open table formats, cost estimated before every change, BI and a read-only assistant.',
+        'The full data platform product: a governed lakehouse, BI and a read-only assistant in your accounts, with orchestration and governance across every layer.',
     },
   },
   contact: {

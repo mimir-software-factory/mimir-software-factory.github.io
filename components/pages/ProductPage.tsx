@@ -74,6 +74,31 @@ export function ProductPage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
+      <Section tone="ink">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+          <div>
+            <p className="eyebrow text-accent-light">{product.promiseTitle}</p>
+            <p className="mt-4 font-display text-3xl leading-tight text-bone sm:text-4xl lg:text-5xl">
+              {product.promiseStatement}
+            </p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-bone/70">
+              {product.promiseBody}
+            </p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {product.promisePoints.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-3 border border-bone/15 bg-bone/[0.03] p-4 text-sm leading-relaxed text-bone/75"
+              >
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-light" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
       <Section tone="bone">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHeading title={product.problemTitle} intro={product.problemIntro} />
@@ -91,6 +116,27 @@ export function ProductPage({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
+      </Section>
+
+      <Section tone="mist">
+        <SectionHeading title={product.visionTitle} intro={product.visionIntro} />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {product.visionPhases.map((phase) => (
+            <article key={phase.phase} className="card flex h-full flex-col p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent-dark">
+                  {phase.phase}
+                </span>
+                <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate">
+                  {phase.badge}
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl text-ink">{phase.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate">{phase.body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-slate">{product.visionNote}</p>
       </Section>
 
       <Section tone="paper">

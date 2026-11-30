@@ -145,6 +145,14 @@ export interface ProductContent {
   pillarsTitle: string
   pillarsIntro: string
   pillars: ProductPillar[]
+  promiseTitle: string
+  promiseStatement: string
+  promiseBody: string
+  promisePoints: string[]
+  visionTitle: string
+  visionIntro: string
+  visionPhases: { phase: string; badge: string; title: string; body: string }[]
+  visionNote: string
   architectureTitle: string
   architectureIntro: string
   architectureCaption: string

@@ -52,6 +52,10 @@ test('product page renders the architecture, lanes and offers', async ({ page })
   )
   await expect(page.getByRole('heading', { name: 'Four deployment lanes' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Ways to start' })).toBeVisible()
+  await expect(page.getByText('One governed platform. Every lane. Every layer.')).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'The full version we are building' }),
+  ).toBeVisible()
   await expect(page.getByRole('img', { name: /Sources flow through ingestion/i })).toBeVisible()
   await expect(
     page.getByRole('img', { name: /Illustrative readiness profile/i }),
