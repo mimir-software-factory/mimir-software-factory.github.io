@@ -38,7 +38,7 @@ describe('organization schema', () => {
     it(`${locale}: declares regions and languages`, () => {
       expect(schema.areaServed.length).toBeGreaterThanOrEqual(3)
       expect(schema.knowsLanguage).toEqual(['en-AU', 'pt-BR', 'es-419'])
-      expect(schema.sameAs.length).toBeGreaterThanOrEqual(3)
+      expect(schema.sameAs.length).toBeGreaterThanOrEqual(2)
     })
   }
 })

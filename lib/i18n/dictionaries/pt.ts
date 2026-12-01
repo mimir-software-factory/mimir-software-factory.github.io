@@ -1645,7 +1645,7 @@ export const pt: SiteContent = {
     nextSteps: [
       'Leia como funciona a auditoria de IA e dados de duas semanas.',
       'Veja as arquiteturas de referência no laboratório.',
-      'Conecte-se com o fundador no LinkedIn.',
+      'Siga a Mímir no LinkedIn.',
     ],
   },
   notFound: {

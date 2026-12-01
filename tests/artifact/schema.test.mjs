@@ -92,7 +92,7 @@ describe('structured data', () => {
     expect(org['@id']).toBe(`${ORIGIN}/#organization`)
     expect(org.founder).toEqual({ '@id': `${ORIGIN}/#founder` })
     expect(org.hasOfferCatalog.itemListElement).toHaveLength(4)
-    expect(org.sameAs.length).toBeGreaterThanOrEqual(3)
+    expect(org.sameAs.length).toBeGreaterThanOrEqual(2)
   })
 
   it('never emits deprecated ProfessionalService or FAQPage types', () => {

@@ -316,7 +316,7 @@ The contact page includes a booking card. When `NEXT_PUBLIC_CAL_LINK` is empty,
 the card falls back to the contact form anchor, so nothing breaks.
 
 1. Create the event type in Cal.com (20 minutes is enough for a first call).
-2. Copy the public link, for example `https://cal.com/leandro-alves/intro`.
+2. Copy the public link, for example `https://cal.com/mimir-software-factory/intro`.
 3. Add it as the repository variable `NEXT_PUBLIC_CAL_LINK`.
 4. Redeploy and confirm the card opens the booking page.
 

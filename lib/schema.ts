@@ -83,7 +83,7 @@ export function organizationSchema(locale: Locale, description: string) {
       'MLOps',
       'Cloud data architecture',
     ],
-    sameAs: [socialLinks.linkedin, socialLinks.github, socialLinks.founderLinkedin],
+    sameAs: [socialLinks.linkedin, socialLinks.github],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name:
@@ -114,7 +114,7 @@ export function personSchema(locale: Locale) {
         : locale === 'es'
           ? 'Fundador y consultor principal'
           : 'Founder & principal consultant',
-    url: socialLinks.founderLinkedin,
+    url: absoluteUrl(routes.about[locale]),
     worksFor: { '@id': organizationId },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
@@ -129,7 +129,6 @@ export function personSchema(locale: Locale) {
       'LLM evaluation',
       'Agentic AI',
     ],
-    sameAs: [socialLinks.founderLinkedin, socialLinks.github],
   }
 }
 

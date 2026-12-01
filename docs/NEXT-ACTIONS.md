@@ -413,7 +413,7 @@ Remove the variable and redeploy.
 ### Cal.com booking
 
 1. Create a 20-minute event type in Cal.com.
-2. Copy the public link, for example `https://cal.com/leandro-alves/intro`.
+2. Copy the public link, for example `https://cal.com/mimir-software-factory/intro`.
 3. Set `NEXT_PUBLIC_CAL_LINK` and redeploy.
 4. Confirm the card opens the booking page. Clicks are tracked as
    `booking_click`.

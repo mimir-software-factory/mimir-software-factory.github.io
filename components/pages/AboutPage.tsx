@@ -36,7 +36,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           {content.common.startConversation}
         </ButtonLink>
         <ButtonLink
-          href={socialLinks.founderLinkedin}
+          href={socialLinks.linkedin}
           variant="secondary"
           arrow="up-right"
           external
@@ -85,7 +85,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink
-                href={socialLinks.founderLinkedin}
+                href={socialLinks.linkedin}
                 variant="secondary"
                 arrow="up-right"
                 external

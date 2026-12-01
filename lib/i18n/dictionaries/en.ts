@@ -1645,7 +1645,7 @@ export const en: SiteContent = {
     nextSteps: [
       'Read how the two-week AI & Data Audit works.',
       'Look at the reference architectures in the lab.',
-      'Connect with the founder on LinkedIn.',
+      'Follow Mímir on LinkedIn.',
     ],
   },
   notFound: {
