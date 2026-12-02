@@ -10,10 +10,12 @@ import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function MobileNav({
   locale,
-  content,
+  nav,
+  footerLocation,
 }: {
   locale: Locale
-  content: SiteContent
+  nav: SiteContent['nav']
+  footerLocation: string
 }) {
   const [open, setOpen] = useState(false)
 
@@ -27,13 +29,13 @@ export function MobileNav({
   }, [open])
 
   const labels: Record<string, string> = {
-    services: content.nav.services,
-    product: content.nav.product,
-    about: content.nav.about,
-    lab: content.nav.lab,
-    insights: content.nav.insights,
-    resources: content.nav.resources,
-    contact: content.nav.contact,
+    services: nav.services,
+    product: nav.product,
+    about: nav.about,
+    lab: nav.lab,
+    insights: nav.insights,
+    resources: nav.resources,
+    contact: nav.contact,
   }
 
   return (
@@ -43,7 +45,7 @@ export function MobileNav({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label={open ? content.nav.close : content.nav.menu}
+        aria-label={open ? nav.close : nav.menu}
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-bone/15 text-bone transition-colors hover:border-accent-light hover:text-accent-light"
       >
         {open ? (
@@ -60,7 +62,7 @@ export function MobileNav({
         }`}
       >
         <nav
-          aria-label={content.nav.primaryLabel}
+          aria-label={nav.primaryLabel}
           className="container-page flex h-full flex-col py-5"
         >
           {primaryNav
@@ -79,7 +81,7 @@ export function MobileNav({
           <div className="mt-5 flex items-center justify-between gap-4">
             <LanguageSwitcher
               locale={locale}
-              label={content.nav.language}
+              label={nav.language}
               tone="dark"
             />
             <Link
@@ -88,13 +90,13 @@ export function MobileNav({
               className="btn btn-primary"
               data-track="mobile_nav_cta"
             >
-              {content.nav.cta}
+              {nav.cta}
             </Link>
           </div>
 
           <div className="mt-auto border-t border-bone/10 pt-6 pb-2">
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-bone/65">
-              {content.footer.location}
+              {footerLocation}
             </p>
             <a
               href={`mailto:${siteEmail}`}

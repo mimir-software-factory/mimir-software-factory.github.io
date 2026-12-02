@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
-import { GitHubIcon, LinkedInIcon } from '@/components/icons/BrandIcons'
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/icons/BrandIcons'
 import { localesFor, routes } from '@/lib/i18n/routes'
 import type { Locale, SiteContent } from '@/lib/i18n/types'
 import { siteEmail, socialLinks } from '@/lib/site'
@@ -27,6 +27,7 @@ export function Footer({
 
   const companyLinks = [
     { label: content.nav.about, href: routes.about[locale] },
+    { label: content.nav.caseStudies, href: routes.caseStudies[locale] },
     { label: content.nav.lab, href: routes.lab[locale] },
     { label: content.nav.insights, href: routes.insights[locale] },
     { label: content.nav.resources, href: routes.resources[locale] },
@@ -52,6 +53,16 @@ export function Footer({
                 data-track="social_linkedin"
               >
                 <LinkedInIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={content.footer.instagram}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-bone/15 text-bone/60 transition-colors hover:border-accent-light hover:text-accent-light"
+                data-track="social_instagram"
+              >
+                <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={socialLinks.github}

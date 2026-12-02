@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Locale } from '@/lib/i18n/types'
+import { getContent } from '@/lib/i18n'
 import { routes } from '@/lib/i18n/routes'
 import { ButtonLink } from './ButtonLink'
 
@@ -49,7 +50,7 @@ export function CtaBand({
         </div>
         <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/65">
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          <span>Sydney · Brasil · América Latina</span>
+          <span>{getContent(locale).common.locations}</span>
         </div>
       </div>
     </section>

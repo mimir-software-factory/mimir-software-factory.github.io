@@ -229,6 +229,51 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Section>
       ) : null}
 
+      <Section tone="bone">
+        <div className="relative overflow-hidden border border-line bg-paper">
+          <div className="absolute inset-x-0 top-0 h-1 bg-accent" />
+          <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:p-14">
+            <div>
+              <p className="eyebrow text-accent-dark">{home.caseStudy.eyebrow}</p>
+              <h2 className="mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
+                {home.caseStudy.title}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
+                {home.caseStudy.intro}
+              </p>
+              <div className="mt-8">
+                <ButtonLink
+                  href={routes.caseStudyLender[locale]}
+                  variant="ink"
+                  arrow="right"
+                  track="home_case_study"
+                >
+                  {home.caseStudy.cta}
+                </ButtonLink>
+              </div>
+            </div>
+            <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate">
+                {home.caseStudy.stackLabel}
+              </h3>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {home.caseStudy.stack.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-line bg-bone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-slate">
+                {home.caseStudy.meta}
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section tone="ink" id="about">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>

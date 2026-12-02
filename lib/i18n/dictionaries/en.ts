@@ -1,5 +1,5 @@
 import type { SiteContent } from '../types'
-import { articleSlugs } from '../routes'
+import { articleSlugs, caseStudySlugs } from '../routes'
 
 export const en: SiteContent = {
   locale: 'en',
@@ -14,6 +14,7 @@ export const en: SiteContent = {
     about: 'About',
     lab: 'Lab',
     insights: 'Insights',
+    caseStudies: 'Case studies',
     resources: 'Resources',
     contact: 'Contact',
     cta: 'Start a conversation',
@@ -32,7 +33,7 @@ export const en: SiteContent = {
     readMore: 'Read article',
     readAll: 'Read all articles',
     backToInsights: 'Back to insights',
-    talkToFounder: 'Talk to the founder',
+    talkToFounder: 'More about us',
     viewLab: 'See the lab',
     emailUs: 'Email us',
     basedIn: 'Sydney, Australia · Brazil (remote)',
@@ -41,10 +42,11 @@ export const en: SiteContent = {
     takeaway: 'Takeaway',
     download: 'Download',
     browseResources: 'Browse resources',
+    locations: 'Sydney · Brazil · Latin America',
   },
   footer: {
     blurb:
-      'A founder-led data and AI engineering practice. We build the platforms, pipelines and models that make AI work outside the demo.',
+      'A Sydney-based data and AI engineering practice. We build the platforms, pipelines and models that make AI work outside the demo.',
     explore: 'Explore',
     services: 'Services',
     company: 'Company',
@@ -55,6 +57,7 @@ export const en: SiteContent = {
     privacy: 'Privacy policy',
     terms: 'Terms of use',
     linkedin: 'LinkedIn',
+    instagram: 'Instagram',
     github: 'GitHub',
   },
   home: {
@@ -63,7 +66,7 @@ export const en: SiteContent = {
       title: 'AI that makes it to production.',
       intro:
         'Mímir Software Factory designs and builds the data platforms, pipelines and models that turn AI pilots into reliable business systems for growing companies in Australia and Latin America.',
-      note: 'Founder-led · 9+ years · AWS, Azure & GCP',
+      note: 'Senior engineering · 9+ years · AWS, Azure & GCP',
     ticker: [
       'plan: 14 resources · estimate ok',
       'policy: 15/15 rules pass',
@@ -167,11 +170,11 @@ export const en: SiteContent = {
       ],
     },
     founder: {
-      eyebrow: 'Founder-led',
+      eyebrow: 'Who you work with',
       title: 'Senior hands, direct access.',
       quote:
         'You do not need another layer of account managers. You need someone who has built and operated the system.',
-      body: 'Mímir is led by Leandro Alves, a data and AI engineer with 9+ years designing cloud data platforms, real-time pipelines and production ML systems across finance, retail and industrial teams. You work directly with him from the first call to handover.',
+      body: 'Mímir is a senior data and AI engineering practice led by Leandro Alves, an engineer with 9+ years designing cloud data platforms, real-time pipelines and production ML systems across finance, retail and industrial teams. You work directly with the engineer building your platform, from first call to handover.',
       name: 'Leandro Alves',
       role: 'Founder & principal consultant',
       credentials: [
@@ -234,6 +237,23 @@ export const en: SiteContent = {
       title: 'Practical notes from production work.',
       intro:
         'Short, specific writing on data platforms, AI delivery and the decisions that determine whether a system survives contact with reality.',
+    },
+    caseStudy: {
+      eyebrow: 'Delivered work',
+      title: 'From four silos to one governed lakehouse.',
+      intro:
+        'Four lending systems across two countries, no data team and no shared numbers. We delivered one governed platform as code, with a read-only AI assistant on governed metrics, in the client AWS account.',
+      meta: 'Financial services · Australia and the US · AWS-native lane',
+      stackLabel: 'Stack',
+      stack: [
+        'AWS Redshift',
+        'dbt',
+        'Terraform',
+        'GitHub Actions',
+        'Semantic layer',
+        'MCP assistant',
+      ],
+      cta: 'Read the case study',
     },
     faq: {
       eyebrow: 'Questions',
@@ -739,11 +759,11 @@ export const en: SiteContent = {
     eyebrow: 'About Mímir',
     title: 'A small studio for serious data and AI work.',
     intro:
-      'Mímir Software Factory is a founder-led data and AI engineering practice based in Sydney, working with clients across Australia and Latin America.',
+      'Mímir Software Factory is a senior data and AI engineering practice based in Sydney, working with clients across Australia and Latin America.',
     storyTitle: 'Why Mímir',
     story: [
       'The name comes from Norse mythology: Mímir was the keeper of the well of wisdom. The idea is simple: good decisions start with a deep, honest understanding of the data.',
-      'We are deliberately small. You work directly with the founder, not a rotating delivery team. That means fewer handovers, faster decisions and accountability for the outcome.',
+      'We are deliberately small. You work directly with the engineer building your platform, not a rotating delivery team. That means fewer handovers, faster decisions and accountability for the outcome.',
       'Our work sits where data engineering, analytics and machine learning meet: the unglamorous foundations that determine whether an AI system survives production.',
     ],
     valuesTitle: 'What we value',
@@ -773,7 +793,7 @@ export const en: SiteContent = {
       'A documented handover, not a dependency',
       'Explicit kill criteria for every build',
     ],
-    founderTitle: 'The founder',
+    founderTitle: 'Who you work with',
     founderName: 'Leandro Alves',
     founderRole: 'Founder & principal consultant',
     founderBody:
@@ -1146,6 +1166,130 @@ export const en: SiteContent = {
     note: 'These are generic templates, not client deliverables. Adapt them to your context and keep the decisions written down.',
     ctaTitle: 'Want help applying them?',
     ctaBody: 'A short call is enough to tell which template fits your situation.',
+  },
+  caseStudies: {
+    eyebrow: 'Case studies',
+    title: 'Delivered work, described honestly.',
+    intro:
+      'Anonymised notes from real engagements: the situation, the intervention, the evidence and what changed. Client names are withheld by agreement.',
+    note: 'Numbers cited in each note are counts of delivered artefacts, not client business results.',
+    readCaseStudy: 'Read the case study',
+    backLabel: 'Back to case studies',
+    factLabels: {
+      client: 'Client',
+      industry: 'Industry',
+      region: 'Region',
+      scope: 'Scope',
+      platform: 'Platform',
+    },
+    items: [
+      {
+        slug: caseStudySlugs.lender.en,
+        title: 'From four siloed systems to one governed lakehouse',
+        excerpt:
+          'A financial services company with no data team replaced manual reporting with a governed lakehouse as code, and added a read-only AI assistant on governed metrics.',
+        date: '2026-12-02',
+        readingTime: '8 min read',
+        category: 'Case study',
+        clientLine: 'Australian financial services company · confidential',
+        industry: 'Financial services',
+        region: 'Australia and the United States',
+        scope: 'Warehouse, semantic layer and read-only assistant',
+        platform: 'data-foundation · AWS-native lane',
+        intro:
+          'The client lends working capital to small and medium businesses across multiple products and two countries. It had no data team, its information lived in four operational systems, and no two products agreed on a balance. We delivered the complete platform with data-foundation, our governed data platform as code, in the client AWS account, and opened it with a read-only AI assistant on governed metrics.',
+        sections: [
+          {
+            heading: 'The situation: four systems, no shared numbers',
+            paragraphs: [
+              'The client provides working-capital and lending products to small and medium businesses in Australia and the United States. Operational data lived in four separate systems: a cloud lending platform, two regional lending databases, one per country, and a product catalogue. Each system had its own account structures, its own status codes and its own idea of what a balance means.',
+              'There was no data team. Reporting meant manual extracts, spreadsheet consolidation and long arguments about whose number was right. Every new product added another silo, and leadership had no single view of exposure across the portfolio.',
+            ],
+            bullets: [
+              'Four operational systems across two countries, none of them reconciled',
+              'Manual, spreadsheet-based reporting with no shared metric definitions',
+              'No data team and no platform for one to stand on',
+            ],
+          },
+          {
+            heading: 'The intervention: one governed lakehouse, as code',
+            paragraphs: [
+              'We delivered the platform with data-foundation, our governed data platform as code, in the client AWS account. The repository, the infrastructure state and the data belong to the client, and every layer is described in code and deployed by the pipeline.',
+              'The stamped repository carries the three integrated layers we deliver for every platform: infrastructure as code in Terraform across development, UAT and production; a complete dbt project from raw to curated models; and CI/CD pipelines that build, test and deploy both together.',
+            ],
+            bullets: [
+              'More than 130 raw source tables consolidated from four systems',
+              'Close to 250 dbt models across raw, conformed and curated layers',
+              'Over 1,000 data tests enforced on every build in CI',
+              'A curated star schema of 7 dimension families and 9 fact families',
+            ],
+          },
+          {
+            heading: 'One definition per metric',
+            paragraphs: [
+              'The curated layer gives every metric one definition. Balances are modelled as daily snapshots and handled as semi-additive measures, so totalling a balance over time does not inflate the numbers. Repayments, write-offs, fees and interest are unified across products, with sign conventions standardised once, in the model layer.',
+              'Reconciliation is part of the build, not a report written later. A dedicated audit layer re-computes ledger running sums and compares them with the daily balance snapshots. When recorded cash movements disagreed with balance changes, the audit layer surfaced the gap, and the investigation traced it to a modelling defect and a definition mismatch between products. Both were fixed in the curated layer, with tests that keep them fixed.',
+              'The result is a warehouse where the numbers are defensible because the pipeline proves them on every run.',
+            ],
+          },
+          {
+            heading: 'An assistant that cannot break anything',
+            paragraphs: [
+              'The same curated models feed a governed semantic layer: business metrics defined once, with dimensions and measures that the data team controls. A read-only assistant exposes those metrics through the Model Context Protocol, so tools like Claude answer questions in plain language against the governed definitions.',
+              'The assistant has no path to raw data. It queries through the semantic layer, it never writes SQL, and behind it the warehouse connection runs as a read-only database user with an application-level guard that rejects any statement that tries to change data. Access is token-gated on an internal network, and every query is logged.',
+            ],
+            bullets: [
+              'Answers compiled from governed metrics, not free-form SQL',
+              'Read-only at the database layer and the application layer',
+              'Every query logged, every metric versioned in code',
+              'Adding a metric is a code change, reviewed like any other',
+            ],
+          },
+          {
+            heading: 'How the delivery ran',
+            paragraphs: [
+              'The engagement followed the sequence we run for every platform: a readiness assessment and target architecture first, then the raw and conformed layers, then the curated star schema with reconciliation sign-off, and only then the assistant, evaluated against agreed questions before release.',
+              'Everything is versioned and reproducible. Terraform describes the AWS environments. GitHub Actions builds the images, runs the transformations as on-demand tasks and fails the pipeline when tests, lint or policy checks fail. The pipeline, not a person with a laptop, deploys every change.',
+              'The client team owns the result: the code, the infrastructure state, the tests and the definitions. Keeping the platform healthy does not depend on us.',
+            ],
+          },
+          {
+            heading: 'What changed',
+            paragraphs: [
+              'The spreadsheet cycle is gone. Questions that used to start with an export now start at the warehouse or, increasingly, with a plain-language question to the assistant.',
+            ],
+            bullets: [
+              'Four siloed systems across two countries consolidated into one governed warehouse',
+              'Manual reporting replaced by tested pipelines with a running reconciliation audit',
+              'Balances, cash movements and write-offs defined once and reconciled by construction',
+              'Business questions answered in plain language from governed metrics, read-only',
+              'The client owns the code, the state and the definitions; expansion is a unit of work, not a rebuild',
+            ],
+          },
+        ],
+        stack: [
+          'AWS Redshift',
+          'dbt',
+          'Terraform',
+          'GitHub Actions',
+          'Semantic layer',
+          'MCP assistant',
+          'Claude',
+        ],
+        architectureTitle: 'The architecture that landed',
+        architectureIntro:
+          'Four source systems, one governed path, entirely in the client AWS account. Ingestion lands daily snapshots in a raw zone, dbt models conform and curate them, and the semantic layer serves BI and the assistant.',
+        architectureCaption:
+          'Sources to raw to conformed to curated metrics, serving BI and a read-only assistant',
+        takeaway:
+          'A data platform is not a product you install. It is a set of decisions, made in code, that keep answering the next product, the next market and the next question.',
+        confidentiality:
+          'This note describes a real engagement delivered by Mímir. The client name, its systems and commercial figures are withheld by agreement. The counts above describe the delivered artefacts, not client business results.',
+      },
+    ],
+    ctaTitle: 'Want a platform like this?',
+    ctaBody:
+      'A 20-minute conversation is enough to map your sources, systems and the first domain worth governing.',
   },
   product: {
     eyebrow: 'Product · data-foundation',
@@ -1816,7 +1960,7 @@ export const en: SiteContent = {
     home: {
       title: 'Mímir Software Factory: Data & AI engineering',
       description:
-        'A founder-led data and AI engineering practice in Sydney, working across Australia and Latin America. Data platforms, analytics and production ML.',
+        'A senior data and AI engineering practice in Sydney, working across Australia and Latin America. Data platforms, analytics and production ML.',
     },
     services: {
       title: 'Data & AI consulting services',
@@ -1846,7 +1990,7 @@ export const en: SiteContent = {
     about: {
       title: 'About Mímir',
       description:
-        'A founder-led data and AI engineering practice based in Sydney, working with clients across Australia and Latin America.',
+        'A deliberately small engineering practice based in Sydney, working with clients across Australia and Latin America.',
     },
     lab: {
       title: 'Lab & reference architectures',
@@ -1862,6 +2006,11 @@ export const en: SiteContent = {
       title: 'Free templates and checklists',
       description:
         'Download the checklists and templates we use on data platform, AI audit and LLM evaluation engagements.',
+    },
+    caseStudies: {
+      title: 'Case studies: delivered data platforms',
+      description:
+        'Anonymised notes from real data platform and AI engagements: the situation, the intervention, the evidence and what changed.',
     },
     contact: {
       title: 'Contact Mímir',

@@ -1,5 +1,5 @@
 import type { SiteContent } from '../types'
-import { articleSlugs } from '../routes'
+import { articleSlugs, caseStudySlugs } from '../routes'
 
 export const pt: SiteContent = {
   locale: 'pt',
@@ -14,6 +14,7 @@ export const pt: SiteContent = {
     about: 'Sobre',
     lab: 'Laboratório',
     insights: 'Artigos',
+    caseStudies: 'Estudos de caso',
     resources: 'Recursos',
     contact: 'Contato',
     cta: 'Iniciar conversa',
@@ -32,7 +33,7 @@ export const pt: SiteContent = {
     readMore: 'Ler artigo',
     readAll: 'Ler todos os artigos',
     backToInsights: 'Voltar para artigos',
-    talkToFounder: 'Falar com o fundador',
+    talkToFounder: 'Mais sobre nós',
     viewLab: 'Ver o laboratório',
     emailUs: 'Enviar e-mail',
     basedIn: 'Sydney, Austrália · Brasil (remoto)',
@@ -41,10 +42,11 @@ export const pt: SiteContent = {
     takeaway: 'Conclusão',
     download: 'Baixar',
     browseResources: 'Ver recursos',
+    locations: 'Sydney · Brasil · América Latina',
   },
   footer: {
     blurb:
-      'Uma consultoria de engenharia de dados e IA liderada pelo fundador. Construímos as plataformas, pipelines e modelos que fazem a IA funcionar fora do demo.',
+      'Uma consultoria de engenharia de dados e IA com base em Sydney. Construímos as plataformas, pipelines e modelos que fazem a IA funcionar fora do demo.',
     explore: 'Explorar',
     services: 'Serviços',
     company: 'Empresa',
@@ -55,6 +57,7 @@ export const pt: SiteContent = {
     privacy: 'Política de privacidade',
     terms: 'Termos de uso',
     linkedin: 'LinkedIn',
+    instagram: 'Instagram',
     github: 'GitHub',
   },
   home: {
@@ -63,7 +66,7 @@ export const pt: SiteContent = {
       title: 'IA que chega à produção.',
       intro:
         'A Mímir Software Factory projeta e constrói plataformas de dados, pipelines e modelos que transformam pilotos de IA em sistemas confiáveis para empresas em crescimento na Austrália e na América Latina.',
-      note: 'Liderado pelo fundador · 9+ anos · AWS, Azure e GCP',
+      note: 'Engenharia sênior · 9+ anos · AWS, Azure e GCP',
     ticker: [
       'plan: 14 recursos · estimativa ok',
       'política: 15/15 regras ok',
@@ -167,11 +170,11 @@ export const pt: SiteContent = {
       ],
     },
     founder: {
-      eyebrow: 'Liderado pelo fundador',
+      eyebrow: 'Com quem você trabalha',
       title: 'Profissionais sênior, acesso direto.',
       quote:
         'Você não precisa de mais uma camada de gerentes de conta. Precisa de alguém que já construiu e operou o sistema.',
-      body: 'A Mímir é liderada por Leandro Alves, engenheiro de dados e IA com mais de 9 anos projetando plataformas de dados em nuvem, pipelines em tempo real e sistemas de ML em produção nas áreas financeira, varejo e industrial. Você trabalha diretamente com ele, da primeira conversa à transição.',
+      body: 'A Mímir é uma consultoria sênior de engenharia de dados e IA liderada por Leandro Alves, engenheiro com mais de 9 anos projetando plataformas de dados em nuvem, pipelines em tempo real e sistemas de ML em produção nas áreas financeira, varejo e industrial. Você trabalha diretamente com o engenheiro que constrói sua plataforma, da primeira conversa à transição.',
       name: 'Leandro Alves',
       role: 'Fundador e consultor principal',
       credentials: [
@@ -234,6 +237,23 @@ export const pt: SiteContent = {
       title: 'Notas práticas de trabalho em produção.',
       intro:
         'Textos curtos e específicos sobre plataformas de dados, entrega de IA e as decisões que determinam se um sistema sobrevive ao contato com a realidade.',
+    },
+    caseStudy: {
+      eyebrow: 'Trabalho entregue',
+      title: 'De quatro silos a um lakehouse governado.',
+      intro:
+        'Quatro sistemas de crédito em dois países, sem time de dados e sem números compartilhados. Entregamos uma plataforma governada como código, com um assistente de IA somente leitura sobre métricas governadas, na conta AWS do cliente.',
+      meta: 'Serviços financeiros · Austrália e EUA · lane AWS-nativa',
+      stackLabel: 'Stack',
+      stack: [
+        'AWS Redshift',
+        'dbt',
+        'Terraform',
+        'GitHub Actions',
+        'Camada semântica',
+        'Assistente MCP',
+      ],
+      cta: 'Ler o estudo de caso',
     },
     faq: {
       eyebrow: 'Perguntas',
@@ -739,11 +759,11 @@ export const pt: SiteContent = {
     eyebrow: 'Sobre a Mímir',
     title: 'Um estúdio pequeno para trabalho sério de dados e IA.',
     intro:
-      'A Mímir Software Factory é uma consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e clientes na Austrália e na América Latina.',
+      'A Mímir Software Factory é uma consultoria sênior de engenharia de dados e IA com base em Sydney e clientes na Austrália e na América Latina.',
     storyTitle: 'Por que Mímir',
     story: [
       'O nome vem da mitologia nórdica: Mímir era o guardião do poço da sabedoria. A ideia é simples: boas decisões começam com uma compreensão profunda e honesta dos dados.',
-      'Somos deliberadamente pequenos. Você trabalha diretamente com o fundador, não com um time de entrega rotativo. Isso significa menos transições, decisões mais rápidas e responsabilidade pelo resultado.',
+      'Somos deliberadamente pequenos. Você trabalha diretamente com o engenheiro que constrói sua plataforma, não com um time de entrega rotativo. Isso significa menos transições, decisões mais rápidas e responsabilidade pelo resultado.',
       'Nosso trabalho fica onde engenharia de dados, analytics e machine learning se encontram: as fundações pouco glamourosas que determinam se um sistema de IA sobrevive à produção.',
     ],
     valuesTitle: 'O que valorizamos',
@@ -773,7 +793,7 @@ export const pt: SiteContent = {
       'Uma transição documentada, não uma dependência',
       'Critérios explícitos de interrupção em cada construção',
     ],
-    founderTitle: 'O fundador',
+    founderTitle: 'Com quem você trabalha',
     founderName: 'Leandro Alves',
     founderRole: 'Fundador e consultor principal',
     founderBody:
@@ -1146,6 +1166,130 @@ export const pt: SiteContent = {
     note: 'Estes são modelos genéricos, não entregáveis de cliente. Adapte ao seu contexto e mantenha as decisões registradas.',
     ctaTitle: 'Quer ajuda para aplicar?',
     ctaBody: 'Uma conversa curta basta para dizer qual modelo se encaixa na sua situação.',
+  },
+  caseStudies: {
+    eyebrow: 'Estudos de caso',
+    title: 'Trabalho entregue, descrito com honestidade.',
+    intro:
+      'Notas anonimizadas de projetos reais: a situação, a intervenção, as evidências e o que mudou. Os nomes dos clientes são preservados por acordo.',
+    note: 'Os números citados em cada nota são contagens de artefatos entregues, não resultados de negócio dos clientes.',
+    readCaseStudy: 'Ler o estudo de caso',
+    backLabel: 'Voltar para estudos de caso',
+    factLabels: {
+      client: 'Cliente',
+      industry: 'Setor',
+      region: 'Região',
+      scope: 'Escopo',
+      platform: 'Plataforma',
+    },
+    items: [
+      {
+        slug: caseStudySlugs.lender.pt,
+        title: 'De quatro sistemas em silos a um lakehouse governado',
+        excerpt:
+          'Uma empresa de serviços financeiros sem time de dados trocou relatórios manuais por um lakehouse governado como código e um assistente de IA somente leitura.',
+        date: '2026-12-02',
+        readingTime: 'Leitura de 8 min',
+        category: 'Estudo de caso',
+        clientLine: 'Empresa australiana de serviços financeiros · confidencial',
+        industry: 'Serviços financeiros',
+        region: 'Austrália e Estados Unidos',
+        scope: 'Warehouse, camada semântica e assistente somente leitura',
+        platform: 'data-foundation · lane AWS-nativa',
+        intro:
+          'O cliente oferece crédito de capital de giro para pequenas e médias empresas, em múltiplos produtos e dois países. Não havia time de dados, a informação vivia em quatro sistemas operacionais e nenhum produto concordava com o saldo. Entregamos a plataforma completa com data-foundation, nossa plataforma de dados governada como código, na conta AWS do cliente, e a abrimos com um assistente de IA somente leitura sobre métricas governadas.',
+        sections: [
+          {
+            heading: 'A situação: quatro sistemas, nenhum número compartilhado',
+            paragraphs: [
+              'O cliente oferece produtos de crédito e capital de giro para pequenas e médias empresas na Austrália e nos Estados Unidos. Os dados operacionais viviam em quatro sistemas distintos: uma plataforma de crédito em nuvem, dois bancos de dados regionais de crédito, um por país, e um catálogo de produtos. Cada sistema tinha suas próprias estruturas de contas, seus próprios códigos de status e sua própria ideia do que é um saldo.',
+              'Não havia time de dados. Relatórios significavam extrações manuais, consolidação em planilhas e longas discussões sobre qual número estava certo. Cada produto novo criava outro silo, e a liderança não tinha uma visão única da exposição do portfólio.',
+            ],
+            bullets: [
+              'Quatro sistemas operacionais em dois países, sem reconciliação',
+              'Relatórios manuais em planilhas, sem definições compartilhadas de métricas',
+              'Sem time de dados e sem uma plataforma para sustentar um',
+            ],
+          },
+          {
+            heading: 'A intervenção: um lakehouse governado, como código',
+            paragraphs: [
+              'Entregamos a plataforma com data-foundation, nossa plataforma de dados governada como código, na conta AWS do cliente. O repositório, o estado da infraestrutura e os dados pertencem ao cliente, e cada camada é descrita em código e implantada pelo pipeline.',
+              'O repositório carimbado traz as três camadas integradas que entregamos em toda plataforma: infraestrutura como código em Terraform entre dev, UAT e produção; um projeto dbt completo, do bruto ao curado; e pipelines de CI/CD que constroem, testam e implantam ambos juntos.',
+            ],
+            bullets: [
+              'Mais de 130 tabelas brutas de origem consolidadas de quatro sistemas',
+              'Perto de 250 modelos dbt entre as camadas bruta, conformada e curada',
+              'Mais de 1.000 testes de dados executados a cada build no CI',
+              'Um star schema curado com 7 famílias de dimensões e 9 famílias de fatos',
+            ],
+          },
+          {
+            heading: 'Uma definição por métrica',
+            paragraphs: [
+              'A camada curada dá a cada métrica uma única definição. Saldos são modelados como snapshots diários e tratados como medidas semi-aditivas, então somar um saldo ao longo do tempo não infla os números. Amortizações, baixas, tarifas e juros são unificados entre produtos, com convenções de sinal padronizadas uma vez, na camada de modelos.',
+              'A reconciliação faz parte do build, não de um relatório escrito depois. Uma camada de auditoria dedicada recalcula somas acumuladas do razão e as compara com os snapshots diários de saldo. Quando movimentos de caixa registrados divergiram das variações de saldo, a auditoria revelou a diferença, e a investigação rastreou um defeito de modelagem e uma divergência de definição entre produtos. Ambos foram corrigidos na camada curada, com testes que mantêm a correção.',
+              'O resultado é um warehouse em que os números são defensáveis porque o pipeline os comprova a cada execução.',
+            ],
+          },
+          {
+            heading: 'Um assistente que não pode quebrar nada',
+            paragraphs: [
+              'Os mesmos modelos curados alimentam uma camada semântica governada: métricas de negócio definidas uma única vez, com dimensões e medidas que o time de dados controla. Um assistente somente leitura expõe essas métricas pelo Model Context Protocol, então ferramentas como o Claude respondem perguntas em linguagem natural sobre as definições governadas.',
+              'O assistente não tem caminho para os dados brutos. Ele consulta pela camada semântica, nunca escreve SQL, e por trás a conexão roda como um usuário somente leitura do banco, com uma guarda em nível de aplicação que rejeita qualquer comando que tente alterar dados. O acesso exige token em uma rede interna, e cada consulta é registrada.',
+            ],
+            bullets: [
+              'Respostas compiladas de métricas governadas, não SQL livre',
+              'Somente leitura na camada do banco e na camada da aplicação',
+              'Cada consulta registrada, cada métrica versionada em código',
+              'Adicionar uma métrica é uma mudança de código, revisada como qualquer outra',
+            ],
+          },
+          {
+            heading: 'Como a entrega correu',
+            paragraphs: [
+              'O projeto seguiu a sequência que executamos em toda plataforma: primeiro uma avaliação de prontidão e a arquitetura-alvo, depois as camadas bruta e conformada, então o star schema curado com validação de reconciliação, e só então o assistente, avaliado contra perguntas acordadas antes do release.',
+              'Tudo é versionado e reproduzível. O Terraform descreve os ambientes AWS. O GitHub Actions constrói as imagens, executa as transformações como tarefas sob demanda e falha o pipeline quando testes, lint ou checagens de política falham. O pipeline, não uma pessoa com um notebook, implanta cada mudança.',
+              'O time do cliente é dono do resultado: o código, o estado da infraestrutura, os testes e as definições. Manter a plataforma saudável não depende de nós.',
+            ],
+          },
+          {
+            heading: 'O que mudou',
+            paragraphs: [
+              'O ciclo de planilhas acabou. Perguntas que começavam com uma exportação agora começam no warehouse ou, cada vez mais, com uma pergunta em linguagem natural ao assistente.',
+            ],
+            bullets: [
+              'Quatro sistemas em silos em dois países consolidados em um warehouse governado',
+              'Relatórios manuais substituídos por pipelines testados com auditoria de reconciliação contínua',
+              'Saldos, movimentos de caixa e baixas definidos uma vez e reconciliados por construção',
+              'Perguntas de negócio respondidas em linguagem natural a partir de métricas governadas, somente leitura',
+              'O cliente é dono do código, do estado e das definições; expandir é uma unidade de trabalho, não uma reconstrução',
+            ],
+          },
+        ],
+        stack: [
+          'AWS Redshift',
+          'dbt',
+          'Terraform',
+          'GitHub Actions',
+          'Camada semântica',
+          'Assistente MCP',
+          'Claude',
+        ],
+        architectureTitle: 'A arquitetura que ficou pronta',
+        architectureIntro:
+          'Quatro sistemas de origem, um caminho governado, inteiramente na conta AWS do cliente. A ingestão traz snapshots diários para uma zona bruta, os modelos dbt conformam e curam os dados, e a camada semântica serve BI e o assistente.',
+        architectureCaption:
+          'Origem, bruto, conformado, métricas curadas, servindo BI e um assistente somente leitura',
+        takeaway:
+          'Uma plataforma de dados não é um produto que se instala. É um conjunto de decisões, escritas em código, que continua respondendo ao próximo produto, ao próximo mercado e à próxima pergunta.',
+        confidentiality:
+          'Esta nota descreve um projeto real entregue pela Mímir. O nome do cliente, seus sistemas e valores comerciais são preservados por acordo. As contagens acima descrevem os artefatos entregues, não resultados de negócio do cliente.',
+      },
+    ],
+    ctaTitle: 'Quer uma plataforma assim?',
+    ctaBody:
+      'Uma conversa de 20 minutos basta para mapear suas fontes, sistemas e o primeiro domínio que vale a pena governar.',
   },
   product: {
     eyebrow: 'Produto · data-foundation',
@@ -1816,7 +1960,7 @@ export const pt: SiteContent = {
     home: {
       title: 'Mímir Software Factory: Engenharia de dados e IA',
       description:
-        'Consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e atuação na Austrália e América Latina. Plataformas de dados, analytics e ML em produção.',
+        'Consultoria sênior de engenharia de dados e IA em Sydney, com atuação na Austrália e América Latina. Plataformas de dados, analytics e ML em produção.',
     },
     services: {
       title: 'Serviços de consultoria em dados e IA',
@@ -1846,7 +1990,7 @@ export const pt: SiteContent = {
     about: {
       title: 'Sobre a Mímir',
       description:
-        'Consultoria de engenharia de dados e IA liderada pelo fundador, com base em Sydney e clientes na Austrália e América Latina.',
+        'Uma consultoria deliberadamente pequena, com base em Sydney e clientes na Austrália e América Latina.',
     },
     lab: {
       title: 'Laboratório e arquiteturas de referência',
@@ -1862,6 +2006,11 @@ export const pt: SiteContent = {
       title: 'Modelos e checklists gratuitos',
       description:
         'Baixe as checklists e os modelos que usamos em projetos de plataforma de dados, auditoria de IA e avaliação de LLMs.',
+    },
+    caseStudies: {
+      title: 'Estudos de caso: plataformas entregues',
+      description:
+        'Notas anonimizadas de projetos reais de plataformas de dados e IA: a situação, a intervenção, as evidências e o que mudou.',
     },
     contact: {
       title: 'Contato Mímir',

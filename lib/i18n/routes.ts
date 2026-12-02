@@ -19,6 +19,14 @@ export const articleSlugs = {
   },
 } as const
 
+export const caseStudySlugs = {
+  lender: {
+    en: 'from-siloed-systems-to-governed-lakehouse',
+    pt: 'de-sistemas-em-silos-ao-lakehouse-governado',
+    es: 'de-sistemas-en-silos-al-lakehouse-gobernado',
+  },
+} as const
+
 export const routes: Record<RouteKey, Record<Locale, string>> = {
   home: { en: '/', pt: '/pt/', es: '/es/' },
   services: { en: '/services/', pt: '/pt/servicos/', es: '/es/servicios/' },
@@ -78,6 +86,16 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
     pt: `/pt/artigos/${articleSlugs.contracts.pt}/`,
     es: `/es/articulos/${articleSlugs.contracts.es}/`,
   },
+  caseStudies: {
+    en: '/case-studies/',
+    pt: '/pt/estudos-de-caso/',
+    es: '/es/casos-de-estudio/',
+  },
+  caseStudyLender: {
+    en: `/case-studies/${caseStudySlugs.lender.en}/`,
+    pt: `/pt/estudos-de-caso/${caseStudySlugs.lender.pt}/`,
+    es: `/es/casos-de-estudio/${caseStudySlugs.lender.es}/`,
+  },
 }
 
 export const primaryNav: RouteKey[] = [
@@ -90,9 +108,9 @@ export const primaryNav: RouteKey[] = [
 ]
 
 /**
- * Locales that currently have content for a route. The product page ships in
- * English first; this keeps alternates, the sitemap and the language switcher
- * from pointing at pages that do not exist yet.
+ * Locales that currently have content for a route. The product and case-study
+ * pages ship in all three locales; this hook remains the mechanism for routes
+ * that start English-first.
  */
 export const productLocales: Locale[] = [...locales]
 

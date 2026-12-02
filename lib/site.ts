@@ -22,6 +22,7 @@ export const bingSiteVerification =
 
 export const socialLinks = {
   linkedin: 'https://www.linkedin.com/company/mimir-software-factory/',
+  instagram: 'https://www.instagram.com/mimirtechfactory/',
   github: 'https://github.com/mimir-software-factory',
 } as const
 

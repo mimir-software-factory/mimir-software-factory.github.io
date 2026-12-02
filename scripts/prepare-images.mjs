@@ -197,6 +197,7 @@ await fs.copyFile(path.join(ogDir, 'en.png'), path.join(ogDir, 'default.png'))
 
 // Per-article social cards, so shared links match the topic.
 await fs.mkdir(path.join(ogDir, 'articles'), { recursive: true })
+await fs.mkdir(path.join(ogDir, 'case-studies'), { recursive: true })
 
 const articleCards = [
   {
@@ -303,6 +304,27 @@ const articleCards = [
     line1: 'Una plataforma de datos',
     line2: 'gobernada como código.',
     sub: 'data-foundation by Mímir Software Factory.',
+  },
+  {
+    file: 'case-studies/lender-en.png',
+    eyebrow: 'CASE STUDY · DATA-FOUNDATION',
+    line1: 'From four silos to',
+    line2: 'one governed lakehouse.',
+    sub: 'A governed platform as code, delivered in the client AWS account.',
+  },
+  {
+    file: 'case-studies/lender-pt.png',
+    eyebrow: 'ESTUDO DE CASO · DATA-FOUNDATION',
+    line1: 'De quatro silos a um',
+    line2: 'lakehouse governado.',
+    sub: 'Uma plataforma governada como código, na conta AWS do cliente.',
+  },
+  {
+    file: 'case-studies/lender-es.png',
+    eyebrow: 'CASO DE ESTUDIO · DATA-FOUNDATION',
+    line1: 'De cuatro silos a un',
+    line2: 'lakehouse gobernado.',
+    sub: 'Una plataforma gobernada como código, en la cuenta AWS del cliente.',
   },
 ]
 

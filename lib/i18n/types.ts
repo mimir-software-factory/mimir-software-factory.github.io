@@ -19,6 +19,8 @@ export type RouteKey =
   | 'articlePilots'
   | 'articleLakehouse'
   | 'articleContracts'
+  | 'caseStudies'
+  | 'caseStudyLender'
 
 export interface LocaleConfig {
   label: string
@@ -89,6 +91,47 @@ export interface ArticleContent {
   intro: string
   sections: ArticleSection[]
   takeaway: string
+}
+
+export interface CaseStudyContent {
+  slug: string
+  title: string
+  excerpt: string
+  date: string
+  readingTime: string
+  category: string
+  clientLine: string
+  industry: string
+  region: string
+  scope: string
+  platform: string
+  intro: string
+  sections: ArticleSection[]
+  stack: string[]
+  architectureTitle: string
+  architectureIntro: string
+  architectureCaption: string
+  takeaway: string
+  confidentiality: string
+}
+
+export interface CaseStudiesContent {
+  eyebrow: string
+  title: string
+  intro: string
+  note: string
+  readCaseStudy: string
+  backLabel: string
+  factLabels: {
+    client: string
+    industry: string
+    region: string
+    scope: string
+    platform: string
+  }
+  items: CaseStudyContent[]
+  ctaTitle: string
+  ctaBody: string
 }
 
 export interface LegalSection {
@@ -212,6 +255,7 @@ export interface SiteContent {
     about: string
     lab: string
     insights: string
+    caseStudies: string
     resources: string
     contact: string
     cta: string
@@ -239,6 +283,7 @@ export interface SiteContent {
     takeaway: string
     download: string
     browseResources: string
+    locations: string
   }
   footer: {
     blurb: string
@@ -252,6 +297,7 @@ export interface SiteContent {
     privacy: string
     terms: string
     linkedin: string
+    instagram: string
     github: string
   }
   home: {
@@ -318,6 +364,15 @@ export interface SiteContent {
       eyebrow: string
       title: string
       intro: string
+    }
+    caseStudy: {
+      eyebrow: string
+      title: string
+      intro: string
+      meta: string
+      stackLabel: string
+      stack: string[]
+      cta: string
     }
     faq: {
       eyebrow: string
@@ -410,6 +465,7 @@ export interface SiteContent {
     ctaTitle: string
     ctaBody: string
   }
+  caseStudies: CaseStudiesContent
   product?: ProductContent
   contact: {
     eyebrow: string
@@ -471,6 +527,7 @@ export interface SiteContent {
     lab: SeoEntry
     insights: SeoEntry
     resources: SeoEntry
+    caseStudies: SeoEntry
     product?: SeoEntry
     contact: SeoEntry
     privacy: SeoEntry

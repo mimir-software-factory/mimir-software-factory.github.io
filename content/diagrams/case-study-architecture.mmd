@@ -1,0 +1,39 @@
+%% title: Delivered governed lakehouse
+%% description: Four lending sources land daily snapshots in a raw zone, dbt models conform and curate them on Redshift, and a governed semantic layer serves BI and a read-only assistant.
+flowchart LR
+  subgraph sources[Four source systems]
+    direction TB
+    lms@{ icon: "mdi:cloud", form: "square", label: "Lending platform", pos: "b", h: 48 }
+    dbau@{ icon: "logos:aws-rds", form: "square", label: "Lending DB AU", pos: "b", h: 48 }
+    dbus@{ icon: "logos:aws-rds", form: "square", label: "Lending DB US", pos: "b", h: 48 }
+    cat@{ icon: "mdi:table-large", form: "square", label: "Product catalogue", pos: "b", h: 48 }
+  end
+  subgraph lake[Client AWS account]
+    direction TB
+    raw@{ icon: "logos:aws-redshift", form: "square", label: "Raw snapshots", pos: "b", h: 48 }
+    silver@{ icon: "logos:dbt", form: "square", label: "Conformed models", pos: "b", h: 48 }
+    gold@{ icon: "mdi:chart-line", form: "square", label: "Curated star schema", pos: "b", h: 48 }
+    metrics@{ icon: "mdi:check-decagram", form: "square", label: "Governed metrics and tests", pos: "b", h: 48 }
+  end
+  subgraph serve[Serving]
+    direction TB
+    bi@{ icon: "logos:aws-quicksight", form: "square", label: "BI", pos: "b", h: 48 }
+    assistant@{ icon: "mdi:robot", form: "square", label: "Read-only assistant", pos: "b", h: 48 }
+  end
+  subgraph ops[As code]
+    direction TB
+    iac@{ icon: "logos:terraform", form: "square", label: "Infrastructure as code", pos: "b", h: 48 }
+    ci@{ icon: "lucide:git-branch", form: "square", label: "CI quality gates", pos: "b", h: 48 }
+  end
+  lms --> raw
+  dbau --> raw
+  dbus --> raw
+  cat --> raw
+  raw --> silver
+  silver --> gold
+  gold --> metrics
+  metrics --> bi
+  metrics --> assistant
+  iac -.-> raw
+  ci -.-> silver
+  ci -.-> gold

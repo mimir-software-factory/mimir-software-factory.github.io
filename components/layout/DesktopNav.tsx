@@ -7,22 +7,22 @@ import type { Locale, SiteContent } from '@/lib/i18n/types'
 
 export function DesktopNav({
   locale,
-  content,
+  nav,
 }: {
   locale: Locale
-  content: SiteContent
+  nav: SiteContent['nav']
 }) {
   const pathname = usePathname() || '/'
   const activeKey = routeKeyForPath(pathname)
 
   const labels: Record<string, string> = {
-    services: content.nav.services,
-    product: content.nav.product,
-    about: content.nav.about,
-    lab: content.nav.lab,
-    insights: content.nav.insights,
-    resources: content.nav.resources,
-    contact: content.nav.contact,
+    services: nav.services,
+    product: nav.product,
+    about: nav.about,
+    lab: nav.lab,
+    insights: nav.insights,
+    resources: nav.resources,
+    contact: nav.contact,
   }
 
   const isActive = (key: string) =>
@@ -34,7 +34,7 @@ export function DesktopNav({
 
   return (
     <nav
-      aria-label={content.nav.primaryLabel}
+      aria-label={nav.primaryLabel}
       className="hidden items-center gap-7 xl:flex"
     >
       {primaryNav

@@ -17,6 +17,8 @@ const indexableRoutes: { key: RouteKey; priority: number; changeFrequency: Metad
   { key: 'lab', priority: 0.7, changeFrequency: 'monthly' },
   { key: 'insights', priority: 0.8, changeFrequency: 'weekly' },
   { key: 'resources', priority: 0.7, changeFrequency: 'monthly' },
+  { key: 'caseStudies', priority: 0.8, changeFrequency: 'monthly' },
+  { key: 'caseStudyLender', priority: 0.8, changeFrequency: 'yearly' },
   { key: 'articlePilots', priority: 0.7, changeFrequency: 'yearly' },
   { key: 'articleLakehouse', priority: 0.7, changeFrequency: 'yearly' },
   { key: 'articleContracts', priority: 0.7, changeFrequency: 'yearly' },

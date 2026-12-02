@@ -15,16 +15,22 @@ const routes = [
   '/resources/',
   '/contact/',
   '/products/data-foundation/',
+  '/case-studies/',
+  '/case-studies/from-siloed-systems-to-governed-lakehouse/',
   '/pt/',
   '/pt/servicos/',
   '/pt/recursos/',
   '/pt/produtos/data-foundation/',
   '/pt/contato/',
+  '/pt/estudos-de-caso/',
+  '/pt/estudos-de-caso/de-sistemas-em-silos-ao-lakehouse-governado/',
   '/es/',
   '/es/servicios/',
   '/es/recursos/',
   '/es/productos/data-foundation/',
   '/es/contacto/',
+  '/es/casos-de-estudio/',
+  '/es/casos-de-estudio/de-sistemas-en-silos-al-lakehouse-gobernado/',
 ]
 
 for (const route of routes) {

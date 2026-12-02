@@ -1,10 +1,18 @@
 {
+  "case-study-architecture": {
+    "slug": "case-study-architecture",
+    "title": "Delivered governed lakehouse",
+    "description": "Four lending sources land daily snapshots in a raw zone, dbt models conform and curate them on Redshift, and a governed semantic layer serves BI and a read-only assistant.",
+    "width": 1311,
+    "height": 952,
+    "sha256": "0995bc5a07322c8b1698de81843d2418a1d477cc6e1b5b17d7d9c5fb7ba3a1dd"
+  },
   "pipeline-flow": {
     "slug": "pipeline-flow",
     "title": "Production pipeline",
     "description": "Sources flow through ingestion into a raw zone, a curated layer and governed metrics, then serve BI and a read-only assistant.",
     "width": 1138,
     "height": 514,
-    "sha256": "d767e6dc263a438d2ea5c0bdffc6c0538914b043f8887da7d286b01baeb278ba"
+    "sha256": "b57f519b75c75ab8b24b3d2667445fcf082dbb5c66d02c305cfe23d308a035c0"
   }
 }

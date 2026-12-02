@@ -2,7 +2,7 @@ import { siteEmail, siteUrl, socialLinks, company } from './site'
 import { absoluteUrl } from './seo'
 import { localeConfig } from './i18n/config'
 import { routes } from './i18n/routes'
-import type { ArticleContent, Locale, RouteKey } from './i18n/types'
+import type { ArticleContent, CaseStudyContent, Locale, RouteKey } from './i18n/types'
 
 export const organizationId = `${siteUrl}/#organization`
 export const websiteId = `${siteUrl}/#website`
@@ -83,7 +83,7 @@ export function organizationSchema(locale: Locale, description: string) {
       'MLOps',
       'Cloud data architecture',
     ],
-    sameAs: [socialLinks.linkedin, socialLinks.github],
+    sameAs: [socialLinks.linkedin, socialLinks.instagram, socialLinks.github],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name:
@@ -223,6 +223,29 @@ export function articleSchema(
           ? `/og/articles/lakehouse-${locale}.png`
           : `/og/articles/contracts-${locale}.png`,
     ),
+  }
+}
+
+export function caseStudySchema(
+  study: CaseStudyContent,
+  locale: Locale,
+  routeKey: RouteKey,
+) {
+  const url = absoluteUrl(routes[routeKey][locale])
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: study.title,
+    description: study.excerpt,
+    datePublished: study.date,
+    dateModified: study.date,
+    inLanguage: localeConfig[locale].htmlLang,
+    articleSection: study.category,
+    author: { '@id': founderId },
+    publisher: { '@id': organizationId },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: absoluteUrl(`/og/case-studies/lender-${locale}.png`),
   }
 }
 

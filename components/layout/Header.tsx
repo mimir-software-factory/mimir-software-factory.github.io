@@ -20,7 +20,7 @@ export function Header({
         <div className="flex h-[4.5rem] items-center justify-between gap-4 sm:h-20 sm:gap-6">
           <Logo locale={locale} priority />
 
-          <DesktopNav locale={locale} content={content} />
+          <DesktopNav locale={locale} nav={content.nav} />
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="hidden xl:block">
@@ -44,7 +44,11 @@ export function Header({
             >
               {content.nav.contact}
             </Link>
-            <MobileNav locale={locale} content={content} />
+            <MobileNav
+              locale={locale}
+              nav={content.nav}
+              footerLocation={content.footer.location}
+            />
           </div>
         </div>
       </div>
