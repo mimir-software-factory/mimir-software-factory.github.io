@@ -31,6 +31,7 @@ export function MobileNav({
   const labels: Record<string, string> = {
     services: nav.services,
     product: nav.product,
+    caseStudies: nav.caseStudies,
     about: nav.about,
     lab: nav.lab,
     insights: nav.insights,

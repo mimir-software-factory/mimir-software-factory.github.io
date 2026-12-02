@@ -198,7 +198,7 @@ Guardrails applied so the page survives scrutiny and the site's own editorial te
 | Architecture figure | `content/diagrams/case-study-architecture.mmd`, rendered at build time by the existing Mermaid pipeline (uses the previously unused `FigureDiagram`) |
 | Schema | `Article` JSON-LD per case-study page with founder author and social image |
 | OG cards | `public/og/case-studies/lender-{en,pt,es}.png` via `scripts/prepare-images.mjs` |
-| Discovery | Hub link in the footer, teaser band on the home page (between product and founder), OG images, sitemap entries |
+| Discovery | Primary navigation item (desktop and mobile), hub link in the footer, teaser band on the home page (between product and founder), OG images, sitemap entries |
 | Tests | Route parity auto-coverage, plus new expectations in the routes/i18n unit suites and the E2E route smoke list; sitemap grows 51 → 57 URLs (runbook expectations updated) |
 
 ### 6.5 Next case studies

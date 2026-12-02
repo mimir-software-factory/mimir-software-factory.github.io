@@ -54,10 +54,11 @@ describe('localized route map', () => {
     }
   })
 
-  it('includes resources and the product in primary navigation', () => {
+  it('includes resources, the product and case studies in primary navigation', () => {
     expect(primaryNav).toContain('resources')
     expect(primaryNav).toContain('product')
     expect(primaryNav).toContain('services')
+    expect(primaryNav).toContain('caseStudies')
     expect(primaryNav).not.toContain('lab')
   })
 })

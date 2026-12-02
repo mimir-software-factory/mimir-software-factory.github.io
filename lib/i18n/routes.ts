@@ -101,6 +101,7 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
 export const primaryNav: RouteKey[] = [
   'services',
   'product',
+  'caseStudies',
   'about',
   'insights',
   'resources',

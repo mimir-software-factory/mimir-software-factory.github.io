@@ -18,6 +18,7 @@ export function DesktopNav({
   const labels: Record<string, string> = {
     services: nav.services,
     product: nav.product,
+    caseStudies: nav.caseStudies,
     about: nav.about,
     lab: nav.lab,
     insights: nav.insights,
@@ -30,7 +31,8 @@ export function DesktopNav({
     (key === 'services' &&
       ['audit', 'dataPlatforms', 'aiMl', 'agenticAi'].includes(activeKey)) ||
     (key === 'insights' &&
-      ['articlePilots', 'articleLakehouse', 'articleContracts'].includes(activeKey))
+      ['articlePilots', 'articleLakehouse', 'articleContracts'].includes(activeKey)) ||
+    (key === 'caseStudies' && activeKey === 'caseStudyLender')
 
   return (
     <nav
