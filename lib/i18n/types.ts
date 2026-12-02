@@ -35,6 +35,56 @@ export interface Faq {
   answer: string
 }
 
+export type SurveyOutcomeKey =
+  | 'audit'
+  | 'dataPlatforms'
+  | 'aiMl'
+  | 'agenticAi'
+  | 'product'
+
+export interface SurveyChoice {
+  id: string
+  label: string
+}
+
+export interface SurveyQuestion {
+  id: string
+  question: string
+  choices: SurveyChoice[]
+}
+
+export interface SurveyResultContent {
+  headline: string
+  reason: string
+  bullets: string[]
+  meta: string
+  cta: string
+}
+
+export interface SurveyContent {
+  eyebrow: string
+  title: string
+  intro: string
+  notes: string[]
+  advisorName: string
+  statusLabel: string
+  transcriptLabel: string
+  greeting: string
+  startLabel: string
+  questionLabel: string
+  questionOfLabel: string
+  typingLabel: string
+  botLabel: string
+  userLabel: string
+  resultIntro: string
+  resultEyebrow: string
+  discussLabel: string
+  exploreAllLabel: string
+  restartLabel: string
+  questions: SurveyQuestion[]
+  results: Record<SurveyOutcomeKey, SurveyResultContent>
+}
+
 export interface ServiceCardContent {
   key: 'audit' | 'dataPlatforms' | 'aiMl' | 'agenticAi'
   number: string
@@ -314,6 +364,7 @@ export interface SiteContent {
       caption: string
       nodes: string[]
     }
+    survey: SurveyContent
     gap: {
       eyebrow: string
       title: string

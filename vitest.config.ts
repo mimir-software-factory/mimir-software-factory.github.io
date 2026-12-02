@@ -31,6 +31,7 @@ export default defineConfig({
         'lib/i18n/**/*.ts',
         'lib/article.ts',
         'lib/format.ts',
+        'lib/survey.ts',
         'lib/schema.ts',
         'lib/seo.ts',
         'lib/site.ts',

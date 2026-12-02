@@ -85,6 +85,136 @@ export const es: SiteContent = {
       caption: 'Un camino de producción, no un demo.',
       nodes: ['Fuentes', 'Ingestión', 'Lakehouse', 'Modelos', 'Producción', 'Monitoreo'],
     },
+    survey: {
+      eyebrow: 'Cuestionario guiado',
+      title: '¿No sabes por dónde empezar?',
+      intro:
+        'Responde cuatro preguntas y el asistente sugiere el proyecto que encaja con tu situación, con el razonamiento detrás de la recomendación. La conversación entera ocurre aquí en la página.',
+      notes: [
+        'Cuatro preguntas de opción múltiple, alrededor de un minuto',
+        'Sin correo ni datos personales',
+        'Terminas con un punto de partida específico y el porqué',
+      ],
+      advisorName: 'Asistente Mímir',
+      statusLabel: 'En línea ahora',
+      transcriptLabel: 'Conversación con el asistente',
+      greeting:
+        'Hola. Soy el asistente de Mímir. Cuatro preguntas, alrededor de un minuto, y te sugiero el mejor lugar para empezar. Sin correo, sin insistencia. ¿Empezamos?',
+      startLabel: 'Comenzar el cuestionario',
+      questionLabel: 'Pregunta',
+      questionOfLabel: 'de',
+      typingLabel: 'El asistente está escribiendo',
+      botLabel: 'Asistente Mímir',
+      userLabel: 'Tú',
+      resultIntro: 'Gracias. Con base en tus respuestas, aquí es donde yo empezaría.',
+      resultEyebrow: 'Tu punto de partida',
+      discussLabel: 'Hablar con nuestro equipo',
+      exploreAllLabel: 'Ver todos los servicios',
+      restartLabel: 'Empezar de nuevo',
+      questions: [
+        {
+          id: 'stage',
+          question: 'Primero, ¿dónde estás hoy con datos e IA?',
+          choices: [
+            { id: 'exploring', label: 'Explorando. Nada en producción todavía.' },
+            { id: 'useCase', label: 'Tenemos un caso de uso en mente, nada construido.' },
+            { id: 'fragile', label: 'Algo está construido, pero es frágil.' },
+            { id: 'lost', label: 'Sinceramente, no lo sé. Por eso estoy aquí.' },
+          ],
+        },
+        {
+          id: 'data',
+          question: '¿Qué tan sólidos están tus datos hoy?',
+          choices: [
+            { id: 'scattered', label: 'Dispersos entre herramientas y hojas de cálculo.' },
+            { id: 'breaking', label: 'Ya hay pipelines, pero fallan.' },
+            { id: 'solid', label: 'Una plataforma gobernada en la que confiamos.' },
+            { id: 'unknown', label: 'Sinceramente, no lo sabemos.' },
+          ],
+        },
+        {
+          id: 'goal',
+          question: '¿Qué resultado convertiría esto en un éxito?',
+          choices: [
+            { id: 'roadmap', label: 'Una hoja de ruta clara y con costos antes de invertir.' },
+            { id: 'foundation', label: 'Una base en la que análisis e IA puedan confiar.' },
+            { id: 'model', label: 'Un modelo de alto valor en producción.' },
+            { id: 'agent', label: 'Un agente corriendo una operación real.' },
+          ],
+        },
+        {
+          id: 'path',
+          question: 'Última pregunta. ¿Cómo quieres llegar allí?',
+          choices: [
+            { id: 'packaged', label: 'Un paquete fijo, listo para usar.' },
+            { id: 'custom', label: 'Una construcción a medida para nuestro stack y equipo.' },
+            { id: 'advise', label: 'Aconséjanos primero, luego decidimos.' },
+          ],
+        },
+      ],
+      results: {
+        audit: {
+          headline: 'Tu mejor punto de partida: la Auditoría de IA y Datos',
+          reason:
+            'Quieres claridad antes de comprometer presupuesto, y el estado de tus datos sigue siendo la pregunta abierta. La auditoría puntúa tus oportunidades, expone las brechas de datos y entrega una hoja de ruta con costos que puedes ejecutar o dejar para después.',
+          bullets: [
+            'Casos de uso puntuados por valor, viabilidad y riesgo',
+            'Diagnóstico de madurez de datos con prioridades',
+            'Hoja de ruta de entrega con fases y puntos de decisión',
+          ],
+          meta: '2 semanas · alcance fijo · lectura ejecutiva',
+          cta: 'Ver la Auditoría de IA y Datos',
+        },
+        dataPlatforms: {
+          headline: 'Tu mejor punto de partida: un proyecto de Plataformas de Datos',
+          reason:
+            'La ambición está clara, pero la base es lo que sigue fallando. Un proyecto de alcance fijo entrega un lakehouse o warehouse pragmático, pipelines confiables y responsabilidades que tu equipo puede sostener después de la transición.',
+          bullets: [
+            'Decisiones de arquitectura registradas por escrito',
+            'Pipelines de ingesta y transformación',
+            'Controles de calidad y observabilidad desde el inicio',
+          ],
+          meta: 'Alcance fijo · diseñado para la transición',
+          cta: 'Ver Plataformas de Datos',
+        },
+        aiMl: {
+          headline: 'Tu mejor punto de partida: un sprint de IA/ML',
+          reason:
+            'Tienes un caso de uso y datos en los que confías, exactamente lo que un build enfocado necesita. Un modelo de alto valor llevado a producción con evaluación, monitoreo y un runbook que tu equipo domina.',
+          bullets: [
+            'Un conjunto de evaluación acordado antes de construir',
+            'Un pipeline de modelo o LLM, en producción',
+            'Monitoreo y runbook para la transición',
+          ],
+          meta: 'Un modelo · producción, no un demo',
+          cta: 'Ver Ingeniería de IA/ML',
+        },
+        agenticAi: {
+          headline: 'Tu mejor punto de partida: un proyecto de IA Agéntica',
+          reason:
+            'La operación que quieres automatizar es el objetivo correcto para un primer agente. Un proyecto de alcance fijo entrega un agente con herramientas delimitadas, guardrails y un modelo operativo que tu equipo puede operar.',
+          bullets: [
+            'Encuadre del caso de uso y de los riesgos primero',
+            'Un agente con herramientas delimitadas y guardrails',
+            'Evaluación y runbook para la operación',
+          ],
+          meta: 'Un agente · diseñado para ser operado',
+          cta: 'Ver IA Agéntica',
+        },
+        product: {
+          headline: 'Tu mejor punto de partida: el producto data-foundation',
+          reason:
+            'Prefieres un paquete fijo a una construcción a medida, y la prioridad es una base en la que análisis e IA puedan confiar. data-foundation entrega ese lakehouse gobernado en tus propias cuentas, configurado por un archivo por ambiente.',
+          bullets: [
+            'Un lakehouse gobernado en tus cuentas',
+            'Pipelines y gobernanza en todas las capas',
+            'Costo estimado antes de cada cambio',
+          ],
+          meta: 'Producto · alcance fijo · en tus cuentas',
+          cta: 'Ver data-foundation',
+        },
+      },
+    },
     gap: {
       eyebrow: 'La brecha',
       title: 'La mayoría de los proyectos de IA se estancan entre el demo y producción.',

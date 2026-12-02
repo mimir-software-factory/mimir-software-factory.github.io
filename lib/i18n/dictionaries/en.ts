@@ -85,6 +85,136 @@ export const en: SiteContent = {
       caption: 'A production path, not a demo.',
       nodes: ['Sources', 'Ingestion', 'Lakehouse', 'Models', 'Production', 'Monitoring'],
     },
+    survey: {
+      eyebrow: 'Guided survey',
+      title: 'Not sure where to start?',
+      intro:
+        'Answer four questions and the advisor suggests the engagement that fits your situation, with the reasoning behind it. The whole conversation runs right here on the page.',
+      notes: [
+        'Four multiple-choice questions, about a minute',
+        'No email or personal details needed',
+        'You finish with a specific starting point and why',
+      ],
+      advisorName: 'Mímir advisor',
+      statusLabel: 'Online now',
+      transcriptLabel: 'Advisor conversation',
+      greeting:
+        "Hi. I'm the Mímir advisor. Four questions, about a minute, and I'll suggest the right place for you to start. No email, no follow-up. Ready?",
+      startLabel: 'Start the survey',
+      questionLabel: 'Question',
+      questionOfLabel: 'of',
+      typingLabel: 'The advisor is typing',
+      botLabel: 'Mímir advisor',
+      userLabel: 'You',
+      resultIntro: 'Thanks. Based on your answers, here is where I would start.',
+      resultEyebrow: 'Your starting point',
+      discussLabel: 'Talk to our team',
+      exploreAllLabel: 'Explore all services',
+      restartLabel: 'Start over',
+      questions: [
+        {
+          id: 'stage',
+          question: 'First, where are you today with data and AI?',
+          choices: [
+            { id: 'exploring', label: 'Exploring. Nothing in production yet.' },
+            { id: 'useCase', label: 'We have a use case in mind, nothing built.' },
+            { id: 'fragile', label: 'Something is built, but it is fragile.' },
+            { id: 'lost', label: 'Honestly, not sure. That is why I am here.' },
+          ],
+        },
+        {
+          id: 'data',
+          question: 'How solid is your data today?',
+          choices: [
+            { id: 'scattered', label: 'Scattered across tools and spreadsheets.' },
+            { id: 'breaking', label: 'Some pipelines exist, but they break.' },
+            { id: 'solid', label: 'A governed platform we trust.' },
+            { id: 'unknown', label: 'We genuinely do not know.' },
+          ],
+        },
+        {
+          id: 'goal',
+          question: 'What outcome would make this a win?',
+          choices: [
+            { id: 'roadmap', label: 'A clear, costed roadmap before we invest.' },
+            { id: 'foundation', label: 'A foundation analytics and AI can rely on.' },
+            { id: 'model', label: 'One high-value model in production.' },
+            { id: 'agent', label: 'An agent running a real operation.' },
+          ],
+        },
+        {
+          id: 'path',
+          question: 'Last one. How do you want to get there?',
+          choices: [
+            { id: 'packaged', label: 'A fixed, productized package.' },
+            { id: 'custom', label: 'A custom build for our stack and team.' },
+            { id: 'advise', label: 'Advise us first, then decide.' },
+          ],
+        },
+      ],
+      results: {
+        audit: {
+          headline: 'Your best starting point: the AI & Data Audit',
+          reason:
+            'You want clarity before committing budget, and the state of your data is still the open question. The audit scores your opportunities, exposes the data gaps and leaves you with a costed roadmap you can act on or park.',
+          bullets: [
+            'Use cases scored by value, feasibility and risk',
+            'A data readiness review with priorities',
+            'A delivery roadmap with phases and decision points',
+          ],
+          meta: '2 weeks · fixed scope · written readout',
+          cta: 'See the AI & Data Audit',
+        },
+        dataPlatforms: {
+          headline: 'Your best starting point: a Data Platforms build',
+          reason:
+            'The ambition is clear, but the foundation is what keeps breaking. A fixed-scope platform build gives you a pragmatic lakehouse or warehouse, reliable pipelines and ownership your team can live with after handover.',
+          bullets: [
+            'Architecture decisions written down',
+            'Ingestion and transformation pipelines',
+            'Quality checks and observability from day one',
+          ],
+          meta: 'Fixed scope · designed for handover',
+          cta: 'See Data Platforms',
+        },
+        aiMl: {
+          headline: 'Your best starting point: an AI/ML build sprint',
+          reason:
+            'You have a use case and data you can trust, which is exactly what a focused build needs. One high-value model taken to production with evaluation, monitoring and a runbook your team owns.',
+          bullets: [
+            'An evaluation set agreed before building',
+            'A model or LLM pipeline, deployed',
+            'Monitoring and a runbook for handover',
+          ],
+          meta: 'One model · production, not a demo',
+          cta: 'See AI/ML Engineering',
+        },
+        agenticAi: {
+          headline: 'Your best starting point: an Agentic AI engagement',
+          reason:
+            'The operation you want to automate is the right first target for an agent. A fixed-scope engagement ships one agent with scoped tools, guardrails and an operating model your team can run.',
+          bullets: [
+            'Use case and risk framing first',
+            'An agent with scoped tools and guardrails',
+            'Evaluation and a runbook for operations',
+          ],
+          meta: 'One agent · designed to be operated',
+          cta: 'See Agentic AI',
+        },
+        product: {
+          headline: 'Your best starting point: the data-foundation product',
+          reason:
+            'You prefer a fixed, productized package over a custom build, and the priority is a foundation analytics and AI can rely on. data-foundation delivers that governed lakehouse in your own accounts, configured by one file per environment.',
+          bullets: [
+            'A governed lakehouse in your accounts',
+            'Pipelines and governance across every layer',
+            'Cost known before every change',
+          ],
+          meta: 'Productized · fixed scope · in your accounts',
+          cta: 'See data-foundation',
+        },
+      },
+    },
     gap: {
       eyebrow: 'The gap',
       title: 'Most AI projects stall between the demo and production.',

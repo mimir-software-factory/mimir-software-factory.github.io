@@ -14,6 +14,7 @@ import { CtaBand } from '@/components/ui/CtaBand'
 import { ArticleCard } from '@/components/ui/ArticleCard'
 import { FounderAvatar } from '@/components/ui/FounderAvatar'
 import { SystemFlow } from '@/components/diagrams/SystemFlow'
+import { AdvisorChat } from '@/components/survey/AdvisorChat'
 import { TerminalTicker } from '@/components/ui/TerminalTicker'
 import { TechMarquee } from '@/components/ui/TechMarquee'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -92,6 +93,39 @@ export function HomePage({ locale }: { locale: Locale }) {
           <TechMarquee label={home.hero.stackLabel} />
         </div>
       </div>
+
+      <Section tone="paper" id="advisor">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow={home.survey.eyebrow}
+              title={home.survey.title}
+              intro={home.survey.intro}
+            />
+            <ul className="mt-8 space-y-3">
+              {home.survey.notes.map((note) => (
+                <li key={note} className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span className="text-sm leading-relaxed text-slate">{note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <AdvisorChat
+            locale={locale}
+            survey={home.survey}
+            links={{
+              audit: routes.audit[locale],
+              dataPlatforms: routes.dataPlatforms[locale],
+              aiMl: routes.aiMl[locale],
+              agenticAi: routes.agenticAi[locale],
+              product: routes.product[locale],
+            }}
+            contactHref={routes.contact[locale]}
+            servicesHref={routes.services[locale]}
+          />
+        </div>
+      </Section>
 
       <Section tone="bone">
         <SectionHeading
