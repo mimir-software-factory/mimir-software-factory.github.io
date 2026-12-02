@@ -70,7 +70,10 @@ export function CaseStudyPage({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <div
+            className="mt-12 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5"
+           
+          >
             {facts.map((fact) => (
               <div key={fact.label} className="bg-bone p-4">
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate">

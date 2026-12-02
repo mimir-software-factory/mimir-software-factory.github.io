@@ -15,6 +15,8 @@ import { ArticleCard } from '@/components/ui/ArticleCard'
 import { FounderAvatar } from '@/components/ui/FounderAvatar'
 import { SystemFlow } from '@/components/diagrams/SystemFlow'
 import { AdvisorChat } from '@/components/survey/AdvisorChat'
+import { ScrollMotion } from '@/components/motion/ScrollMotion'
+import { HeaderState } from '@/components/layout/HeaderState'
 import { TerminalTicker } from '@/components/ui/TerminalTicker'
 import { TechMarquee } from '@/components/ui/TechMarquee'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -26,6 +28,8 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <HeaderState />
+      <ScrollMotion />
       <JsonLd data={websiteSchema(locale)} />
 
       <section
@@ -49,6 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   variant="primary"
                   arrow="up-right"
                   track="hero_primary"
+                  className="cta-breathe"
                 >
                   {content.common.startConversation}
                 </ButtonLink>
@@ -123,6 +128,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             }}
             contactHref={routes.contact[locale]}
             servicesHref={routes.services[locale]}
+            privacyHref={routes.privacy[locale]}
           />
         </div>
       </Section>
@@ -133,7 +139,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           title={home.gap.title}
           intro={home.gap.intro}
         />
-        <div className="mt-14 grid gap-px border-y border-line bg-line md:grid-cols-3">
+        <div className="mt-14 grid gap-px border-y border-line bg-line md:grid-cols-3" data-reveal-group>
           {home.gap.items.map((item) => (
             <div key={item.number} className="bg-bone p-6 sm:p-8">
               <div className="flex items-baseline justify-between gap-4">
@@ -152,7 +158,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Section tone="paper">
         <div className="relative overflow-hidden border border-line bg-bone">
           <div className="absolute inset-x-0 top-0 h-1 bg-accent" />
-          <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:p-14">
+          <div
+            className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:p-14"
+            data-reveal-group
+          >
             <div>
               <p className="eyebrow text-accent-dark">{home.audit.eyebrow}</p>
               <h2 className="mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
@@ -217,7 +226,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {content.common.seeServices}
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2" data-reveal-group>
           {home.services.items.map((item) => (
             <ServiceCard
               key={item.key}
@@ -251,7 +260,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </ButtonLink>
               </div>
             </div>
-            <div className="grid gap-px border-y border-line bg-line sm:grid-cols-2">
+            <div className="grid gap-px border-y border-line bg-line sm:grid-cols-2" data-reveal-group>
               {content.product.pillars.slice(0, 4).map((pillar) => (
                 <div key={pillar.title} className="bg-paper p-5">
                   <h3 className="text-lg text-ink">{pillar.title}</h3>
@@ -266,7 +275,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Section tone="bone">
         <div className="relative overflow-hidden border border-line bg-paper">
           <div className="absolute inset-x-0 top-0 h-1 bg-accent" />
-          <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:p-14">
+          <div
+            className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:p-14"
+            data-reveal-group
+          >
             <div>
               <p className="eyebrow text-accent-dark">{home.caseStudy.eyebrow}</p>
               <h2 className="mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
@@ -309,7 +321,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       </Section>
 
       <Section tone="ink" id="about">
-        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div
+          className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+          data-reveal-group
+        >
           <div>
             <p className="eyebrow text-accent-light">{home.founder.eyebrow}</p>
             <h2 className="mt-4 text-3xl text-bone sm:text-4xl lg:text-5xl">
@@ -382,7 +397,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           title={home.approach.title}
           intro={home.approach.intro}
         />
-        <div className="mt-12 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
           {home.approach.steps.map((step) => (
             <div key={step.number} className="bg-bone p-6">
               <span className="font-mono text-xs tracking-[0.18em] text-accent-dark">
@@ -403,7 +418,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             intro={home.lab.intro}
             tone="dark"
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2" data-reveal-group>
             {home.lab.items.map((item) => (
               <div
                 key={item.title}
@@ -450,7 +465,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {content.common.readAll}
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2" data-reveal-group>
           {content.insights.articles.map((article) => {
             const routeKey = articleRouteKeyForSlug(locale, article.slug)
             if (!routeKey) return null

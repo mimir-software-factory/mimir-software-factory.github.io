@@ -92,14 +92,14 @@ export const pt: SiteContent = {
         'Responda a quatro perguntas e o assistente sugere o projeto que cabe na sua situação, com o racional por trás da indicação. A conversa inteira acontece aqui na página.',
       notes: [
         'Quatro perguntas de múltipla escolha, cerca de um minuto',
-        'Sem e-mail nem dados pessoais',
+        'Nada é preciso para começar; o e-mail é opcional no final',
         'Você termina com um ponto de partida específico e o porquê',
       ],
       advisorName: 'Assistente Mímir',
       statusLabel: 'Online agora',
       transcriptLabel: 'Conversa com o assistente',
       greeting:
-        'Olá. Eu sou o assistente da Mímir. São quatro perguntas, cerca de um minuto, e eu sugiro o melhor lugar para você começar. Sem e-mail, sem insistência. Podemos começar?',
+        'Olá. Eu sou o assistente da Mímir. São quatro perguntas, cerca de um minuto, e eu sugiro o melhor lugar para você começar. Podemos começar?',
       startLabel: 'Começar o questionário',
       questionLabel: 'Pergunta',
       questionOfLabel: 'de',
@@ -213,6 +213,28 @@ export const pt: SiteContent = {
           meta: 'Produto · escopo fixo · nas suas contas',
           cta: 'Ver o data-foundation',
         },
+      },
+      email: {
+        question:
+          'Uma última coisa. Você quer receber essa recomendação por e-mail? Deixe seu nome e seu endereço que nós enviamos e damos continuidade a partir daí.',
+        nameInputLabel: 'Seu nome',
+        namePlaceholder: 'Seu nome',
+        nameRequiredLabel: 'Por favor, diga seu nome.',
+        inputLabel: 'Seu e-mail',
+        placeholder: 'voce@empresa.com',
+        sendLabel: 'Enviar',
+        skipLabel: 'Não, obrigado',
+        invalidLabel: 'Esse não parece um endereço de e-mail válido.',
+        pendingLabel: 'Enviando',
+        doneMessage:
+          'Pronto, obrigado. Sua recomendação foi enviada para o nosso time e nós retornamos a partir daí.',
+        errorMessage:
+          'O envio não deu certo. Tente de novo em instantes ou fale diretamente com o nosso time.',
+        skippedMessage:
+          'Sem problema. A recomendação acima é sua para guardar, e você pode recomeçar quando quiser.',
+        privacyNote:
+          'Seu nome e seu e-mail são usados apenas para dar continuidade a essa recomendação.',
+        privacyLinkLabel: 'Política de privacidade',
       },
     },
     gap: {

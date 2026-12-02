@@ -14,7 +14,7 @@ export function Header({
   content: SiteContent
 }) {
   return (
-    <header className="sticky top-0 z-50 bg-ink/95 text-bone backdrop-blur-md">
+    <header id="site-header" className="sticky top-0 z-50 bg-ink/95 text-bone backdrop-blur-md">
       <div className="h-0.5 w-full bg-accent/80" />
       <div className="container-page">
         <div className="flex h-[4.5rem] items-center justify-between gap-4 sm:h-20 sm:gap-6">

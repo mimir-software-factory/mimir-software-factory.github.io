@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { MouseEvent as ReactMouseEvent } from 'react'
-import { ArrowRight, ArrowUpRight, Bot, Check, RotateCcw } from 'lucide-react'
+import type { FormEvent as ReactFormEvent, MouseEvent as ReactMouseEvent } from 'react'
+import { ArrowRight, ArrowUpRight, Bot, Check, RotateCcw, Send } from 'lucide-react'
 import { track } from '@/lib/analytics'
+import { formspreeEndpoint } from '@/lib/site'
 import { recommend, type SurveyAnswer } from '@/lib/survey'
 import type {
   Locale,
@@ -23,6 +24,7 @@ interface AdvisorChatProps {
   links: Record<SurveyOutcomeKey, string>
   contactHref: string
   servicesHref: string
+  privacyHref: string
 }
 
 const DOTS_MIN_MS = 550
@@ -31,6 +33,8 @@ const TYPE_MIN_MS = 24
 const TYPE_JITTER_MS = 26
 const SETTLE_MS = 140
 const FAST_TYPE_PROBABILITY = 0.28
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const NAME_MIN_LENGTH = 2
 
 function prefersReducedMotion() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -54,6 +58,7 @@ export function AdvisorChat({
   links,
   contactHref,
   servicesHref,
+  privacyHref,
 }: AdvisorChatProps) {
   const [messages, setMessages] = useState<Message[]>([])
   const [typing, setTyping] = useState<{ id: string; text: string; revealed: number } | null>(
@@ -65,11 +70,20 @@ export function AdvisorChat({
   const [step, setStep] = useState(-1)
   const [finished, setFinished] = useState(false)
   const [outcome, setOutcome] = useState<SurveyOutcomeKey | null>(null)
+  const [emailPhase, setEmailPhase] = useState<'idle' | 'asking' | 'sending' | 'done' | 'skipped'>(
+    'idle',
+  )
+  const [nameValue, setNameValue] = useState('')
+  const [nameError, setNameError] = useState('')
+  const [emailValue, setEmailValue] = useState('')
+  const [emailError, setEmailError] = useState('')
 
   const rootRef = useRef<HTMLDivElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const firstChoiceRef = useRef<HTMLButtonElement | null>(null)
   const ctaRef = useRef<HTMLAnchorElement | null>(null)
+  const nameRef = useRef<HTMLInputElement | null>(null)
+  const emailRef = useRef<HTMLInputElement | null>(null)
   const timersRef = useRef<number[]>([])
   const typingRef = useRef<{ id: string; text: string; revealed: number } | null>(null)
   const answersRef = useRef<SurveyAnswer[]>([])
@@ -217,6 +231,12 @@ export function AdvisorChat({
     }
   }, [finished, awaitingAnswer])
 
+  // The name field receives focus the moment the email step appears: the
+  // visitor has just answered the last question and is in the flow.
+  useEffect(() => {
+    if (emailPhase === 'asking') nameRef.current?.focus()
+  }, [emailPhase])
+
   function handleStart(event: ReactMouseEvent<HTMLButtonElement>) {
     if (lockRef.current || !greetingReady) return
     lockRef.current = true
@@ -257,6 +277,9 @@ export function AdvisorChat({
       lockRef.current = false
       setFinished(true)
       setStatus(headline)
+      showBot('email-question', survey.email.question, () => {
+        setEmailPhase('asking')
+      })
     })
   }
 
@@ -273,7 +296,94 @@ export function AdvisorChat({
     setStep(-1)
     setFinished(false)
     setOutcome(null)
+    setEmailPhase('idle')
+    setNameValue('')
+    setNameError('')
+    setEmailValue('')
+    setEmailError('')
     setStatus(survey.greeting)
+  }
+
+  /**
+   * Final step: the visitor can leave a name and email so the team receives
+   * the full recommendation by email (through the same Formspree endpoint
+   * the contact form uses) and can follow up. Both fields are validated
+   * before anything is sent.
+   */
+  async function handleEmailSubmit(event: ReactFormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (emailPhase !== 'asking') return
+
+    const name = nameValue.trim()
+    const email = emailValue.trim()
+
+    const nextNameError = name.length < NAME_MIN_LENGTH ? survey.email.nameRequiredLabel : ''
+    const nextEmailError = EMAIL_PATTERN.test(email) ? '' : survey.email.invalidLabel
+    setNameError(nextNameError)
+    setEmailError(nextEmailError)
+
+    if (nextNameError) {
+      nameRef.current?.focus()
+      return
+    }
+    if (nextEmailError) {
+      emailRef.current?.focus()
+      return
+    }
+
+    const key = outcome ?? 'audit'
+    const headline = survey.results[key].headline
+    track('survey_email_submit', { locale, outcome: key })
+    setEmailPhase('sending')
+
+    const answers = answersRef.current
+      .map(({ questionId, choiceId }) => {
+        const question = survey.questions.find((item) => item.id === questionId)
+        const choice = question?.choices.find((item) => item.id === choiceId)
+        return question && choice ? `${question.question} ${choice.label}` : questionId
+      })
+      .join('\n')
+
+    const formData = new FormData()
+    formData.append('name', name)
+    formData.append('email', email)
+    formData.append('locale', locale)
+    formData.append('_subject', `Advisor survey (${locale.toUpperCase()}): ${headline}`)
+    formData.append('_gotcha', '')
+    formData.append('Recommendation', `${headline} (${key})`)
+    formData.append('Answers', answers)
+
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      })
+      if (!response.ok) throw new Error('advisor email request failed')
+
+      track('survey_email_sent', { locale, outcome: key })
+      setMessages((current) => [
+        ...current,
+        { kind: 'user', id: 'email-address', text: `${name} · ${email}` },
+      ])
+      setEmailPhase('done')
+      showBot('email-done', survey.email.doneMessage, () => {})
+    } catch {
+      track('survey_email_error', { locale, outcome: key })
+      setEmailPhase('asking')
+      setEmailError(survey.email.errorMessage)
+    }
+  }
+
+  function handleEmailSkip() {
+    if (emailPhase !== 'asking') return
+    track('survey_email_skip', { locale, outcome: outcome ?? 'audit' })
+    setMessages((current) => [
+      ...current,
+      { kind: 'user', id: 'email-skip', text: survey.email.skipLabel },
+    ])
+    setEmailPhase('skipped')
+    showBot('email-skipped', survey.email.skippedMessage, () => {})
   }
 
   const botMark = (
@@ -428,6 +538,104 @@ export function AdvisorChat({
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
+            </div>
+          ) : null}
+
+          {emailPhase === 'asking' || emailPhase === 'sending' ? (
+            <div className="pl-10">
+              <form onSubmit={handleEmailSubmit} noValidate className="flex flex-col gap-3">
+                <div>
+                  <label htmlFor="advisor-name" className="sr-only">
+                    {survey.email.nameInputLabel}
+                  </label>
+                  <input
+                    ref={nameRef}
+                    id="advisor-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={nameValue}
+                    onChange={(event) => {
+                      setNameValue(event.target.value)
+                      if (nameError) setNameError('')
+                    }}
+                    placeholder={survey.email.namePlaceholder}
+                    disabled={emailPhase === 'sending'}
+                    aria-invalid={nameError ? true : undefined}
+                    className={`w-full rounded-xl border bg-bone/[0.04] px-4 py-3 text-sm leading-relaxed text-bone transition-colors placeholder:text-bone/35 focus:outline-none disabled:opacity-60 ${
+                      nameError ? 'border-red-400/60' : 'border-bone/15 focus:border-accent/70'
+                    }`}
+                  />
+                  {nameError ? (
+                    <p role="alert" className="mt-2 text-xs leading-relaxed text-red-300">
+                      {nameError}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor="advisor-email" className="sr-only">
+                      {survey.email.inputLabel}
+                    </label>
+                    <input
+                      ref={emailRef}
+                      id="advisor-email"
+                      name="email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      value={emailValue}
+                      onChange={(event) => {
+                        setEmailValue(event.target.value)
+                        if (emailError) setEmailError('')
+                      }}
+                      placeholder={survey.email.placeholder}
+                      disabled={emailPhase === 'sending'}
+                      aria-invalid={emailError ? true : undefined}
+                      className={`w-full rounded-xl border bg-bone/[0.04] px-4 py-3 text-sm leading-relaxed text-bone transition-colors placeholder:text-bone/35 focus:outline-none disabled:opacity-60 ${
+                        emailError ? 'border-red-400/60' : 'border-bone/15 focus:border-accent/70'
+                      }`}
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={emailPhase === 'sending'}
+                    className="btn btn-primary shrink-0 text-sm"
+                  >
+                    <span>
+                      {emailPhase === 'sending'
+                        ? survey.email.pendingLabel
+                        : survey.email.sendLabel}
+                    </span>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {emailError ? (
+                  <p role="alert" className="text-xs leading-relaxed text-red-300">
+                    {emailError}
+                  </p>
+                ) : null}
+
+                <p className="text-xs leading-relaxed text-bone/50">
+                  {survey.email.privacyNote}{' '}
+                  <a
+                    href={privacyHref}
+                    className="font-semibold text-accent-light underline underline-offset-2 hover:text-bone"
+                  >
+                    {survey.email.privacyLinkLabel}
+                  </a>
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleEmailSkip}
+                  className="self-start text-xs font-semibold text-bone/60 underline underline-offset-2 transition-colors hover:text-bone"
+                >
+                  {survey.email.skipLabel}
+                </button>
+              </form>
             </div>
           ) : null}
 

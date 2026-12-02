@@ -35,6 +35,8 @@ export default defineConfig({
         'lib/schema.ts',
         'lib/seo.ts',
         'lib/site.ts',
+        'components/layout/HeaderState.tsx',
+        'components/motion/ScrollMotion.tsx',
         'components/ui/ButtonLink.tsx',
         'components/pages/ResourcesPage.tsx',
         'components/forms/ContactForm.tsx',

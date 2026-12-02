@@ -20,6 +20,13 @@ test.describe('advisor flows (reduced motion)', () => {
       resultCta: 'See the AI & Data Audit',
       resultHref: '/services/ai-data-audit/',
       restartLabel: 'Start over',
+      email: {
+        nameLabel: 'Your name',
+        emailLabel: 'Your email',
+        sendLabel: 'Send',
+        invalid: 'That does not look like a valid email address.',
+        done: 'Done, thank you. Your recommendation is on its way to our team and we will be in touch from there.',
+      },
     },
     {
       path: '/pt/',
@@ -35,6 +42,11 @@ test.describe('advisor flows (reduced motion)', () => {
       resultCta: 'Ver a Auditoria de IA e Dados',
       resultHref: '/pt/servicos/auditoria-de-ia-e-dados/',
       restartLabel: 'Recomeçar',
+      skip: {
+        label: 'Não, obrigado',
+        skipped:
+          'Sem problema. A recomendação acima é sua para guardar, e você pode recomeçar quando quiser.',
+      },
     },
     {
       path: '/es/',
@@ -50,6 +62,11 @@ test.describe('advisor flows (reduced motion)', () => {
       resultCta: 'Ver la Auditoría de IA y Datos',
       resultHref: '/es/servicios/auditoria-de-ia-y-datos/',
       restartLabel: 'Empezar de nuevo',
+      skip: {
+        label: 'No, gracias',
+        skipped:
+          'Sin problema. La recomendación de arriba es tuya, y puedes empezar de nuevo cuando quieras.',
+      },
     },
   ]
 
@@ -79,6 +96,32 @@ test.describe('advisor flows (reduced motion)', () => {
       await expect(cta).toHaveAttribute('href', run.resultHref)
       await expect(cta).toHaveAttribute('data-track', 'survey_result_cta')
       await expect(cta).toHaveAttribute('data-track-value', 'audit')
+
+      // The final step asks for a name and email so the team receives the
+      // full recommendation. Nothing is sent while the fields are invalid.
+      if (run.email) {
+        // Intercept the Formspree endpoint: the browser run must not
+        // deliver a real email.
+        await page.route('**/f/**', (route) =>
+          route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({ ok: 'true' }),
+          }),
+        )
+
+        await page.getByLabel(run.email.nameLabel).fill('Ana Silva')
+        await page.getByLabel(run.email.emailLabel).fill('not-an-email')
+        await page.getByRole('button', { name: run.email.sendLabel, exact: true }).click()
+        await expect(page.getByText(run.email.invalid)).toBeVisible()
+
+        await page.getByLabel(run.email.emailLabel).fill('ana@example.com')
+        await page.getByRole('button', { name: run.email.sendLabel, exact: true }).click()
+        await expect(page.getByRole('log').getByText(run.email.done)).toBeVisible()
+      } else if (run.skip) {
+        await page.getByRole('button', { name: run.skip.label, exact: true }).click()
+        await expect(page.getByRole('log').getByText(run.skip.skipped)).toBeVisible()
+      }
 
       // Starting over brings the visitor back to the greeting.
       await page.getByRole('button', { name: run.restartLabel, exact: true }).click()

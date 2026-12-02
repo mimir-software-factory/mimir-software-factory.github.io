@@ -92,14 +92,14 @@ export const en: SiteContent = {
         'Answer four questions and the advisor suggests the engagement that fits your situation, with the reasoning behind it. The whole conversation runs right here on the page.',
       notes: [
         'Four multiple-choice questions, about a minute',
-        'No email or personal details needed',
+        'Nothing required to start; email is optional at the end',
         'You finish with a specific starting point and why',
       ],
       advisorName: 'Mímir advisor',
       statusLabel: 'Online now',
       transcriptLabel: 'Advisor conversation',
       greeting:
-        "Hi. I'm the Mímir advisor. Four questions, about a minute, and I'll suggest the right place for you to start. No email, no follow-up. Ready?",
+        "Hi. I'm the Mímir advisor. Four questions, about a minute, and I'll suggest the right place for you to start. Ready?",
       startLabel: 'Start the survey',
       questionLabel: 'Question',
       questionOfLabel: 'of',
@@ -213,6 +213,28 @@ export const en: SiteContent = {
           meta: 'Productized · fixed scope · in your accounts',
           cta: 'See data-foundation',
         },
+      },
+      email: {
+        question:
+          'One last thing. Would you like this recommendation by email? Leave your name and address and we will send it over and follow up from there.',
+        nameInputLabel: 'Your name',
+        namePlaceholder: 'Your name',
+        nameRequiredLabel: 'Please tell us your name.',
+        inputLabel: 'Your email',
+        placeholder: 'you@company.com',
+        sendLabel: 'Send',
+        skipLabel: 'No thanks',
+        invalidLabel: 'That does not look like a valid email address.',
+        pendingLabel: 'Sending',
+        doneMessage:
+          'Done, thank you. Your recommendation is on its way to our team and we will be in touch from there.',
+        errorMessage:
+          'That did not go through. Please try again, or talk to our team directly.',
+        skippedMessage:
+          'No problem. The recommendation above is yours to keep, and you can start over at any time.',
+        privacyNote:
+          'Your name and email are only used to follow up on this recommendation.',
+        privacyLinkLabel: 'Privacy policy',
       },
     },
     gap: {

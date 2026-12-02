@@ -10,6 +10,7 @@ export function FaqList({
 }) {
   return (
     <div
+      data-reveal-group
       className={`divide-y ${
         tone === 'dark'
           ? 'divide-bone/15 border-y border-bone/15'

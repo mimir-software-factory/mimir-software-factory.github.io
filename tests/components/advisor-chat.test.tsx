@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AdvisorChat } from '@/components/survey/AdvisorChat'
 import { getContent } from '@/lib/i18n'
+import { formspreeEndpoint } from '@/lib/site'
 import { track } from '@/lib/analytics'
 
 vi.mock('@/lib/analytics', () => ({
@@ -41,8 +42,17 @@ function renderChat() {
       links={links}
       contactHref="/contact/"
       servicesHref="/services/"
+      privacyHref="/legal/privacy/"
     />,
   )
+}
+
+async function answerToAudit(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: survey.startLabel }))
+  await user.click(screen.getByRole('button', { name: survey.questions[0].choices[3].label }))
+  await user.click(screen.getByRole('button', { name: survey.questions[1].choices[3].label }))
+  await user.click(screen.getByRole('button', { name: survey.questions[2].choices[0].label }))
+  await user.click(screen.getByRole('button', { name: survey.questions[3].choices[2].label }))
 }
 
 // The transcript is the only place where the visible conversation lives; the
@@ -103,13 +113,25 @@ describe('AdvisorChat under reduced motion', () => {
     )
     expect(track).toHaveBeenCalledWith('survey_result', { locale: 'en', outcome: 'audit' })
 
-    // The polite status region announces the result once.
-    expect(screen.getByRole('status')).toHaveTextContent(survey.results.audit.headline)
+    // After the result the advisor asks for a name and email, and the last
+    // completed sentence is the one announced to screen readers.
+    expect(within(transcript).getByText(survey.email.question)).toBeVisible()
+    expect(screen.getByRole('status')).toHaveTextContent(survey.email.question)
+
+    expect(screen.getByLabelText(survey.email.nameInputLabel)).toBeInTheDocument()
+    expect(screen.getByLabelText(survey.email.inputLabel)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: survey.email.privacyLinkLabel })).toHaveAttribute(
+      'href',
+      '/legal/privacy/',
+    )
 
     // Starting over resets the conversation to the greeting.
     await user.click(screen.getByRole('button', { name: survey.restartLabel }))
     expect(screen.getByRole('button', { name: survey.startLabel })).toBeVisible()
     expect(within(log()).queryByText(survey.results.audit.headline)).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText(survey.email.inputLabel, { exact: false }),
+    ).not.toBeInTheDocument()
   })
 
   it('recommends the productized package when the visitor prefers one', async () => {
@@ -129,6 +151,101 @@ describe('AdvisorChat under reduced motion', () => {
       links.product,
     )
     expect(track).toHaveBeenCalledWith('survey_result', { locale: 'en', outcome: 'product' })
+  })
+
+  it('validates the name and email before sending anything', async () => {
+    stubReducedMotion(true)
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+    renderChat()
+
+    await answerToAudit(user)
+
+    // Empty submit: both fields complain and nothing is sent.
+    await user.click(screen.getByRole('button', { name: survey.email.sendLabel }))
+    expect(screen.getByText(survey.email.nameRequiredLabel)).toBeInTheDocument()
+    expect(screen.getByText(survey.email.invalidLabel)).toBeInTheDocument()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    // A valid name with an invalid email still blocks the request.
+    await user.type(screen.getByLabelText(survey.email.nameInputLabel), 'Ana')
+    await user.click(screen.getByRole('button', { name: survey.email.sendLabel }))
+    expect(screen.queryByText(survey.email.nameRequiredLabel)).not.toBeInTheDocument()
+    expect(screen.getByText(survey.email.invalidLabel)).toBeInTheDocument()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    // Fixing the address sends the recommendation.
+    await user.type(screen.getByLabelText(survey.email.inputLabel), 'ana@example.com')
+    await user.click(screen.getByRole('button', { name: survey.email.sendLabel }))
+    await within(log()).findByText(survey.email.doneMessage)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends the survey result with the name and email to the team', async () => {
+    stubReducedMotion(true)
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+    renderChat()
+
+    await answerToAudit(user)
+    await user.type(screen.getByLabelText(survey.email.nameInputLabel), 'Ana Silva')
+    await user.type(screen.getByLabelText(survey.email.inputLabel), 'ana@example.com')
+    await user.click(screen.getByRole('button', { name: survey.email.sendLabel }))
+
+    await within(log()).findByText(survey.email.doneMessage)
+
+    // The recommendation email carries the identity and the full result.
+    const [endpoint, options] = fetchMock.mock.calls[0]
+    expect(endpoint).toBe(formspreeEndpoint)
+    const body = (options as RequestInit).body as FormData
+    expect(body.get('name')).toBe('Ana Silva')
+    expect(body.get('email')).toBe('ana@example.com')
+    expect(body.get('Recommendation')).toContain(survey.results.audit.headline)
+    expect(body.get('Answers')).toContain(survey.questions[0].choices[3].label)
+
+    // The visitor sees their details in the transcript plus a confirmation.
+    expect(within(log()).getByText('Ana Silva · ana@example.com')).toBeVisible()
+    expect(track).toHaveBeenCalledWith('survey_email_sent', { locale: 'en', outcome: 'audit' })
+    expect(
+      screen.queryByLabelText(survey.email.inputLabel, { exact: false }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows a friendly fallback when the email submission fails', async () => {
+    stubReducedMotion(true)
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false })
+    vi.stubGlobal('fetch', fetchMock)
+    renderChat()
+
+    await answerToAudit(user)
+    await user.type(screen.getByLabelText(survey.email.nameInputLabel), 'Ana')
+    await user.type(screen.getByLabelText(survey.email.inputLabel), 'ana@example.com')
+    await user.click(screen.getByRole('button', { name: survey.email.sendLabel }))
+
+    await screen.findByText(survey.email.errorMessage)
+    expect(track).toHaveBeenCalledWith('survey_email_error', { locale: 'en', outcome: 'audit' })
+
+    // The form stays available for another try.
+    expect(screen.getByLabelText(survey.email.inputLabel)).toBeInTheDocument()
+  })
+
+  it('lets the visitor skip the email step politely', async () => {
+    stubReducedMotion(true)
+    const user = userEvent.setup()
+    renderChat()
+
+    await answerToAudit(user)
+    await user.click(screen.getByRole('button', { name: survey.email.skipLabel }))
+
+    expect(within(log()).getByText(survey.email.skippedMessage)).toBeVisible()
+    expect(within(log()).getByText(survey.email.skipLabel)).toBeVisible()
+    expect(track).toHaveBeenCalledWith('survey_email_skip', { locale: 'en', outcome: 'audit' })
+    expect(
+      screen.queryByLabelText(survey.email.inputLabel, { exact: false }),
+    ).not.toBeInTheDocument()
   })
 
   it('exposes a labelled, silent transcript with sender names', () => {

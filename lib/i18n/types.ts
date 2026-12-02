@@ -61,6 +61,24 @@ export interface SurveyResultContent {
   cta: string
 }
 
+export interface SurveyEmailContent {
+  question: string
+  nameInputLabel: string
+  namePlaceholder: string
+  nameRequiredLabel: string
+  inputLabel: string
+  placeholder: string
+  sendLabel: string
+  skipLabel: string
+  invalidLabel: string
+  pendingLabel: string
+  doneMessage: string
+  errorMessage: string
+  skippedMessage: string
+  privacyNote: string
+  privacyLinkLabel: string
+}
+
 export interface SurveyContent {
   eyebrow: string
   title: string
@@ -83,6 +101,7 @@ export interface SurveyContent {
   restartLabel: string
   questions: SurveyQuestion[]
   results: Record<SurveyOutcomeKey, SurveyResultContent>
+  email: SurveyEmailContent
 }
 
 export interface ServiceCardContent {
